@@ -3,8 +3,11 @@ from .base import (
     BackendError,
     DecisionBackend,
     DecisionResult,
+    ExtractionBackend,
+    ExtractionResult,
     OffsiteNotAllowed,
 )
+from .clairic import ClairicBackend
 from .jev import OpenRouterDecisionBackend
 
 __all__ = [
@@ -12,6 +15,9 @@ __all__ = [
     "BackendError",
     "DecisionBackend",
     "DecisionResult",
+    "ClairicBackend",
+    "ExtractionBackend",
+    "ExtractionResult",
     "OffsiteNotAllowed",
     "OpenRouterDecisionBackend",
 ]

@@ -14,6 +14,9 @@ dependencies = []
 openrouter = [
     "httpx==0.28.1",
 ]
+clairic = [
+    "httpx==0.28.1",
+]
 
 [dependency-groups]
 dev = [

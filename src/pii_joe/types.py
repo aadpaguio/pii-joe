@@ -21,6 +21,7 @@ class ScoreProvenance:
     request_id: str | None = None
     field: str | None = None
     propagated: bool = False
+    request_ordinal: int | None = None
 
     def __post_init__(self) -> None:
         probability(self.raw_score)
@@ -101,7 +102,7 @@ class RequestRecord:
     """Text-free ledger of one started backend invocation (one request, zero retries)."""
 
     ordinal: int
-    question: Literal["presence", "category"]
+    question: Literal["presence", "category", "extraction"]
     region: tuple[int, int]
     context: tuple[int, int]
     visible_intervals: tuple[tuple[int, int], ...]
@@ -117,6 +118,9 @@ class RequestRecord:
     latency_seconds: float = 0.0
     input_tokens: int | None = None
     output_tokens: int | None = None
+    provider_passes: int | None = None
+    field_confidences: tuple[tuple[str, float], ...] = ()
+    extracted_spans: tuple[Span, ...] = ()
 
     @property
     def original_characters(self) -> int:

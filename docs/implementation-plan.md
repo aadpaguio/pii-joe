@@ -244,7 +244,7 @@ Completed the first queue item's shared-core scope: Python 3.12 src-layout packa
 
 Verification: 19 offline tests, synthetic fixture validation (35 documents / 47 gold spans), Ruff lint/format, strict source type checking, local example, wheel/sdist build, and clean wheel installation. No live inference, dataset downloads, backend response fixtures, or calibration claims. The access register and model manifest explicitly retain unknowns.
 
-Follow-up milestone: verified OpenRouter/JeV with three authored combined-question requests (USD 0.000083286 total), captured synthetic response fixtures, and added a normalized async decision backend with explicit offsite consent and no retries. [Probe evidence](backend-probes.md) freezes the leaf-score convention. Subsequently, three Clairic requests succeeded (1,698 input tokens, estimated USD 0.00016980); empty/single/multiple lists and Unicode offsets were captured. [ADR 0004](adr/0004-clairic-list-field-confidence.md) records field-confidence provenance and limitations. Direct TypeSafe remains unprobed; long-window/truncation and multi-pass billing behavior remain unknown. Next: implement both concrete Detectors against deterministic fakes and these fixtures. The package now exposes `DecisionDetector` with the planned string-backend and async/blocking entry points. `ExtractionDetector` remains a target API.
+Follow-up milestone: verified OpenRouter/JeV with three authored combined-question requests (USD 0.000083286 total), captured synthetic response fixtures, and added a normalized async decision backend with explicit offsite consent and no retries. [Probe evidence](backend-probes.md) freezes the leaf-score convention. Subsequently, three Clairic requests succeeded (1,698 input tokens, estimated USD 0.00016980); empty/single/multiple lists and Unicode offsets were captured. [ADR 0004](adr/0004-clairic-list-field-confidence.md) records field-confidence provenance and limitations. Direct TypeSafe remains unprobed; long-window/truncation and multi-pass billing behavior remain unknown. Next: implement both concrete Detectors against deterministic fakes and these fixtures. The package now exposes `DecisionDetector` with the planned string-backend and async/blocking entry points. `ExtractionDetector` is now also implemented with the planned shared API.
 
 ## Decision bisection milestone — October 20
 
@@ -253,6 +253,14 @@ Implemented deterministic sentence roots and breadth-first bisection with strict
 Verification: 76 offline tests pass, covering threshold equality, dense stop/result reuse, Unicode offsets, protection, completion-order determinism, request limits, failure/cancellation cleanup, offsite consent, and concurrent run isolation. Ruff and strict source type checks pass; a scripted end-to-end example runs offline. No additional live inference calls were made for this milestone. Detailed defaults and limitations are in [decision-detector.md](decision-detector.md).
 
 Next: Clairic extraction adapter/Detector with validated field-confidence provenance, source maps and windowing, then the authored paired pilot. Live bisection accuracy and paired metrics have not yet been measured.
+
+## Extraction milestone — October 20
+
+Implemented the normalized ExtractionBackend contract and optional Clairic HTTP adapter, validating complete list fields, field-confidence provenance, grounded Python offsets, and truncation. ExtractionDetector submits sequential overlapping original-character windows, protects identical discovered Exact values before later calls, maps returned visible spans back through placeholders, deduplicates output while retaining direct evidence in the request ledger, and supports output propagation on/off. Provider passes remain separate from request/exposure counts. Costs remain dated input-token estimates; invoice/free-allocation and multi-pass billing remain unverified. Truncation is rejected with usage retained and no automatic retry.
+
+Verification: 123 offline tests pass, including captured live-schema normalization, null/guess rejection, malformed score/offset failures, Unicode, seam recovery, protection mapping, deduplication, request/cost limits, cancellation, and concurrent run isolation. Ruff/type checks, package builds, synthetic fixture validation, and offline examples pass. No additional live requests were made in this milestone. See [extraction-detector.md](extraction-detector.md) for default window controls and limitations.
+
+Next: build the normalized synthetic loader and paired evaluation harness, then run a bounded authored pilot through both real Detectors with explicit mappings and source-mapped exposure. The five reserved hard cases remain excluded from tuning.
 
 ## Immediate implementation queue
 

@@ -40,6 +40,15 @@ class SubmittedText:
                 return start + offset, end + offset
         raise ValueError("Region is protected or outside the submitted source map")
 
+    def original_interval(self, start: int, end: int) -> Interval:
+        """Map an entirely visible submitted span back to original offsets."""
+        for segment in self.segments:
+            a, b = segment.submitted
+            if not segment.protected and a <= start < end <= b:
+                offset = segment.original[0] - a
+                return start + offset, end + offset
+        raise ValueError("Returned span intersects protection or is outside the source map")
+
 
 def protect_context(text: str, context: Interval, protected: tuple[Interval, ...]) -> SubmittedText:
     start, end = context

@@ -2,7 +2,7 @@
 
 An async-first Python library for PII detection and local redaction. Decision-model bisection and extraction-model single-pass detection are separate planned contributions sharing one redaction API.
 
-**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, a live-probed OpenRouter decision backend, and DecisionDetector bisection with source-mapped protection and a text-free request ledger. The extraction adapter/Detector, windowing, evaluation, and demo remain pending. Core imports and offline tests require no credentials or network calls.
+**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, a live-probed OpenRouter decision backend, DecisionDetector bisection, and Clairic ExtractionDetector with sequential windows. Both paths use source-mapped protection and a text-free request ledger. Paired evaluation and the demo remain pending. Core imports and offline tests require no credentials or network calls.
 
 ## Development
 
@@ -73,4 +73,14 @@ Run a complete offline example with a scripted backend:
 
 ```sh
 uv run --all-extras python examples/decision_fake.py
+```
+
+## Clairic extraction
+
+Install `pii-joe[clairic]` and configure `CLOUDFLARE_ACCOUNT_ID` plus `CLOUDFLARE_AUTH_TOKEN` or `CLOUDFLARE_API_KEY` in your application's environment. `ExtractionDetector(backend="clairic", allow_offsite=True)` exposes the same async/blocking detection interface. It returns validated Exact spans from one request per fitting input/window and explicitly identifies **field-level confidence**, which is not an independent probability for each item. Truncation or invalid offsets fail; no partial successful result or silent retry is returned.
+
+See [windowing, score semantics and limits](docs/extraction-detector.md). Run the captured synthetic fixture offline with:
+
+```sh
+uv run --all-extras python examples/extraction_replay.py
 ```

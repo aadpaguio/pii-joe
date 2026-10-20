@@ -151,6 +151,9 @@ version = "0.1.0"
 source = { editable = "." }
 
 [package.optional-dependencies]
+clairic = [
+    { name = "httpx" },
+]
 openrouter = [
     { name = "httpx" },
 ]
@@ -165,8 +168,11 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "httpx", marker = "extra == 'openrouter'", specifier = "==0.28.1" }]
-provides-extras = ["openrouter"]
+requires-dist = [
+    { name = "httpx", marker = "extra == 'clairic'", specifier = "==0.28.1" },
+    { name = "httpx", marker = "extra == 'openrouter'", specifier = "==0.28.1" },
+]
+provides-extras = ["openrouter", "clairic"]
 
 [package.metadata.requires-dev]
 dev = [

@@ -16,7 +16,8 @@ from ..backends.base import (
 from ..offsets import Interval, protect_context
 from ..policy import Policy
 from ..propagation import propagate as propagate_exact
-from ..types import Cost, Detection, RequestRecord, ScoreProvenance, Span, probability
+from ..types import Detection, RequestRecord, ScoreProvenance, Span, probability
+from ._accounting import total_cost as _cost
 from .base import Detector
 
 
@@ -103,21 +104,6 @@ class _Node:
     region: Interval
     context: Interval
     dense_parent: Interval | None = None
-
-
-def _cost(records: tuple[RequestRecord, ...]) -> Cost:
-    if not records:
-        return Cost(0.0, "USD", "measured")
-    costs = [record.cost for record in records]
-    if any(cost.status == "unknown" for cost in costs):
-        return Cost()
-    currencies = {cost.currency for cost in costs}
-    if len(currencies) != 1:
-        return Cost()
-    amount = sum(cost.amount or 0 for cost in costs)
-    if any(cost.status == "estimated" for cost in costs):
-        return Cost(amount, costs[0].currency, "estimated")
-    return Cost(amount, costs[0].currency, "measured")
 
 
 class DecisionDetector(Detector):

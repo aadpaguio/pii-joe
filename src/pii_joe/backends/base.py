@@ -7,7 +7,7 @@ from types import MappingProxyType
 from typing import Literal, Protocol
 
 from ..policy import Policy
-from ..types import Cost, probability
+from ..types import Cost, Span, probability
 
 Question = Literal["presence", "category", "both"]
 
@@ -81,5 +81,51 @@ class DecisionBackend(Protocol):
 
         Pre-transport failures use BackendError(request_started=False). Other failures
         conservatively count as attempts that may have reached the execution endpoint.
+        """
+        ...
+
+
+@dataclass(frozen=True)
+class ExtractionResult:
+    """Normalized spans address submitted text; truncated results must not be consumed."""
+
+    model: str
+    spans: tuple["Span", ...] = ()
+    field_confidences: tuple[tuple[str, float], ...] = ()
+    request_id: str | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    provider_passes: int | None = None
+    cost: Cost = field(default_factory=Cost)
+    latency_seconds: float = 0.0
+    truncated: bool = False
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "spans", tuple(self.spans))
+        object.__setattr__(self, "field_confidences", tuple(self.field_confidences))
+        if not self.model:
+            raise ValueError("Returned model identity is required")
+        for count in (self.input_tokens, self.output_tokens, self.provider_passes):
+            if count is not None and (type(count) is not int or count < 0):
+                raise ValueError("Usage must be nonnegative integers or unknown")
+        for _, score in self.field_confidences:
+            probability(score)
+        if not math.isfinite(self.latency_seconds) or self.latency_seconds < 0:
+            raise ValueError("Latency must be finite and nonnegative")
+        if type(self.truncated) is not bool:
+            raise ValueError("Truncation must be explicit boolean")
+        if self.truncated and self.spans:
+            raise ValueError("Truncated results cannot expose usable spans")
+
+
+class ExtractionBackend(Protocol):
+    @property
+    def capabilities(self) -> BackendCapabilities: ...
+
+    async def extract(self, text: str, policy: Policy) -> ExtractionResult:
+        """One request with zero hidden retries. Explicitly flag truncation or fail.
+
+        Return Exact spans with submitted Python-string indices. Reject ungrounded
+        values, incomplete fields, and missing/malformed scores before returning.
         """
         ...
