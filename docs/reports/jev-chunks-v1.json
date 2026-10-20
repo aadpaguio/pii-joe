@@ -1,0 +1,103 @@
+{
+  "paired_documents": 30,
+  "budget": {
+    "max_calls": 1200,
+    "stop_after_usd": 0.03,
+    "attempts": 946,
+    "observed_usd": 0.017222058000000064,
+    "stopped": null
+  },
+  "sizes": {
+    "1": {
+      "gold": 446,
+      "non_pii": 1015,
+      "true_redacted": 270,
+      "excess_redacted": 219,
+      "recall": 0.6053811659192825,
+      "over_redaction": 0.21576354679802956,
+      "requests": 464,
+      "input_tokens": 201100,
+      "cost_usd": 0.0084462,
+      "miss_causes": {
+        "trimmed_boundary": 10,
+        "chose_none": 166
+      },
+      "emitted_spans": 59,
+      "spans_above_leaf_words": 0,
+      "max_emitted_words": 1,
+      "gold_characters_transmitted": 7306,
+      "returned_models": [
+        "typesafe/jev-1.13-20260917"
+      ],
+      "missed_by_category": {
+        "private_person": 67,
+        "private_address": 56,
+        "account_number": 36,
+        "private_email": 17,
+        "private_phone": 0,
+        "private_date": 0
+      }
+    },
+    "2": {
+      "gold": 446,
+      "non_pii": 1015,
+      "true_redacted": 320,
+      "excess_redacted": 270,
+      "recall": 0.7174887892376681,
+      "over_redaction": 0.2660098522167488,
+      "requests": 281,
+      "input_tokens": 121845,
+      "cost_usd": 0.00511749,
+      "miss_causes": {
+        "chose_none": 122,
+        "trimmed_boundary": 4
+      },
+      "emitted_spans": 48,
+      "spans_above_leaf_words": 0,
+      "max_emitted_words": 2,
+      "gold_characters_transmitted": 4704,
+      "returned_models": [
+        "typesafe/jev-1.13-20260917"
+      ],
+      "missed_by_category": {
+        "private_person": 49,
+        "private_address": 63,
+        "private_email": 0,
+        "private_phone": 0,
+        "account_number": 14,
+        "private_date": 0
+      }
+    },
+    "3": {
+      "gold": 446,
+      "non_pii": 1015,
+      "true_redacted": 390,
+      "excess_redacted": 330,
+      "recall": 0.874439461883408,
+      "over_redaction": 0.3251231527093596,
+      "requests": 201,
+      "input_tokens": 87104,
+      "cost_usd": 0.003658368,
+      "miss_causes": {
+        "trimmed_boundary": 5,
+        "chose_none": 43,
+        "below_redaction_cutoff": 8
+      },
+      "emitted_spans": 44,
+      "spans_above_leaf_words": 0,
+      "max_emitted_words": 3,
+      "gold_characters_transmitted": 3074,
+      "returned_models": [
+        "typesafe/jev-1.13-20260917"
+      ],
+      "missed_by_category": {
+        "private_address": 45,
+        "private_person": 11,
+        "private_email": 0,
+        "private_phone": 0,
+        "account_number": 0,
+        "private_date": 0
+      }
+    }
+  }
+}

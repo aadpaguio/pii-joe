@@ -1,0 +1,3649 @@
+{
+  "1": [
+    {
+      "document_id": "synthetic-probe-001",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-002",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-003",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-005",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-006",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-007",
+      "gold_characters": 9,
+      "missed_characters": 5,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 4
+      },
+      "misses": [
+        {
+          "start": 14,
+          "end": 15,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 6,
+            "region": [
+              10,
+              15
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.05
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.73
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.22
+              ]
+            ]
+          }
+        },
+        {
+          "start": 15,
+          "end": 19,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 7,
+            "region": [
+              15,
+              20
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.09
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.04
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.87
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-008",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-009",
+      "gold_characters": 15,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "gold_characters": 37,
+      "missed_characters": 37,
+      "causes": {
+        "chose_none": 37
+      },
+      "misses": [
+        {
+          "start": 28,
+          "end": 31,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 18,
+            "region": [
+              28,
+              31
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.01
+              ],
+              [
+                "private_address",
+                0.11
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.88
+              ]
+            ]
+          }
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 19,
+            "region": [
+              31,
+              39
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.1
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.9
+              ]
+            ]
+          }
+        },
+        {
+          "start": 39,
+          "end": 45,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 20,
+            "region": [
+              39,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.18
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.8200000000000001
+              ]
+            ]
+          }
+        },
+        {
+          "start": 45,
+          "end": 57,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 21,
+            "region": [
+              45,
+              57
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.24
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.76
+              ]
+            ]
+          }
+        },
+        {
+          "start": 57,
+          "end": 60,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 24,
+            "region": [
+              57,
+              60
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.26
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.74
+              ]
+            ]
+          }
+        },
+        {
+          "start": 60,
+          "end": 65,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 25,
+            "region": [
+              60,
+              66
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.02
+              ],
+              [
+                "private_address",
+                0.06
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.92
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-011",
+      "gold_characters": 11,
+      "missed_characters": 11,
+      "causes": {
+        "chose_none": 11
+      },
+      "misses": [
+        {
+          "start": 29,
+          "end": 40,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 10,
+            "region": [
+              29,
+              41
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.29
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.71
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-012",
+      "gold_characters": 10,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-013",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-014",
+      "gold_characters": 38,
+      "missed_characters": 5,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 4
+      },
+      "misses": [
+        {
+          "start": 9,
+          "end": 10,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 15,
+            "region": [
+              5,
+              10
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.92
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.08
+              ]
+            ]
+          }
+        },
+        {
+          "start": 10,
+          "end": 14,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 16,
+            "region": [
+              10,
+              16
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.05
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.12
+              ],
+              [
+                "private_phone",
+                0.01
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.82
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "gold_characters": 67,
+      "missed_characters": 25,
+      "causes": {
+        "trimmed_boundary": 3,
+        "chose_none": 22
+      },
+      "misses": [
+        {
+          "start": 13,
+          "end": 14,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 29,
+            "region": [
+              9,
+              14
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.03
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.85
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.12
+              ]
+            ]
+          }
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 30,
+            "region": [
+              14,
+              20
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.12
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.08
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.8
+              ]
+            ]
+          }
+        },
+        {
+          "start": 29,
+          "end": 31,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 42,
+            "region": [
+              29,
+              31
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.32
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.68
+              ]
+            ]
+          }
+        },
+        {
+          "start": 31,
+          "end": 38,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 43,
+            "region": [
+              31,
+              38
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.11
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.89
+              ]
+            ]
+          }
+        },
+        {
+          "start": 44,
+          "end": 45,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 31,
+            "region": [
+              38,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.54
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.01
+              ],
+              [
+                "none",
+                0.44
+              ]
+            ]
+          }
+        },
+        {
+          "start": 56,
+          "end": 57,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 15,
+            "region": [
+              45,
+              57
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.01
+              ],
+              [
+                "private_address",
+                0.57
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.41
+              ]
+            ]
+          }
+        },
+        {
+          "start": 57,
+          "end": 60,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 32,
+            "region": [
+              57,
+              60
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.06
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.9299999999999999
+              ]
+            ]
+          }
+        },
+        {
+          "start": 60,
+          "end": 65,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 33,
+            "region": [
+              60,
+              67
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.12
+              ],
+              [
+                "private_address",
+                0.25
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.02
+              ],
+              [
+                "private_phone",
+                0.01
+              ],
+              [
+                "private_date",
+                0.05
+              ],
+              [
+                "none",
+                0.55
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-016",
+      "gold_characters": 38,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-017",
+      "gold_characters": 16,
+      "missed_characters": 12,
+      "causes": {
+        "chose_none": 11,
+        "trimmed_boundary": 1
+      },
+      "misses": [
+        {
+          "start": 8,
+          "end": 13,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 13,
+            "region": [
+              8,
+              13
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.09
+              ],
+              [
+                "private_email",
+                0.01
+              ],
+              [
+                "private_person",
+                0.34
+              ],
+              [
+                "private_phone",
+                0.01
+              ],
+              [
+                "private_date",
+                0.02
+              ],
+              [
+                "none",
+                0.53
+              ]
+            ]
+          }
+        },
+        {
+          "start": 13,
+          "end": 16,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 14,
+            "region": [
+              13,
+              18
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.09
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.02
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.89
+              ]
+            ]
+          }
+        },
+        {
+          "start": 29,
+          "end": 30,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 20,
+            "region": [
+              25,
+              30
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.81
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.19
+              ]
+            ]
+          }
+        },
+        {
+          "start": 30,
+          "end": 33,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 21,
+            "region": [
+              30,
+              34
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.02
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.03
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.95
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "gold_characters": 24,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-019",
+      "gold_characters": 9,
+      "missed_characters": 9,
+      "causes": {
+        "chose_none": 9
+      },
+      "misses": [
+        {
+          "start": 44,
+          "end": 48,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 19,
+            "region": [
+              44,
+              48
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.01
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.23
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.28
+              ],
+              [
+                "none",
+                0.48
+              ]
+            ]
+          }
+        },
+        {
+          "start": 48,
+          "end": 53,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 20,
+            "region": [
+              48,
+              54
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.1
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.09
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.8099999999999999
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "gold_characters": 9,
+      "missed_characters": 5,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 4
+      },
+      "misses": [
+        {
+          "start": 50,
+          "end": 51,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 24,
+            "region": [
+              46,
+              51
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.02
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.73
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.25
+              ]
+            ]
+          }
+        },
+        {
+          "start": 51,
+          "end": 55,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 25,
+            "region": [
+              51,
+              56
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.05
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.02
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.93
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-021",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-022",
+      "gold_characters": 21,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-023",
+      "gold_characters": 27,
+      "missed_characters": 8,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 7
+      },
+      "misses": [
+        {
+          "start": 13,
+          "end": 14,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 15,
+            "region": [
+              10,
+              14
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.99
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.01
+              ]
+            ]
+          }
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 16,
+            "region": [
+              14,
+              22
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.12
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.02
+              ],
+              [
+                "private_phone",
+                0.01
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.85
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-024",
+      "gold_characters": 12,
+      "missed_characters": 5,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 4
+      },
+      "misses": [
+        {
+          "start": 23,
+          "end": 24,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 10,
+            "region": [
+              16,
+              24
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.98
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.02
+              ]
+            ]
+          }
+        },
+        {
+          "start": 24,
+          "end": 28,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 11,
+            "region": [
+              24,
+              30
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.06
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.93
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-025",
+      "gold_characters": 21,
+      "missed_characters": 18,
+      "causes": {
+        "chose_none": 17,
+        "trimmed_boundary": 1
+      },
+      "misses": [
+        {
+          "start": 13,
+          "end": 27,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 7,
+            "region": [
+              13,
+              28
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.01
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.11
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.88
+              ]
+            ]
+          }
+        },
+        {
+          "start": 42,
+          "end": 43,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 19,
+            "region": [
+              39,
+              43
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.01
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.86
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.13
+              ]
+            ]
+          }
+        },
+        {
+          "start": 43,
+          "end": 46,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 15,
+            "region": [
+              43,
+              47
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.03
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.04
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.93
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-026",
+      "gold_characters": 12,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-027",
+      "gold_characters": 17,
+      "missed_characters": 17,
+      "causes": {
+        "chose_none": 17
+      },
+      "misses": [
+        {
+          "start": 24,
+          "end": 41,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              24,
+              41
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.32
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.68
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-028",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-029",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-030",
+      "gold_characters": 19,
+      "missed_characters": 19,
+      "causes": {
+        "chose_none": 19
+      },
+      "misses": [
+        {
+          "start": 45,
+          "end": 49,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 20,
+            "region": [
+              45,
+              49
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.06
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.03
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.91
+              ]
+            ]
+          }
+        },
+        {
+          "start": 49,
+          "end": 53,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 21,
+            "region": [
+              49,
+              56
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.18
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.1
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.72
+              ]
+            ]
+          }
+        },
+        {
+          "start": 65,
+          "end": 76,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 7,
+            "region": [
+              65,
+              77
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.03
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.01
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.96
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "2": [
+    {
+      "document_id": "synthetic-probe-001",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-002",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-003",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-005",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-006",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-007",
+      "gold_characters": 9,
+      "missed_characters": 9,
+      "causes": {
+        "chose_none": 9
+      },
+      "misses": [
+        {
+          "start": 10,
+          "end": 19,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 4,
+            "region": [
+              10,
+              20
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.11
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.89
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-008",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-009",
+      "gold_characters": 15,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "gold_characters": 37,
+      "missed_characters": 35,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 34
+      },
+      "misses": [
+        {
+          "start": 30,
+          "end": 31,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              19,
+              31
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.67
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.33
+              ]
+            ]
+          }
+        },
+        {
+          "start": 31,
+          "end": 45,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 9,
+            "region": [
+              31,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.23
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.77
+              ]
+            ]
+          }
+        },
+        {
+          "start": 45,
+          "end": 57,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 12,
+            "region": [
+              45,
+              57
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.42
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.58
+              ]
+            ]
+          }
+        },
+        {
+          "start": 57,
+          "end": 65,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 13,
+            "region": [
+              57,
+              66
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.42
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.58
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-011",
+      "gold_characters": 11,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-012",
+      "gold_characters": 10,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-013",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-014",
+      "gold_characters": 38,
+      "missed_characters": 5,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 4
+      },
+      "misses": [
+        {
+          "start": 9,
+          "end": 10,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 7,
+            "region": [
+              0,
+              10
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.96
+              ],
+              [
+                "private_phone",
+                0.01
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.03
+              ]
+            ]
+          }
+        },
+        {
+          "start": 10,
+          "end": 14,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              10,
+              22
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.06
+              ],
+              [
+                "private_email",
+                0.09
+              ],
+              [
+                "private_person",
+                0.09
+              ],
+              [
+                "private_phone",
+                0.01
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.75
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "gold_characters": 67,
+      "missed_characters": 34,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 33
+      },
+      "misses": [
+        {
+          "start": 13,
+          "end": 14,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 15,
+            "region": [
+              0,
+              14
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.01
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.96
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.03
+              ]
+            ]
+          }
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 25,
+            "region": [
+              14,
+              20
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.3
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.3
+              ],
+              [
+                "private_phone",
+                0.01
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.39
+              ]
+            ]
+          }
+        },
+        {
+          "start": 29,
+          "end": 38,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 27,
+            "region": [
+              29,
+              38
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.49
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.5
+              ]
+            ]
+          }
+        },
+        {
+          "start": 38,
+          "end": 45,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 28,
+            "region": [
+              38,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.49
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.51
+              ]
+            ]
+          }
+        },
+        {
+          "start": 45,
+          "end": 57,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 16,
+            "region": [
+              45,
+              57
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.47
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.53
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-016",
+      "gold_characters": 38,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-017",
+      "gold_characters": 16,
+      "missed_characters": 16,
+      "causes": {
+        "chose_none": 16
+      },
+      "misses": [
+        {
+          "start": 8,
+          "end": 16,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 7,
+            "region": [
+              8,
+              18
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.01
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.22
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.77
+              ]
+            ]
+          }
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 12,
+            "region": [
+              25,
+              34
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.09
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.18
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.73
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "gold_characters": 24,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-019",
+      "gold_characters": 9,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "gold_characters": 9,
+      "missed_characters": 9,
+      "causes": {
+        "chose_none": 9
+      },
+      "misses": [
+        {
+          "start": 46,
+          "end": 55,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 11,
+            "region": [
+              46,
+              56
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.15
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.84
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-021",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-022",
+      "gold_characters": 21,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-023",
+      "gold_characters": 27,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-024",
+      "gold_characters": 12,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-025",
+      "gold_characters": 21,
+      "missed_characters": 18,
+      "causes": {
+        "chose_none": 17,
+        "trimmed_boundary": 1
+      },
+      "misses": [
+        {
+          "start": 13,
+          "end": 27,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              13,
+              28
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.02
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.23
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.75
+              ]
+            ]
+          }
+        },
+        {
+          "start": 42,
+          "end": 43,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 12,
+            "region": [
+              36,
+              43
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.95
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.05
+              ]
+            ]
+          }
+        },
+        {
+          "start": 43,
+          "end": 46,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 13,
+            "region": [
+              43,
+              47
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.1
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.05
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.85
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-026",
+      "gold_characters": 12,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-027",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-028",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-029",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-030",
+      "gold_characters": 19,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    }
+  ],
+  "3": [
+    {
+      "document_id": "synthetic-probe-001",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-002",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-003",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-005",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-006",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-007",
+      "gold_characters": 9,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-008",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-009",
+      "gold_characters": 15,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "gold_characters": 37,
+      "missed_characters": 35,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 34
+      },
+      "misses": [
+        {
+          "start": 30,
+          "end": 31,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              19,
+              31
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.68
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.32
+              ]
+            ]
+          }
+        },
+        {
+          "start": 31,
+          "end": 45,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 9,
+            "region": [
+              31,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.21
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.79
+              ]
+            ]
+          }
+        },
+        {
+          "start": 45,
+          "end": 65,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 10,
+            "region": [
+              45,
+              66
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.39
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.61
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-011",
+      "gold_characters": 11,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-012",
+      "gold_characters": 10,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-013",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-014",
+      "gold_characters": 38,
+      "missed_characters": 1,
+      "causes": {
+        "trimmed_boundary": 1
+      },
+      "misses": [
+        {
+          "start": 9,
+          "end": 10,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 6,
+            "region": [
+              0,
+              10
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.01
+              ],
+              [
+                "private_person",
+                0.98
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.01
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "gold_characters": 67,
+      "missed_characters": 11,
+      "causes": {
+        "trimmed_boundary": 3,
+        "below_redaction_cutoff": 8
+      },
+      "misses": [
+        {
+          "start": 13,
+          "end": 14,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 13,
+            "region": [
+              0,
+              14
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.04
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.94
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.02
+              ]
+            ]
+          }
+        },
+        {
+          "start": 44,
+          "end": 45,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 15,
+            "region": [
+              29,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.96
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.04
+              ]
+            ]
+          }
+        },
+        {
+          "start": 56,
+          "end": 57,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 16,
+            "region": [
+              45,
+              57
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.64
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.36
+              ]
+            ]
+          }
+        },
+        {
+          "start": 57,
+          "end": 65,
+          "cause": "below_redaction_cutoff",
+          "evidence": {
+            "ordinal": 7,
+            "region": [
+              57,
+              75
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "account_number",
+            "probabilities": [
+              [
+                "account_number",
+                0.46
+              ],
+              [
+                "private_address",
+                0.31
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.01
+              ],
+              [
+                "none",
+                0.21
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-016",
+      "gold_characters": 38,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-017",
+      "gold_characters": 16,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "gold_characters": 24,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-019",
+      "gold_characters": 9,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "gold_characters": 9,
+      "missed_characters": 9,
+      "causes": {
+        "chose_none": 9
+      },
+      "misses": [
+        {
+          "start": 46,
+          "end": 55,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              46,
+              56
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.21
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.03
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.76
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-021",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-022",
+      "gold_characters": 21,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-023",
+      "gold_characters": 27,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-024",
+      "gold_characters": 12,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-025",
+      "gold_characters": 21,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-026",
+      "gold_characters": 12,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-027",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-028",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-029",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-030",
+      "gold_characters": 19,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    }
+  ]
+}

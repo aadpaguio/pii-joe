@@ -1,0 +1,445 @@
+{
+  "identity": {
+    "revision": "bfdfac3e866be043c69c8e8b1b83a0e6c52a9e5e",
+    "files": {
+      "tests/fixtures/synthetic-probes.jsonl": "f63779472fcbcda629ade6e6d16105d11a99016859ca7276a4d889a8ec21b9f9",
+      "configs/synthetic-mapping.json": "59a17483b5a24b6944c44f467d2526c87ccf46ae3d3b125da443986f81fee963",
+      "uv.lock": "8a0329bf388a93f5fe8792da22a4399f55669639f1d3da5cc51d3132832f26e9",
+      "src/pii_joe/backends/jev.py": "74f069777ab7f1b751a0753cb6894958bed7d7681b2bd5443a0e2d4e3c3e28d5"
+    },
+    "configs": {
+      "1": {
+        "pruning_threshold": 0.05,
+        "leaf_words": 1,
+        "dense_max_words": 8,
+        "dense_threshold": 0.9,
+        "concurrency": 2,
+        "timeout_seconds": 30.0,
+        "max_calls": 128,
+        "max_sentence_characters": 16000,
+        "max_cost": null,
+        "cost_currency": "USD"
+      },
+      "2": {
+        "pruning_threshold": 0.05,
+        "leaf_words": 2,
+        "dense_max_words": 8,
+        "dense_threshold": 0.9,
+        "concurrency": 2,
+        "timeout_seconds": 30.0,
+        "max_calls": 128,
+        "max_sentence_characters": 16000,
+        "max_cost": null,
+        "cost_currency": "USD"
+      },
+      "3": {
+        "pruning_threshold": 0.05,
+        "leaf_words": 3,
+        "dense_max_words": 8,
+        "dense_threshold": 0.9,
+        "concurrency": 2,
+        "timeout_seconds": 30.0,
+        "max_calls": 128,
+        "max_sentence_characters": 16000,
+        "max_cost": null,
+        "cost_currency": "USD"
+      }
+    },
+    "policy": [
+      {
+        "name": "account_number",
+        "description": "Account identifiers, including bank and credit card numbers."
+      },
+      {
+        "name": "private_address",
+        "description": "A person's private physical or mailing address."
+      },
+      {
+        "name": "private_email",
+        "description": "A person's private email address."
+      },
+      {
+        "name": "private_person",
+        "description": "A private person's name or identifying personal reference."
+      },
+      {
+        "name": "private_phone",
+        "description": "A person's private telephone number."
+      },
+      {
+        "name": "private_date",
+        "description": "A private date associated with an individual."
+      }
+    ],
+    "order": [
+      [
+        "synthetic-probe-001",
+        "1"
+      ],
+      [
+        "synthetic-probe-001",
+        "3"
+      ],
+      [
+        "synthetic-probe-001",
+        "2"
+      ],
+      [
+        "synthetic-probe-002",
+        "3"
+      ],
+      [
+        "synthetic-probe-002",
+        "1"
+      ],
+      [
+        "synthetic-probe-002",
+        "2"
+      ],
+      [
+        "synthetic-probe-003",
+        "1"
+      ],
+      [
+        "synthetic-probe-003",
+        "2"
+      ],
+      [
+        "synthetic-probe-003",
+        "3"
+      ],
+      [
+        "synthetic-probe-004",
+        "1"
+      ],
+      [
+        "synthetic-probe-004",
+        "2"
+      ],
+      [
+        "synthetic-probe-004",
+        "3"
+      ],
+      [
+        "synthetic-probe-005",
+        "1"
+      ],
+      [
+        "synthetic-probe-005",
+        "2"
+      ],
+      [
+        "synthetic-probe-005",
+        "3"
+      ],
+      [
+        "synthetic-probe-006",
+        "2"
+      ],
+      [
+        "synthetic-probe-006",
+        "1"
+      ],
+      [
+        "synthetic-probe-006",
+        "3"
+      ],
+      [
+        "synthetic-probe-007",
+        "2"
+      ],
+      [
+        "synthetic-probe-007",
+        "3"
+      ],
+      [
+        "synthetic-probe-007",
+        "1"
+      ],
+      [
+        "synthetic-probe-008",
+        "1"
+      ],
+      [
+        "synthetic-probe-008",
+        "3"
+      ],
+      [
+        "synthetic-probe-008",
+        "2"
+      ],
+      [
+        "synthetic-probe-009",
+        "2"
+      ],
+      [
+        "synthetic-probe-009",
+        "3"
+      ],
+      [
+        "synthetic-probe-009",
+        "1"
+      ],
+      [
+        "synthetic-probe-010",
+        "2"
+      ],
+      [
+        "synthetic-probe-010",
+        "3"
+      ],
+      [
+        "synthetic-probe-010",
+        "1"
+      ],
+      [
+        "synthetic-probe-011",
+        "3"
+      ],
+      [
+        "synthetic-probe-011",
+        "1"
+      ],
+      [
+        "synthetic-probe-011",
+        "2"
+      ],
+      [
+        "synthetic-probe-012",
+        "2"
+      ],
+      [
+        "synthetic-probe-012",
+        "3"
+      ],
+      [
+        "synthetic-probe-012",
+        "1"
+      ],
+      [
+        "synthetic-probe-013",
+        "3"
+      ],
+      [
+        "synthetic-probe-013",
+        "1"
+      ],
+      [
+        "synthetic-probe-013",
+        "2"
+      ],
+      [
+        "synthetic-probe-014",
+        "1"
+      ],
+      [
+        "synthetic-probe-014",
+        "3"
+      ],
+      [
+        "synthetic-probe-014",
+        "2"
+      ],
+      [
+        "synthetic-probe-015",
+        "2"
+      ],
+      [
+        "synthetic-probe-015",
+        "3"
+      ],
+      [
+        "synthetic-probe-015",
+        "1"
+      ],
+      [
+        "synthetic-probe-016",
+        "2"
+      ],
+      [
+        "synthetic-probe-016",
+        "3"
+      ],
+      [
+        "synthetic-probe-016",
+        "1"
+      ],
+      [
+        "synthetic-probe-017",
+        "1"
+      ],
+      [
+        "synthetic-probe-017",
+        "2"
+      ],
+      [
+        "synthetic-probe-017",
+        "3"
+      ],
+      [
+        "synthetic-probe-018",
+        "2"
+      ],
+      [
+        "synthetic-probe-018",
+        "3"
+      ],
+      [
+        "synthetic-probe-018",
+        "1"
+      ],
+      [
+        "synthetic-probe-019",
+        "3"
+      ],
+      [
+        "synthetic-probe-019",
+        "1"
+      ],
+      [
+        "synthetic-probe-019",
+        "2"
+      ],
+      [
+        "synthetic-probe-020",
+        "2"
+      ],
+      [
+        "synthetic-probe-020",
+        "3"
+      ],
+      [
+        "synthetic-probe-020",
+        "1"
+      ],
+      [
+        "synthetic-probe-021",
+        "3"
+      ],
+      [
+        "synthetic-probe-021",
+        "1"
+      ],
+      [
+        "synthetic-probe-021",
+        "2"
+      ],
+      [
+        "synthetic-probe-022",
+        "1"
+      ],
+      [
+        "synthetic-probe-022",
+        "3"
+      ],
+      [
+        "synthetic-probe-022",
+        "2"
+      ],
+      [
+        "synthetic-probe-023",
+        "1"
+      ],
+      [
+        "synthetic-probe-023",
+        "3"
+      ],
+      [
+        "synthetic-probe-023",
+        "2"
+      ],
+      [
+        "synthetic-probe-024",
+        "2"
+      ],
+      [
+        "synthetic-probe-024",
+        "3"
+      ],
+      [
+        "synthetic-probe-024",
+        "1"
+      ],
+      [
+        "synthetic-probe-025",
+        "3"
+      ],
+      [
+        "synthetic-probe-025",
+        "1"
+      ],
+      [
+        "synthetic-probe-025",
+        "2"
+      ],
+      [
+        "synthetic-probe-026",
+        "2"
+      ],
+      [
+        "synthetic-probe-026",
+        "1"
+      ],
+      [
+        "synthetic-probe-026",
+        "3"
+      ],
+      [
+        "synthetic-probe-027",
+        "2"
+      ],
+      [
+        "synthetic-probe-027",
+        "3"
+      ],
+      [
+        "synthetic-probe-027",
+        "1"
+      ],
+      [
+        "synthetic-probe-028",
+        "1"
+      ],
+      [
+        "synthetic-probe-028",
+        "3"
+      ],
+      [
+        "synthetic-probe-028",
+        "2"
+      ],
+      [
+        "synthetic-probe-029",
+        "1"
+      ],
+      [
+        "synthetic-probe-029",
+        "2"
+      ],
+      [
+        "synthetic-probe-029",
+        "3"
+      ],
+      [
+        "synthetic-probe-030",
+        "1"
+      ],
+      [
+        "synthetic-probe-030",
+        "3"
+      ],
+      [
+        "synthetic-probe-030",
+        "2"
+      ]
+    ],
+    "seed": 593,
+    "threshold": 0.5,
+    "model": "typesafe/jev-1.13",
+    "max_calls": 1200,
+    "stop_after_usd": 0.03,
+    "retries": 0,
+    "scope": "30 authored development documents; reserved hard cases excluded"
+  },
+  "fingerprint": "acfac98c27c151c59b1e902b0e845a36b2446604d48e57b2dd885605e3b21c94"
+}

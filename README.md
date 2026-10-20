@@ -114,3 +114,14 @@ The [latest pilot report](docs/reports/synthetic-pilot-v3.md) includes all 30 pa
 Decision results trim surrounding whitespace at emission; traversal and request regions remain intact. Exact propagation checks word boundaries, so `Ann` does not spread into `Annual`. The [v3 pilot](docs/reports/synthetic-pilot-v3.md) includes a zero-call rescore of stored v2 outputs isolating these implementation fixes; v2 artifacts remain unchanged.
 
 The [pre-registered Jev batching probe](docs/jev-batching-protocol.md) completed 264 requests. Batching saved 35.1% per question but caused three pruning flips versus two from repeat noise, so **production requests remain separate**. Full noise/order/cost and question-limit results are in [backend-probes.md](docs/backend-probes.md#jev-batching-probe--pre-registered-development-experiment). No batching ADR or backend API expansion was adopted.
+
+## Why Jev misses PII, and what smaller chunks change
+
+The [saved-result analysis](docs/reports/jev-misses.md) explains the v2 misses:
+43 PII characters were rejected by the category step, and eight scored below
+the redaction cutoff. None were lost by stopping the search too early.
+
+The [chunk-size study](docs/reports/jev-chunks-v1.md) compares one-, two-, and
+three-word settings on all 30 development documents. Smaller chunks hid less
+innocent text, but they also missed more PII and required more requests. The
+report includes the counts, request evidence, cost, and a paper-ready chart.
