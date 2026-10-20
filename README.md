@@ -2,7 +2,7 @@
 
 An async-first Python library for PII detection and local redaction. Decision-model bisection and extraction-model single-pass detection are separate planned contributions sharing one redaction API.
 
-**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, a live-probed OpenRouter decision backend, DecisionDetector bisection, and Clairic ExtractionDetector with sequential windows. Both paths use source-mapped protection and a text-free request ledger. Paired evaluation and the demo remain pending. Core imports and offline tests require no credentials or network calls.
+**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, a live-probed OpenRouter decision backend, DecisionDetector bisection, and Clairic ExtractionDetector with sequential windows. Both paths use source-mapped protection and a text-free request ledger. A bounded paired synthetic evaluation harness is available; the demo remains pending. Core imports and offline tests require no credentials or network calls.
 
 ## Development
 
@@ -84,3 +84,14 @@ See [windowing, score semantics and limits](docs/extraction-detector.md). Run th
 ```sh
 uv run --all-extras python examples/extraction_replay.py
 ```
+
+## Paired authored pilot
+
+The [evaluation guide](docs/evaluation.md) describes the six-Category fixture mapping, character metrics, source-mapped exposure, run manifests, resumable cells and global budgets. Live execution is opt-in and requires a clean committed revision:
+
+```sh
+uv run --all-extras python scripts/run_synthetic_pilot.py --allow-offsite
+uv run --all-extras python scripts/report_synthetic_pilot.py
+```
+
+The 30 development probes are used; five reserved hard cases are excluded. Offline tests never make live inference calls.

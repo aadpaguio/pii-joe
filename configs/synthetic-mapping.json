@@ -1,0 +1,15 @@
+{
+  "version": "authored-default-intersection-v1",
+  "mapping": {
+    "person_name": "private_person",
+    "email": "private_email",
+    "phone": "private_phone",
+    "postal_address": "private_address",
+    "account_id": "account_number",
+    "date_of_birth": "private_date",
+    "ip_address": null
+  },
+  "excluded_reason": {
+    "ip_address": "No corresponding default Category; its annotated positions are unscorable."
+  }
+}
