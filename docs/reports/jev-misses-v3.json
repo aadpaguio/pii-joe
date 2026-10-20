@@ -1,0 +1,643 @@
+{
+  "source": "results/synthetic-pilot-v3",
+  "threshold": 0.5,
+  "prune_threshold": 0.05,
+  "gold_characters": 446,
+  "missed_characters": 56,
+  "causes": {
+    "trimmed_boundary": 5,
+    "chose_none": 43,
+    "below_redaction_cutoff": 8
+  },
+  "documents": [
+    {
+      "document_id": "synthetic-probe-001",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-002",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-003",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-005",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-006",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-007",
+      "gold_characters": 9,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-008",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-009",
+      "gold_characters": 15,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "gold_characters": 37,
+      "missed_characters": 35,
+      "causes": {
+        "trimmed_boundary": 1,
+        "chose_none": 34
+      },
+      "misses": [
+        {
+          "start": 30,
+          "end": 31,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              19,
+              31
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.59
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.41
+              ]
+            ]
+          }
+        },
+        {
+          "start": 31,
+          "end": 45,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 9,
+            "region": [
+              31,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.16
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.84
+              ]
+            ]
+          }
+        },
+        {
+          "start": 45,
+          "end": 65,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 10,
+            "region": [
+              45,
+              66
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.38
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.62
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-011",
+      "gold_characters": 11,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-012",
+      "gold_characters": 10,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-013",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-014",
+      "gold_characters": 38,
+      "missed_characters": 1,
+      "causes": {
+        "trimmed_boundary": 1
+      },
+      "misses": [
+        {
+          "start": 9,
+          "end": 10,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 6,
+            "region": [
+              0,
+              10
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.0
+              ],
+              [
+                "private_email",
+                0.01
+              ],
+              [
+                "private_person",
+                0.98
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.01
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "gold_characters": 67,
+      "missed_characters": 11,
+      "causes": {
+        "trimmed_boundary": 3,
+        "below_redaction_cutoff": 8
+      },
+      "misses": [
+        {
+          "start": 13,
+          "end": 14,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 13,
+            "region": [
+              0,
+              14
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_person",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.03
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.95
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.02
+              ]
+            ]
+          }
+        },
+        {
+          "start": 44,
+          "end": 45,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 15,
+            "region": [
+              29,
+              45
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.95
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.05
+              ]
+            ]
+          }
+        },
+        {
+          "start": 56,
+          "end": 57,
+          "cause": "trimmed_boundary",
+          "evidence": {
+            "ordinal": 16,
+            "region": [
+              45,
+              57
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.58
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.0
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.42
+              ]
+            ]
+          }
+        },
+        {
+          "start": 57,
+          "end": 65,
+          "cause": "below_redaction_cutoff",
+          "evidence": {
+            "ordinal": 7,
+            "region": [
+              57,
+              75
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "private_address",
+            "probabilities": [
+              [
+                "account_number",
+                0.35
+              ],
+              [
+                "private_address",
+                0.42
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.01
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.01
+              ],
+              [
+                "none",
+                0.21
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-016",
+      "gold_characters": 38,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-017",
+      "gold_characters": 16,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "gold_characters": 24,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-019",
+      "gold_characters": 9,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "gold_characters": 9,
+      "missed_characters": 9,
+      "causes": {
+        "chose_none": 9
+      },
+      "misses": [
+        {
+          "start": 46,
+          "end": 55,
+          "cause": "chose_none",
+          "evidence": {
+            "ordinal": 8,
+            "region": [
+              46,
+              56
+            ],
+            "question": "category",
+            "p_yes": null,
+            "choice": "none",
+            "probabilities": [
+              [
+                "account_number",
+                0.0
+              ],
+              [
+                "private_address",
+                0.18
+              ],
+              [
+                "private_email",
+                0.0
+              ],
+              [
+                "private_person",
+                0.03
+              ],
+              [
+                "private_phone",
+                0.0
+              ],
+              [
+                "private_date",
+                0.0
+              ],
+              [
+                "none",
+                0.79
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-021",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-022",
+      "gold_characters": 21,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-023",
+      "gold_characters": 27,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-024",
+      "gold_characters": 12,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-025",
+      "gold_characters": 21,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-026",
+      "gold_characters": 12,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-027",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-028",
+      "gold_characters": 17,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-029",
+      "gold_characters": 0,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    },
+    {
+      "document_id": "synthetic-probe-030",
+      "gold_characters": 19,
+      "missed_characters": 0,
+      "causes": {},
+      "misses": []
+    }
+  ]
+}
