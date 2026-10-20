@@ -21,6 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="results/synthetic-pilot-v2")
     parser.add_argument("--name", default="synthetic-pilot-v2")
+    parser.add_argument("--prior-run")
+    parser.add_argument("--diagnostic")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9-]+", args.name):
         parser.error("Report name must use lowercase letters, numbers and hyphens")
@@ -33,6 +35,37 @@ def main():
     reports.mkdir(exist_ok=True)
     configs = ROOT / "configs/runs"
     configs.mkdir(exist_ok=True)
+    prior = diagnostic = None
+    if args.prior_run:
+        prior_path = Path(args.prior_run)
+        prior = json.loads((prior_path / "summary.json").read_text())
+        prior_manifest = json.loads((prior_path / "manifest.json").read_text())
+        (reports / "synthetic-pilot-initial-incomplete.json").write_text(
+            json.dumps(prior, indent=2) + "\n"
+        )
+        (configs / "synthetic-pilot-initial-incomplete.json").write_text(
+            json.dumps(prior_manifest, indent=2) + "\n"
+        )
+    if args.diagnostic:
+        diagnostic = json.loads(Path(args.diagnostic).read_text())
+        tokens = diagnostic["response"]["result"]["usage"]["input_tokens"]
+        diagnostic = {"attempts": 1, "estimated_usd": tokens * 0.10 / 1_000_000}
+    if prior is not None:
+        summary["prior_execution_accounting"] = {
+            "prior_fingerprint": prior["fingerprint"],
+            "prior_attempts": prior["budget"]["attempts"],
+            "prior_known_usd": prior["budget"]["observed_usd"],
+            "prior_unknown_cost_attempts": sum(
+                method["unknown_cost_attempts"] for method in prior["methods"].values()
+            ),
+            "diagnostic": diagnostic,
+            "combined_attempts": prior["budget"]["attempts"]
+            + summary["budget"]["attempts"]
+            + (diagnostic["attempts"] if diagnostic else 0),
+            "combined_known_usd": prior["budget"]["observed_usd"]
+            + summary["budget"]["observed_usd"]
+            + (diagnostic["estimated_usd"] if diagnostic else 0),
+        }
     (reports / f"{args.name}.json").write_text(json.dumps(summary, indent=2) + "\n")
     (configs / f"{args.name}.json").write_text(json.dumps(manifest, indent=2) + "\n")
     lines = [
@@ -141,6 +174,25 @@ def main():
         "latency records, not fresh latency measurements.",
         "",
     ]
+    if prior is not None:
+        accounting = summary["prior_execution_accounting"]
+        lines += [
+            "## Prior stopped run and diagnostic",
+            "",
+            "The first run stopped on the older parser's repeated-value contract rejection. "
+            "Its [summary](synthetic-pilot-initial-incomplete.json) and "
+            "[manifest](../../configs/runs/synthetic-pilot-initial-incomplete.json) "
+            "remain separate. "
+            "The diagnostic is preserved as a synthetic regression fixture and was not substituted "
+            "into the failed evaluation cell.",
+            "",
+            f"Across prior run, diagnostic and corrected run: **{accounting['combined_attempts']} "
+            f"attempts**, **USD {accounting['combined_known_usd']:.9f} in known reported/estimated "
+            f"usage**, plus {accounting['prior_unknown_cost_attempts']} "
+            "earlier unknown-cost attempt. "
+            "Results above use only the corrected run. Cached replay added no calls.",
+            "",
+        ]
     (reports / f"{args.name}.md").write_text("\n".join(lines))
     print(
         "Published summary, manifest and Markdown report; no original text or credentials exported"

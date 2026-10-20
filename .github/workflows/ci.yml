@@ -19,4 +19,5 @@ jobs:
       - run: uv run --all-extras python examples/local_redaction.py
       - run: uv run --all-extras python examples/decision_fake.py
       - run: uv run --all-extras python examples/extraction_replay.py
+      - run: uv run --all-extras python scripts/check_notebook.py
       - run: uv build

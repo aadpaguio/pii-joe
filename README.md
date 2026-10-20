@@ -2,7 +2,7 @@
 
 An async-first Python library for PII detection and local redaction. Decision-model bisection and extraction-model single-pass detection are separate planned contributions sharing one redaction API.
 
-**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, a live-probed OpenRouter decision backend, DecisionDetector bisection, and Clairic ExtractionDetector with sequential windows. Both paths use source-mapped protection and a text-free request ledger. A bounded paired synthetic evaluation harness is available; the demo remains pending. Core imports and offline tests require no credentials or network calls.
+**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, a live-probed OpenRouter decision backend, DecisionDetector bisection, and Clairic ExtractionDetector with sequential windows. Both paths use source-mapped protection and a text-free request ledger. The 30-document paired synthetic pilot and an interactive Jupyter demo are available; baselines, calibration, integration and the local web app remain pending. Core imports and offline tests require no credentials or network calls.
 
 ## Development
 
@@ -95,3 +95,16 @@ uv run --all-extras python scripts/report_synthetic_pilot.py
 ```
 
 The 30 development probes are used; five reserved hard cases are excluded. Offline tests never make live inference calls.
+
+## Jupyter demonstration
+
+Open [notebooks/pii_joe_demo.ipynb](notebooks/pii_joe_demo.ipynb):
+
+```sh
+uv sync --locked --all-extras
+uv run --all-extras jupyter lab notebooks/pii_joe_demo.ipynb
+```
+
+Run All uses scripted/captured synthetic backends, an interactive zero-call redaction slider, and saved real pilot metrics/plots. Hosted calls are disabled unless you explicitly set `RUN_LIVE=True` in the optional section. The notebook is saved with verified offline outputs. CI executes it with HTTP blocked and checks that widget changes make no backend calls.
+
+The [corrected pilot report](docs/reports/synthetic-pilot-v2.md) includes all 30 pairs and separately accounts for the initial stopped run and diagnostic. Scores are not calibrated across methods; results are authored development evidence.

@@ -1,0 +1,139 @@
+{
+  "identity": {
+    "schema_version": 1,
+    "git_revision": "aad799f9041ff469ce316b8ce29b2d66a29ea2bf",
+    "dataset_sha256": "f63779472fcbcda629ade6e6d16105d11a99016859ca7276a4d889a8ec21b9f9",
+    "mapping": {
+      "version": "authored-default-intersection-v1",
+      "mapping": {
+        "person_name": "private_person",
+        "email": "private_email",
+        "phone": "private_phone",
+        "postal_address": "private_address",
+        "account_id": "account_number",
+        "date_of_birth": "private_date",
+        "ip_address": null
+      },
+      "excluded_reason": {
+        "ip_address": "No corresponding default Category; its annotated positions are unscorable."
+      }
+    },
+    "mapping_sha256": "59a17483b5a24b6944c44f467d2526c87ccf46ae3d3b125da443986f81fee963",
+    "dependency_lock_sha256": "3257153f920073ac16e4a9bf65c2279a01c29c0efdc775c43b6ad86de54bcef5",
+    "policy": [
+      {
+        "name": "account_number",
+        "description": "Account identifiers, including bank and credit card numbers."
+      },
+      {
+        "name": "private_address",
+        "description": "A person's private physical or mailing address."
+      },
+      {
+        "name": "private_email",
+        "description": "A person's private email address."
+      },
+      {
+        "name": "private_person",
+        "description": "A private person's name or identifying personal reference."
+      },
+      {
+        "name": "private_phone",
+        "description": "A person's private telephone number."
+      },
+      {
+        "name": "private_date",
+        "description": "A private date associated with an individual."
+      }
+    ],
+    "policy_sha256": "512692a15b531b370d0000a3f8cb023376bd40eb7252cfa7ed7edf24a60b0032",
+    "decision_prompt_source_sha256": "74f069777ab7f1b751a0753cb6894958bed7d7681b2bd5443a0e2d4e3c3e28d5",
+    "extraction_prompt_source_sha256": "f6003b3da2808101a4e9f354174340fb87bc11260dda70866314727ecc500d30",
+    "decision_config": {
+      "pruning_threshold": 0.05,
+      "leaf_words": 3,
+      "dense_max_words": 8,
+      "dense_threshold": 0.9,
+      "concurrency": 2,
+      "timeout_seconds": 30.0,
+      "max_calls": 64,
+      "max_sentence_characters": 16000,
+      "max_cost": null,
+      "cost_currency": "USD"
+    },
+    "extraction_config": {
+      "window_characters": 4000,
+      "overlap_characters": 512,
+      "max_calls": 16,
+      "timeout_seconds": 30.0,
+      "max_cost": null,
+      "cost_currency": "USD"
+    },
+    "decision_model": "typesafe/jev-1.13",
+    "extraction_model": "@cf/cloudflare/clairic",
+    "endpoints": {
+      "decision": "https://openrouter.ai/api/alpha/decisions",
+      "extraction": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/run/@cf/cloudflare/clairic"
+    },
+    "thresholds": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "propagate": true,
+    "document_ids": [
+      "synthetic-probe-001",
+      "synthetic-probe-002",
+      "synthetic-probe-003",
+      "synthetic-probe-004",
+      "synthetic-probe-005",
+      "synthetic-probe-006",
+      "synthetic-probe-007",
+      "synthetic-probe-008",
+      "synthetic-probe-009",
+      "synthetic-probe-010",
+      "synthetic-probe-011",
+      "synthetic-probe-012",
+      "synthetic-probe-013",
+      "synthetic-probe-014",
+      "synthetic-probe-015",
+      "synthetic-probe-016",
+      "synthetic-probe-017",
+      "synthetic-probe-018",
+      "synthetic-probe-019",
+      "synthetic-probe-020",
+      "synthetic-probe-021",
+      "synthetic-probe-022",
+      "synthetic-probe-023",
+      "synthetic-probe-024",
+      "synthetic-probe-025",
+      "synthetic-probe-026",
+      "synthetic-probe-027",
+      "synthetic-probe-028",
+      "synthetic-probe-029",
+      "synthetic-probe-030"
+    ],
+    "max_requests": 285,
+    "stop_after_usd": 0.0475,
+    "python": "3.12.10",
+    "httpx": "0.28.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "run_order": "document order, decision then extraction; documents sequential",
+    "seed": null,
+    "retries": 0,
+    "cost_semantics": "OpenRouter reported USD; Clairic estimated at 0.10 USD/M input tokens; combined observed-cost stop is not a provider-enforced cap",
+    "latency_semantics": "original uncached end-to-end samples including client setup/network; resume replays stored accuracy without new latency measurements",
+    "scope": "authored development pilot; six-Category intersection; reserved hard cases excluded"
+  },
+  "fingerprint": "f016b06ee88040e0594f304b0d33542620be7d89f1f04b134edb130fe9cfb95d",
+  "created_at": "2026-10-20T19:05:40.886156+00:00"
+}

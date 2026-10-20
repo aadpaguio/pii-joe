@@ -262,6 +262,16 @@ Verification: 123 offline tests pass, including captured live-schema normalizati
 
 Next: build the normalized synthetic loader and paired evaluation harness, then run a bounded authored pilot through both real Detectors with explicit mappings and source-mapped exposure. The five reserved hard cases remain excluded from tuning.
 
+## Paired authored pilot and notebook — October 20
+
+Implemented the strict normalized synthetic loader, explicit six-Category mapping (IP positions unscorable), character-union recall/over-redaction, repeated source-mapped exposure, bounded cross-method requests/cost stops, code/data/Policy/prompt/lockfile manifests, atomically cached text-free cells, and paired summary/report generation. Resume restores all cached usage before new requests and rejects changed settings/revisions.
+
+The first run stopped at a repeated-value schema rejection after 15 pairs. A separate authored diagnostic established that Clairic may return unique values plus multiple occurrence spans; the parser now validates grounded membership instead of equal array lengths. The failed run and diagnostic remain separately accounted for. A fresh corrected run at `aad799f` completed 30 pairs / 60 cells: 204 decision requests, 29 extraction requests, USD 0.005031002 reported/estimated usage, no failures. A real 60-cell replay made no new calls. At the fixed 0.5 threshold, decision recall/over-redaction were 88.57%/35.96%; extraction 81.39%/2.36%. These authored development results are not held-out accuracy or calibration claims. Across initial run, diagnostic and corrected run: 348 attempts, known reported/estimated usage USD 0.007525042, with one earlier failed attempt's cost unknown (included in the attempt count).
+
+The [pilot report](reports/synthetic-pilot-v2.md) links the manifests and micro counts. The [Jupyter notebook](../notebooks/pii_joe_demo.ipynb) includes offline API demos, a zero-call threshold/mode widget, saved pilot comparison plots, and an explicitly disabled optional live section. Verification: 132 offline tests, lint/format/type checks, package build, and notebook execution with HTTP blocked; widget changes add zero backend calls. Optional notebook dependencies are isolated from the dependency-free core.
+
+Next: inspect Category/document-level errors, add the first baseline and local heat-map app, then the single PIIGuard framework integration. Calibration and held-out evaluation remain future milestones; no thresholds were fitted to this pilot. Long-window/provider truncation limits and invoice reconciliation remain open.
+
 ## Immediate implementation queue
 
 1. Bootstrap the package, offline checks, and synthetic fixtures; implement shared types and redaction/restore.

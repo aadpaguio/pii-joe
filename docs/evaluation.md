@@ -46,3 +46,17 @@ This exports only a text-free JSON summary, run manifest and Markdown report. Ra
 The first live run (`results/synthetic-pilot-v1`, code aca046e) stopped at document 16 after the Clairic parser rejected unequal value/span counts. It completed 15 pairs, 32 cells and 114 attempts, with USD 0.00244914 in known reported/estimated usage plus one unknown-cost failed attempt. A separate one-request diagnostic on that authored repeated-value input returned one unique value with two valid occurrence spans. Its 449 input tokens imply estimated USD 0.00004490. Both outputs are retained; the diagnostic is not scored as a replacement for the failed cell.
 
 The corrected parser validates grounded membership rather than positional alignment, with a captured repeated-value regression fixture. A fresh 30-document run uses its own code-pinned manifest under `results/synthetic-pilot-v2`. Its 285-request cap reserves the previous 114 attempts plus one diagnostic within 400 combined requests. Its USD 0.0475 observed-cost stop reserves prior known usage; the earlier failed attempt still has unknown cost, so this is not a claim of a hard all-attempt billing cap. Results from different revisions are not silently mixed.
+
+The corrected run completed all 30 pairs / 60 cells with no failures at revision `aad799f`. It made 233 requests (204 decision, 29 extraction; the empty document makes no calls), with USD 0.005031002 in reported/estimated usage. A real resume check replayed all 60 cached cells without additional calls. At threshold 0.5: decision character recall 88.57%, over-redaction 35.96%; extraction character recall 81.39%, over-redaction 2.36%. These are development results, not held-out estimates.
+
+The [published report](reports/synthetic-pilot-v2.md) and JSON summary keep the corrected run separate from initial attempts. To regenerate the report including historical accounting from local caches, run:
+
+```sh
+uv run --all-extras python scripts/report_synthetic_pilot.py \
+  --prior-run results/synthetic-pilot-v1 \
+  --diagnostic results/clairic-diagnostic-016.json
+```
+
+## Notebook
+
+[pii_joe_demo.ipynb](../notebooks/pii_joe_demo.ipynb) demonstrates the two APIs with offline scripted/captured backends, threshold/mode widgets, restoration, the repeated-value contract, and saved real pilot results/plots. Run All does not load credentials or call hosted models. Its optional live section explicitly opts in to both providers and uses a shared 12-request / USD 0.005 observed-cost budget. CI executes the notebook with HTTP blocked and verifies that changing widget controls makes no extra backend calls. To refresh verified offline outputs, run `uv run --all-extras python scripts/check_notebook.py --write`.
