@@ -60,3 +60,17 @@ uv run --all-extras python scripts/report_synthetic_pilot.py \
 ## Notebook
 
 [pii_joe_demo.ipynb](../notebooks/pii_joe_demo.ipynb) now focuses on one authored email and six short code cells: detect, redact, restore, and reuse the result at different thresholds. Recorded-response setup is isolated in `notebooks/demo_support.py`. A slider adds no backend calls. Real-provider setup is reference Markdown only; Run All never loads credentials or makes hosted calls. The detailed pilot results, regression evidence, and accounting remain in the linked reports/tests rather than the beginner walkthrough. CI executes the notebook with HTTP blocked and checks restoration and zero-call threshold changes. Refresh verified offline outputs with `uv run --all-extras python scripts/check_notebook.py --write`.
+
+## V3: implementation corrections, same model targets
+
+The fixes were committed at `3401178` before running `synthetic-pilot-v3`: trim emitted decision spans only, and bound Exact propagation at word-character edges. The fresh run completed all 30 pairs with 230 requests and USD 0.00497993 in reported/estimated usage. Jev returned the same `typesafe/jev-1.13-20260917` snapshot. At threshold 0.5, decision recall/over-redaction were 87.44%/33.79%, and extraction remained 81.39%/2.36%.
+
+The [v3 report](reports/synthetic-pilot-v3.md) attributes the implementation improvement separately from ordinary live-response variation: the same stored v2 decision outputs rescore from 365 to 339 excess-redacted characters after trimming, with no model calls; live v3 has 343. No upgraded model is claimed. The [counterfactual counts](reports/synthetic-pilot-v3-v2-replay.json) do not pretend to replay changed protection/scheduling. V2 reports/manifests remain unchanged. Regenerate from local caches using `uv run --all-extras python scripts/report_span_fixes.py`.
+
+## Jev batching experiment
+
+[The pre-registered protocol](jev-batching-protocol.md) and selected cases were committed at `c0c177d` before execution. Forty split events across 24 sentence contexts supplied the sibling test. Six leaf regions and a composed 32-sentence development input supplied descriptive combined-leaf and limit checks. All 264 planned requests completed for provider-reported USD 0.005823468, below the USD 0.02 observed stop. No reserved hard cases or external data were used.
+
+The [results](backend-probes.md#jev-batching-probe--pre-registered-development-experiment) failed the adoption rule despite 35.07% savings per question: batching caused three prune flips versus two for repeat noise, and the largest order delta exceeded noise. Production scheduling and the single-region backend contract therefore remain unchanged. Combined-leaf agreement (6/6) and successful limit tests up to 32 questions do not override those gates. No ADR 0005 is warranted for adoption.
+
+Reproduce the analysis (no model calls) from the ignored raw artifact with `uv run --all-extras python scripts/report_jev_batching.py`. A new live run requires explicit `--allow-offsite`, a clean committed tree, the committed case spec, a fresh `--output`, and the same pre-registered USD 0.02 stop. The script refuses to overwrite/repeat an existing raw artifact.

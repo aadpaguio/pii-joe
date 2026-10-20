@@ -100,7 +100,7 @@ def test_mask_and_private_representations():
         redact(detection, mode="wrong")
 
 
-def test_exact_propagation_case_sensitive_overlapping_and_deduplicated():
+def test_exact_propagation_case_sensitive_bounded_and_deduplicated():
     detection = Detection("ana banana Ana", (span(0, 3), span(0, 3, 0.7)))
     result = propagate(detection)
     assert [(s.start, s.end) for s in result.spans] == [(0, 3)]

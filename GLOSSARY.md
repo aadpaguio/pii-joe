@@ -76,7 +76,7 @@ _Avoid_: token (clashes with model tokens)
 Putting the original PII values back in place of Placeholders, using the lookup kept by the caller.
 
 **Propagation**:
-Marking identical, case-sensitive occurrences at word boundaries of an Exact span's text once one occurrence has been detected.
+Marking identical, case-sensitive occurrences of an Exact span's text at word boundaries once one occurrence has been detected.
 
 **Offsite**:
 Describes a Detector whose model runs on someone else's servers, so the text leaves the caller's machine.

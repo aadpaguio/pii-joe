@@ -107,4 +107,10 @@ uv run --all-extras jupyter lab notebooks/pii_joe_demo.ipynb
 
 The notebook follows one authored email through **detect → redact → restore** in six short code cells. Run All replays a captured synthetic response offline. A slider reuses the stored Detection with zero new model calls. Real-provider setup is shown only as reference code, and the detailed pilot report is linked separately. The replay plumbing lives in `notebooks/demo_support.py`. The notebook is saved with verified offline outputs; CI executes it with HTTP blocked and checks that threshold changes make no backend calls.
 
-The [corrected pilot report](docs/reports/synthetic-pilot-v2.md) includes all 30 pairs and separately accounts for the initial stopped run and diagnostic. Scores are not calibrated across methods; results are authored development evidence.
+The [latest pilot report](docs/reports/synthetic-pilot-v3.md) includes all 30 pairs and separately accounts for the initial stopped run and diagnostic. Scores are not calibrated across methods; results are authored development evidence.
+
+## Span fixes and batching evidence
+
+Decision results trim surrounding whitespace at emission; traversal and request regions remain intact. Exact propagation checks word boundaries, so `Ann` does not spread into `Annual`. The [v3 pilot](docs/reports/synthetic-pilot-v3.md) includes a zero-call rescore of stored v2 outputs isolating these implementation fixes; v2 artifacts remain unchanged.
+
+The [pre-registered Jev batching probe](docs/jev-batching-protocol.md) completed 264 requests. Batching saved 35.1% per question but caused three pruning flips versus two from repeat noise, so **production requests remain separate**. Full noise/order/cost and question-limit results are in [backend-probes.md](docs/backend-probes.md#jev-batching-probe--pre-registered-development-experiment). No batching ADR or backend API expansion was adopted.

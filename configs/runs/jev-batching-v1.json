@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-10-20T20:43:35.566170+00:00",
+  "git_revision": "c0c177dafde5204d1fe29b34de53bfa2301d7ee6",
+  "spec_sha256": "b8fbb095b7e81d5ebe886933501e2ff76ffef771bcea3c408128198d5f089e85",
+  "retries": 0,
+  "max_requests": 264,
+  "stop_after_usd": 0.02,
+  "endpoint": "https://openrouter.ai/api/alpha/decisions",
+  "raw_artifact_sha256": "29085a868f59705c86cc7a39328bff2514216636c43eae23bb02863a01657562",
+  "returned_models": [
+    "typesafe/jev-1.13-20260917"
+  ]
+}

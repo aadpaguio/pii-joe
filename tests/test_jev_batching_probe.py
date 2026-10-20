@@ -100,3 +100,29 @@ def test_incomplete_probability_vector_is_not_a_valid_answer():
     payload = {"questions": {"r1": {"type": "noul"}, "r2": {"type": "noul"}}}
     body = {"model": "fixed", "answers": {"r1": {"type": "noul", "noul": 0.1}}}
     assert not probe.validate_response(body, payload)
+
+
+def test_captured_batching_examples_preserve_repeat_bytes_and_swapped_order():
+    import hashlib
+
+    fixture = json.loads(
+        (ROOT / "tests/fixtures/openrouter/jev-batching-examples.json").read_text()
+    )
+    records = fixture["records"]
+    for record in records:
+        assert record["valid"]
+        assert probe.validate_response(record["response"], record["request"])
+        encoded = json.dumps(
+            record["request"], ensure_ascii=False, separators=(",", ":"), allow_nan=False
+        ).encode()
+        assert hashlib.sha256(encoded).hexdigest() == record["request_sha256"]
+        assert list(record["request"]["questions"]) == record["question_order"]
+    pair = [record for record in records if record["case"] == "pair-00"]
+    for side in (0, 1):
+        a = next(r for r in pair if r["condition"] == "A" and r["side"] == side)
+        repeat = next(r for r in pair if r["condition"] == "A_repeat" and r["side"] == side)
+        assert a["request_sha256"] == repeat["request_sha256"]
+    batch = next(r for r in pair if r["condition"] == "B")
+    swapped = next(r for r in pair if r["condition"] == "B_swap")
+    assert batch["request"] == swapped["request"]
+    assert batch["question_order"] == list(reversed(swapped["question_order"]))
