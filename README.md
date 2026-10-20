@@ -105,6 +105,6 @@ uv sync --locked --all-extras
 uv run --all-extras jupyter lab notebooks/pii_joe_demo.ipynb
 ```
 
-Run All uses scripted/captured synthetic backends, an interactive zero-call redaction slider, and saved real pilot metrics/plots. Hosted calls are disabled unless you explicitly set `RUN_LIVE=True` in the optional section. The notebook is saved with verified offline outputs. CI executes it with HTTP blocked and checks that widget changes make no backend calls.
+The notebook follows one authored email through **detect → redact → restore** in six short code cells. Run All replays a captured synthetic response offline. A slider reuses the stored Detection with zero new model calls. Real-provider setup is shown only as reference code, and the detailed pilot report is linked separately. The replay plumbing lives in `notebooks/demo_support.py`. The notebook is saved with verified offline outputs; CI executes it with HTTP blocked and checks that threshold changes make no backend calls.
 
 The [corrected pilot report](docs/reports/synthetic-pilot-v2.md) includes all 30 pairs and separately accounts for the initial stopped run and diagnostic. Scores are not calibrated across methods; results are authored development evidence.

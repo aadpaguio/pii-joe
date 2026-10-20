@@ -2,7 +2,6 @@
 """Execute the demo with HTTP blocked; optionally save verified offline outputs."""
 
 import argparse
-import base64
 import json
 import sys
 import tempfile
@@ -31,15 +30,19 @@ def _deny_http(*args, **kwargs):
 httpx.AsyncClient.send = _deny_async_http
 httpx.Client.send = _deny_http
 """)
-    final = nbformat.v4.new_code_cell("""assert RUN_LIVE is False
-before = (scripted.calls, replay.calls)
+    final = nbformat.v4.new_code_cell("""assert detector.backend.calls == 1
+before = detector.backend.calls
 for value in (0.0, 1.0, 0.5):
-    slider.value = value
-for value in ("mask", "placeholder"):
-    mode_picker.value = value
-assert before == (scripted.calls, replay.calls)
-assert summary["paired_successful_documents"] == 30
-print("Notebook verification passed: offline execution and zero-call widget interactions")
+    slider.children[0].value = value
+for threshold in (0.0, 0.5, 0.95, 1.0):
+    for mode in ("placeholder", "mask"):
+        redact(detection, threshold=threshold, mode=mode)
+assert detector.backend.calls == before
+assert restored_reply == "I will contact mira@example.test."
+assert restore(redaction.text, redaction) == text
+assert redact(detection, threshold=0.95).text == text
+assert "mira@example.test" not in redaction.text
+print("Notebook verification passed: detect/redact/restore and zero-call threshold changes")
 """)
     notebook.cells.insert(0, guard)
     notebook.cells.append(final)
@@ -65,7 +68,7 @@ print("Notebook verification passed: offline execution and zero-call widget inte
                 km=manager,
                 timeout=60,
                 store_widget_state=True,
-                resources={"metadata": {"path": str(ROOT)}},
+                resources={"metadata": {"path": str(ROOT / "notebooks")}},
             ).execute()
         finally:
             if manager.has_kernel:
@@ -79,13 +82,9 @@ print("Notebook verification passed: offline execution and zero-call widget inte
             for output in cell.get("outputs", []):
                 if output.get("output_type") == "error":
                     raise RuntimeError("Notebook execution produced an error")
-                if "image/png" in output.get("data", {}):
-                    image = ROOT / "results/notebook-demo-plot.png"
-                    image.parent.mkdir(exist_ok=True)
-                    image.write_bytes(base64.b64decode(output["data"]["image/png"]))
     if args.write:
         nbformat.write(notebook, NOTEBOOK)
-    print(f"Verified {execution_count} code cells with HTTP blocked and live mode disabled")
+    print(f"Verified {execution_count} beginner code cells with HTTP blocked")
 
 
 if __name__ == "__main__":
