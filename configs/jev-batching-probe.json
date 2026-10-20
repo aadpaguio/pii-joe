@@ -1,0 +1,1375 @@
+{
+  "rule": {
+    "version": "jev-batching-v1",
+    "seed": 593,
+    "pair_target": 40,
+    "combined_leaf_target": 6,
+    "question_counts": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "limit_repetitions": 2,
+    "batching_adoption": {
+      "prune_flips_B_vs_A_no_more_than_A_repeat_vs_A": true,
+      "order_flips_at_all_three_thresholds_no_more_than_noise": true,
+      "order_mean_and_max_absolute_delta_no_more_than_noise": true,
+      "minimum_cost_per_question_reduction": 0.3,
+      "all_40_pairs_complete_and_same_returned_model": true
+    },
+    "combined_leaf": "Descriptive only: compare six preselected leaf regions with separate presence/category versus both; no combined-leaf adoption from sibling evidence.",
+    "selection": "First choose one observed split per sentence context, then deeper splits, in fixed corpus/region order; first 40 events, without consulting model scores/gold.",
+    "order": "Seeded block counterbalancing [A,A_repeat] and [B,B_swap]; keep order within blocks.",
+    "limits": "One longer state formed from first 32 development sentence roots, held fixed for all question counts; each count repeated twice. This is a composed development input.",
+    "context": "Reconstruct v2 sibling context from visible original intervals; use identical protected source text in all conditions, serialized as JSON text as in current adapter."
+  },
+  "candidates": 47,
+  "distinct_contexts": 24,
+  "pairs": [
+    {
+      "document_id": "synthetic-probe-003",
+      "context": [
+        0,
+        64
+      ],
+      "parent": [
+        0,
+        31
+      ],
+      "regions": [
+        [
+          0,
+          17
+        ],
+        [
+          17,
+          31
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          64
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "context": [
+        0,
+        59
+      ],
+      "parent": [
+        0,
+        16
+      ],
+      "regions": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          16
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          16
+        ],
+        [
+          26,
+          59
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-009",
+      "context": [
+        0,
+        47
+      ],
+      "parent": [
+        0,
+        47
+      ],
+      "regions": [
+        [
+          0,
+          25
+        ],
+        [
+          25,
+          47
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "context": [
+        0,
+        66
+      ],
+      "parent": [
+        0,
+        31
+      ],
+      "regions": [
+        [
+          0,
+          19
+        ],
+        [
+          19,
+          31
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          66
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-011",
+      "context": [
+        0,
+        41
+      ],
+      "parent": [
+        0,
+        41
+      ],
+      "regions": [
+        [
+          0,
+          17
+        ],
+        [
+          17,
+          41
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          41
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-012",
+      "context": [
+        0,
+        47
+      ],
+      "parent": [
+        0,
+        47
+      ],
+      "regions": [
+        [
+          0,
+          21
+        ],
+        [
+          21,
+          47
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-013",
+      "context": [
+        0,
+        38
+      ],
+      "parent": [
+        0,
+        38
+      ],
+      "regions": [
+        [
+          0,
+          22
+        ],
+        [
+          22,
+          38
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          38
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-014",
+      "context": [
+        0,
+        60
+      ],
+      "parent": [
+        0,
+        22
+      ],
+      "regions": [
+        [
+          0,
+          10
+        ],
+        [
+          10,
+          22
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          22
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "context": [
+        0,
+        104
+      ],
+      "parent": [
+        0,
+        29
+      ],
+      "regions": [
+        [
+          0,
+          14
+        ],
+        [
+          14,
+          29
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-016",
+      "context": [
+        0,
+        60
+      ],
+      "parent": [
+        0,
+        60
+      ],
+      "regions": [
+        [
+          0,
+          33
+        ],
+        [
+          33,
+          60
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-017",
+      "context": [
+        18,
+        47
+      ],
+      "parent": [
+        18,
+        47
+      ],
+      "regions": [
+        [
+          18,
+          34
+        ],
+        [
+          34,
+          47
+        ]
+      ],
+      "visible_intervals": [
+        [
+          18,
+          47
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "context": [
+        0,
+        62
+      ],
+      "parent": [
+        0,
+        27
+      ],
+      "regions": [
+        [
+          0,
+          17
+        ],
+        [
+          17,
+          27
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          62
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-019",
+      "context": [
+        16,
+        54
+      ],
+      "parent": [
+        16,
+        54
+      ],
+      "regions": [
+        [
+          16,
+          36
+        ],
+        [
+          36,
+          54
+        ]
+      ],
+      "visible_intervals": [
+        [
+          16,
+          54
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "context": [
+        0,
+        18
+      ],
+      "parent": [
+        0,
+        18
+      ],
+      "regions": [
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          18
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          18
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "context": [
+        18,
+        56
+      ],
+      "parent": [
+        18,
+        56
+      ],
+      "regions": [
+        [
+          18,
+          38
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "visible_intervals": [
+        [
+          18,
+          56
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-021",
+      "context": [
+        23,
+        58
+      ],
+      "parent": [
+        23,
+        58
+      ],
+      "regions": [
+        [
+          23,
+          41
+        ],
+        [
+          41,
+          58
+        ]
+      ],
+      "visible_intervals": [
+        [
+          23,
+          58
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-022",
+      "context": [
+        29,
+        71
+      ],
+      "parent": [
+        29,
+        71
+      ],
+      "regions": [
+        [
+          29,
+          51
+        ],
+        [
+          51,
+          71
+        ]
+      ],
+      "visible_intervals": [
+        [
+          29,
+          71
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-023",
+      "context": [
+        0,
+        42
+      ],
+      "parent": [
+        0,
+        22
+      ],
+      "regions": [
+        [
+          0,
+          10
+        ],
+        [
+          10,
+          22
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          22
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-024",
+      "context": [
+        0,
+        30
+      ],
+      "parent": [
+        0,
+        30
+      ],
+      "regions": [
+        [
+          0,
+          16
+        ],
+        [
+          16,
+          30
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          30
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-025",
+      "context": [
+        0,
+        47
+      ],
+      "parent": [
+        0,
+        47
+      ],
+      "regions": [
+        [
+          0,
+          28
+        ],
+        [
+          28,
+          47
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          47
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-026",
+      "context": [
+        0,
+        45
+      ],
+      "parent": [
+        0,
+        45
+      ],
+      "regions": [
+        [
+          0,
+          20
+        ],
+        [
+          20,
+          45
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          45
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-027",
+      "context": [
+        0,
+        41
+      ],
+      "parent": [
+        0,
+        21
+      ],
+      "regions": [
+        [
+          0,
+          9
+        ],
+        [
+          9,
+          21
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          21
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-029",
+      "context": [
+        0,
+        48
+      ],
+      "parent": [
+        0,
+        48
+      ],
+      "regions": [
+        [
+          0,
+          26
+        ],
+        [
+          26,
+          48
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-030",
+      "context": [
+        0,
+        56
+      ],
+      "parent": [
+        0,
+        56
+      ],
+      "regions": [
+        [
+          0,
+          20
+        ],
+        [
+          20,
+          56
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          56
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-003",
+      "context": [
+        0,
+        64
+      ],
+      "parent": [
+        0,
+        64
+      ],
+      "regions": [
+        [
+          0,
+          31
+        ],
+        [
+          31,
+          64
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          64
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-003",
+      "context": [
+        0,
+        64
+      ],
+      "parent": [
+        31,
+        64
+      ],
+      "regions": [
+        [
+          31,
+          49
+        ],
+        [
+          49,
+          64
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          64
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "context": [
+        0,
+        59
+      ],
+      "parent": [
+        0,
+        26
+      ],
+      "regions": [
+        [
+          0,
+          16
+        ],
+        [
+          16,
+          26
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          59
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "context": [
+        0,
+        59
+      ],
+      "parent": [
+        0,
+        59
+      ],
+      "regions": [
+        [
+          0,
+          26
+        ],
+        [
+          26,
+          59
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          59
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "context": [
+        0,
+        59
+      ],
+      "parent": [
+        26,
+        59
+      ],
+      "regions": [
+        [
+          26,
+          41
+        ],
+        [
+          41,
+          59
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          59
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "context": [
+        0,
+        59
+      ],
+      "parent": [
+        41,
+        59
+      ],
+      "regions": [
+        [
+          41,
+          46
+        ],
+        [
+          46,
+          59
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          16
+        ],
+        [
+          26,
+          59
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "context": [
+        0,
+        66
+      ],
+      "parent": [
+        0,
+        66
+      ],
+      "regions": [
+        [
+          0,
+          31
+        ],
+        [
+          31,
+          66
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          66
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "context": [
+        0,
+        66
+      ],
+      "parent": [
+        31,
+        66
+      ],
+      "regions": [
+        [
+          31,
+          45
+        ],
+        [
+          45,
+          66
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          66
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-012",
+      "context": [
+        0,
+        47
+      ],
+      "parent": [
+        21,
+        47
+      ],
+      "regions": [
+        [
+          21,
+          36
+        ],
+        [
+          36,
+          47
+        ]
+      ],
+      "visible_intervals": [
+        [
+          21,
+          47
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-014",
+      "context": [
+        0,
+        60
+      ],
+      "parent": [
+        0,
+        60
+      ],
+      "regions": [
+        [
+          0,
+          22
+        ],
+        [
+          22,
+          60
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "context": [
+        0,
+        104
+      ],
+      "parent": [
+        0,
+        57
+      ],
+      "regions": [
+        [
+          0,
+          29
+        ],
+        [
+          29,
+          57
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          104
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "context": [
+        0,
+        104
+      ],
+      "parent": [
+        0,
+        104
+      ],
+      "regions": [
+        [
+          0,
+          57
+        ],
+        [
+          57,
+          104
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          104
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "context": [
+        0,
+        104
+      ],
+      "parent": [
+        29,
+        57
+      ],
+      "regions": [
+        [
+          29,
+          45
+        ],
+        [
+          45,
+          57
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          57
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "context": [
+        0,
+        104
+      ],
+      "parent": [
+        57,
+        104
+      ],
+      "regions": [
+        [
+          57,
+          75
+        ],
+        [
+          75,
+          104
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          104
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "context": [
+        0,
+        62
+      ],
+      "parent": [
+        0,
+        62
+      ],
+      "regions": [
+        [
+          0,
+          27
+        ],
+        [
+          27,
+          62
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          62
+        ]
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "context": [
+        0,
+        62
+      ],
+      "parent": [
+        27,
+        62
+      ],
+      "regions": [
+        [
+          27,
+          46
+        ],
+        [
+          46,
+          62
+        ]
+      ],
+      "visible_intervals": [
+        [
+          0,
+          62
+        ]
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "pair": 0,
+      "side": 0
+    },
+    {
+      "pair": 0,
+      "side": 1
+    },
+    {
+      "pair": 1,
+      "side": 0
+    },
+    {
+      "pair": 1,
+      "side": 1
+    },
+    {
+      "pair": 2,
+      "side": 0
+    },
+    {
+      "pair": 2,
+      "side": 1
+    }
+  ],
+  "limit_sentences": [
+    {
+      "document_id": "synthetic-probe-001",
+      "interval": [
+        0,
+        20
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-001",
+      "interval": [
+        20,
+        44
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-003",
+      "interval": [
+        0,
+        64
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-004",
+      "interval": [
+        0,
+        59
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-005",
+      "interval": [
+        0,
+        55
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-006",
+      "interval": [
+        0,
+        23
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-006",
+      "interval": [
+        23,
+        56
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-007",
+      "interval": [
+        0,
+        20
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-008",
+      "interval": [
+        0,
+        27
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-009",
+      "interval": [
+        0,
+        47
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-010",
+      "interval": [
+        0,
+        66
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-011",
+      "interval": [
+        0,
+        41
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-012",
+      "interval": [
+        0,
+        47
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-013",
+      "interval": [
+        0,
+        38
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-014",
+      "interval": [
+        0,
+        60
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-015",
+      "interval": [
+        0,
+        104
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-016",
+      "interval": [
+        0,
+        60
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-017",
+      "interval": [
+        0,
+        18
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-017",
+      "interval": [
+        18,
+        47
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-018",
+      "interval": [
+        0,
+        62
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-019",
+      "interval": [
+        0,
+        16
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-019",
+      "interval": [
+        16,
+        54
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "interval": [
+        0,
+        18
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-020",
+      "interval": [
+        18,
+        56
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-021",
+      "interval": [
+        0,
+        23
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-021",
+      "interval": [
+        23,
+        58
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-022",
+      "interval": [
+        0,
+        29
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-022",
+      "interval": [
+        29,
+        71
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-023",
+      "interval": [
+        0,
+        42
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-024",
+      "interval": [
+        0,
+        30
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-024",
+      "interval": [
+        30,
+        55
+      ]
+    },
+    {
+      "document_id": "synthetic-probe-025",
+      "interval": [
+        0,
+        47
+      ]
+    }
+  ],
+  "baseline_manifest_sha256": "4f79b5888b89089154ca73cfd7c6bd143bc2176acd051c6d1c3502b91790497e",
+  "dataset_sha256": "f63779472fcbcda629ade6e6d16105d11a99016859ca7276a4d889a8ec21b9f9"
+}
