@@ -1,0 +1,3 @@
+# Bisection and single-pass extraction are separate contributions
+
+The proposal assumed S1Ms cannot return character positions, so bisection was the whole method. Cloudflare's Clairic (Oct 2026) is an S1M that returns spans directly, in one pass, for any number of fields. Rather than replace bisection or demote Clairic to a baseline, the paper reports two contributions: (1) locating PII with decision models via bisection, and (2) single-pass PII extraction with an extraction model. They are compared on the same data and metrics, including how many times the text is sent offsite (bisection resends it each round; single pass sends it once). The paper and mid-project report need refactoring to reflect this.

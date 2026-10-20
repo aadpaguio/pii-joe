@@ -1,0 +1,46 @@
+# Authored synthetic probes
+
+`synthetic-probes.jsonl` contains 30 invented development/probe documents.
+`synthetic-hard-cases.jsonl` contains five separately reserved hard cases. Do not
+use the hard cases to tune prompts, thresholds, or calibration. They are a small
+authored stress set, not evidence of generalization to an external dataset.
+
+Each line uses the normalized `{id, text, gold_spans, source, split, language}`
+shape with additional descriptive `tags`. Gold spans have `start`, `end`,
+`category`, and `value`. Offsets count original Python string characters (Unicode
+code points), start inclusive and end exclusive. No Unicode normalization or
+newline conversion is allowed. `text[start:end] == value` for every span.
+Repeated values are annotated at every authored occurrence.
+
+These **provisional custom fixture categories are not the frozen default
+Categories** and do not assert a mapping to any model or external dataset:
+
+| Category | Fixture meaning |
+| --- | --- |
+| `person_name` | Explicitly identified fictional person's name |
+| `email` | Fictional contact email address |
+| `phone` | Fictional contact telephone number |
+| `postal_address` | Fictional customer's complete delivery address |
+| `account_id` | Explicitly identified fictional customer's account identifier |
+| `date_of_birth` | Explicitly identified fictional customer's birth date |
+| `ip_address` | Documentation IP address attributed to a fictional customer |
+
+All text and labels are authored for this project. Emails use `example.test`,
+phones use fictional 555-01xx numbers, and IPs use documentation address ranges.
+Names and street addresses are invented. Context controls ambiguous labels: the
+month May and the flower Rose are negative, while explicitly named customers
+May Stone and Rose Vale are annotated. Literal placeholder syntax is negative.
+The seam case crosses a Python character boundary at position 64; it does not
+claim a tokenizer-specific boundary.
+
+Rebuild deterministically and validate using only the standard library:
+
+```sh
+python scripts/generate_synthetic_probes.py
+python scripts/validate_synthetic_probes.py
+```
+
+The validator checks the stored corpus against the authored source, document
+counts, split isolation, unique IDs, span ordering and bounds, categories, exact
+slice agreement, and negative examples. The generator computes offsets from
+explicitly labeled segments rather than discovering them by regex or search.

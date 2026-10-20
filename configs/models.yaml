@@ -1,0 +1,18 @@
+# Contract/access gates only: these entries do not configure working adapters.
+schema_version: 1
+checked_on: '2026-10-20'
+models:
+  jev:
+    status: unprobed
+    model_id: null
+    endpoint: null
+    offsite: true
+    probability_source: null
+  clairic:
+    status: unprobed
+    model_id: '@cf/cloudflare/clairic'
+    endpoint: null
+    offsite: true
+    probability_source: null
+    offset_units: null
+    end_exclusive: null
