@@ -7,7 +7,7 @@ Checked October 20, 2026. The initial bootstrap performed no credential discover
 | Authored synthetic probes | Local authored fixtures | Authored for this repository; no third-party dataset text | Validate spans; use development probes first; reserve hard cases |
 | Jev / direct TypeSafe | Not checked | Not reviewed | Confirm configured credentials/endpoint without exposing secrets; inspect official SDK |
 | OpenRouter | Key available in ignored `.env`; three Jev requests succeeded | Authored synthetic text only; terms for third-party dataset upload remain unreviewed | Decision transport verified separately; see backend-probes.md |
-| Clairic / Cloudflare | Credential available; account listing succeeded; Clairic inference rejected HTTP 401 / code 10000 | Not reviewed | Configure Workers AI Read/Edit API token; retry authored probe only |
+| Clairic / Cloudflare | Replacement token available; account listing and three Clairic inference requests succeeded | Not reviewed | Initial authored probe complete; billing dashboard and external dataset upload terms remain unverified |
 | d1 | Not checked | Not reviewed | Verify only after primary path |
 | BU SCC | Not checked | GPU availability unknown | Confirm allocation/hardware before selecting weights |
 | Privacy Filter | Not downloaded | Model card lists Apache-2.0; no local license snapshot captured | Pin revision and capture license before baseline installation |

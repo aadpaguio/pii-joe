@@ -1,0 +1,19 @@
+# Clairic list confidence remains field-level evidence
+
+Status: accepted for initial adapter development, October 20, 2026. This clarifies score provenance; it does not establish empirical calibration or replace the separate-contributions decision.
+
+## Evidence
+
+Three successful authored synthetic requests using all eight default Categories as list-of-text fields returned parallel `value`/`spans` arrays and a single `confidence` per field. They exposed neither `p_null` nor per-item probabilities. Empty lists also carried field confidence. Exact requests and responses are in [the probe fixture](../../tests/fixtures/clairic/clairic-probe.json). The [model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) shows the same shape.
+
+## Decision
+
+The initial Clairic adapter may attach the provider's field confidence to each emitted item's score, explicitly using provenance source `field_confidence`, event `provider_list_answer_confidence`, and its source field/request. Preserve the raw value. Every item in a field shares this evidence; it is not an independently measured probability of item correctness. Never invent per-item probabilities, fabricate `p_null`, derive presence from empty-list confidence, or silently assign certainty. Empty lists emit no spans regardless of confidence.
+
+Field-confidence results must be identified in the API, demo, and reports. Do not pool their calibration with decision Category probabilities or label their curves as calibrated item-correctness probabilities. Confidence-based thresholding can be explored as an explicitly labeled operating score; calibration requires a separately defined target event and held-out validation. The shared Span field is named `probability` for compatibility, so provenance and this limitation must accompany any such adapter output. A future verified per-item score needs its own provenance and tests.
+
+## Offset evidence and limits
+
+All six emitted item/span pairs matched Python string slices with exclusive ends, including positions after a non-BMP emoji and within text containing a combining mark. The initial adapter should use Python code-point offsets without normalization and check exact slice/value agreement on every item. Mismatches fail explicitly; this small probe is not a universal guarantee across model versions. The returned model was only `clairic`, so record request date and mutable identity.
+
+The clean negative incorrectly returned `kettle` as a person at confidence 0.5284. The multi-item example also returned an email as a secret at confidence 0.1209. Retain these outputs and do not equate successful schema validation with correct detection. No extraction Detector, confidence curves, or calibration results are delivered by this ADR.

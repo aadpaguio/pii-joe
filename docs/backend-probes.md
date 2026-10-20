@@ -1,6 +1,6 @@
 # Backend contract probes
 
-Checked October 20, 2026. The OpenRouter decision probe succeeded; direct TypeSafe remains unprobed; Clairic inference was attempted but rejected at authentication.
+Checked October 20, 2026. The OpenRouter decision probe succeeded; OpenRouter and Clairic probes succeeded; direct TypeSafe remains unprobed.
 
 ## OpenRouter / Jev
 
@@ -27,12 +27,26 @@ The normalized backend supports presence-only, category-only, and combined quest
 | Backend | Verified / pending |
 | --- | --- |
 | Direct TypeSafe | [Pinned SDK source](decision-sdk-contract.md) inspected; credentials, live model/usage/error envelopes unprobed. OpenRouter success does not establish direct deployment equivalence. |
-| Clairic | [Cloudflare model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) inspected. A user-provided credential can list the sole accessible account, but the first inference request returned HTTP 401 / Cloudflare error 10000 (Authentication error). No successful inference or usage was returned; account/token Workers AI permissions remain unverified. Live list alignment, Unicode units/end convention, truncation, usage passes, and score event remain gates. Field confidence needs an explicit ADR clarification before comparable curves; no invented per-item scores or provider fixtures. |
+| Clairic | [Cloudflare model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) inspected. Replacement credentials succeeded. Empty, singleton and multi-item lists and six Python code-point/exclusive-end span pairs were observed. Field confidence is clarified in ADR 0004. Large-input truncation, multiple-pass billing, empirical score interpretation, and window limits still need verification. |
 
-## Clairic access attempt
+## Clairic access and successful probe
 
 A user-provided `CLOUDFLARE_API_KEY` authenticated successfully for `GET /client/v4/accounts`; exactly one account was returned. Its ID was saved only to Git-ignored `.env` as `CLOUDFLARE_ACCOUNT_ID`. A single authored negative-text request, with all eight Categories as list-of-text fields, then received HTTP 401 / error 10000. No retries or further inference calls were made. No token values or account IDs are recorded in this document. The failure response contained no usage, so its billing is unknown rather than assumed zero.
 
-The [Cloudflare REST setup guide](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) requires an API token with Workers AI Read and Edit permissions. Listing accounts alone does not verify inference access. Next access step: use the dashboard's Workers AI → Use REST API → Create a Workers AI API Token flow, then replace `CLOUDFLARE_API_KEY` (or set `CLOUDFLARE_AUTH_TOKEN`). `scripts/probe_clairic.py --allow-offsite` loads ignored `.env`, makes at most three sequential synthetic requests, uses no retries, saves each attempt to ignored `results/`, and stops on the first error. Estimated cost uses reported input tokens at the documented $0.10/M rate; it is not an invoice measurement or provider-enforced spending cap.
+The [Cloudflare REST setup guide](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) requires an API token with Workers AI Read and Edit permissions. Listing accounts alone does not verify inference access. The token was then replaced using the dashboard's Workers AI → Use REST API → Create a Workers AI API Token flow (`CLOUDFLARE_API_KEY`; the probe also accepts `CLOUDFLARE_AUTH_TOKEN`). `scripts/probe_clairic.py --allow-offsite` loads ignored `.env`, makes at most three sequential synthetic requests, uses no retries, saves each attempt to ignored `results/`, and stops on the first error. Estimated cost uses reported input tokens at the documented $0.10/M rate; it is not an invoice measurement or provider-enforced spending cap.
 
-Next: build decision bisection against deterministic fakes and this observed contract; obtain Cloudflare access and resolve extraction score/offset semantics before its live adapter.
+After the user replaced the credential, three requests succeeded on October 20 at 18:32 UTC. [Captured authored fixtures](../tests/fixtures/clairic/clairic-probe.json) retain the exact requests and response bodies without HTTP headers/account IDs. All eight Categories were submitted together per request, using HTTPX 0.28.1. Returned model: mutable `clairic`.
+
+| Case | Input tokens | Schema tokens | Internal passes | Wall time (s) | Estimated USD |
+| --- | --- | --- | --- | --- | --- |
+| Negative | 566 | 556 | 1 | 0.347 | 0.00005660 |
+| Singleton email | 563 | 556 | 1 | 0.360 | 0.00005630 |
+| Emoji / combining mark + multiple emails | 569 | 556 | 1 | 0.201 | 0.00005690 |
+
+Totals for the successful run: 3 requests, zero retries, 1,698 input tokens, zero output tokens, estimated USD 0.00016980 at the documented $0.10/M input-token price. This estimate does not deduct daily free allocation or establish invoice charges. The earlier 401 attempt is separate and had no usage; its billing remains unknown. Multiple internal passes were not exercised, so no multi-pass billing formula is established. In these single-pass responses, input tokens equal state plus schema tokens.
+
+Every returned value matched `state[start:end]` using Python code-point indices and exclusive ends, including after an emoji and around a combining mark. All list fields returned one confidence, including empty lists; there was no `p_null` or per-item probability. [ADR 0004](adr/0004-clairic-list-field-confidence.md) preserves this distinction and constrains future calibration claims.
+
+The negative returned `kettle` as a person (0.5284 field confidence). The mixed example also returned an email as a secret (0.1209). These errors are preserved; this probe checks contract behavior, not accuracy. No truncation was observed, but truncated/large-window behavior remains untested.
+
+Next: implement both concrete Detectors against deterministic fakes and observed backend fixtures, preserving source mappings and separate score provenance. No further live calls are needed to repeat the offline contract checks.
