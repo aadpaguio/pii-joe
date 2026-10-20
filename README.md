@@ -2,7 +2,7 @@
 
 An async-first Python library for PII detection and local redaction. Decision-model bisection and extraction-model single-pass detection are separate planned contributions sharing one redaction API.
 
-**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, and a live-probed OpenRouter decision backend. Concrete Detectors, extraction adapter, bisection, windowing, evaluation, and the demo remain pending. Core imports and offline tests require no credentials or network calls.
+**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, a live-probed OpenRouter decision backend, and DecisionDetector bisection with source-mapped protection and a text-free request ledger. The extraction adapter/Detector, windowing, evaluation, and demo remain pending. Core imports and offline tests require no credentials or network calls.
 
 ## Development
 
@@ -64,3 +64,13 @@ uv run --all-extras python scripts/probe_openrouter.py --allow-offsite
 ```
 
 This script alone loads `.env`. It sends three small synthetic texts, stores response bodies without HTTP headers in ignored `results/`, and stops before the next request if observed cost reaches $0.01 or is missing. This is a post-response cost check, not a provider-enforced spending cap. Live calls never run in CI. See [probe evidence](docs/backend-probes.md) for measured results and remaining gates.
+
+## Decision bisection
+
+`DecisionDetector(backend="jev-1.13", allow_offsite=True)` locates Enclosing spans with the working OpenRouter backend. Use `await detector.adetect(text, Policy.default())` in async code or `detector.detect(...)` otherwise. `DecisionConfig` exposes concurrency, pruning/stopping rules, request/character guards, timeout, and an optional observed cost stop. Errors propagate; incomplete runs never become clean negatives. See [algorithm, accounting and limits](docs/decision-detector.md).
+
+Run a complete offline example with a scripted backend:
+
+```sh
+uv run --all-extras python examples/decision_fake.py
+```

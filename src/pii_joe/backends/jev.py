@@ -148,12 +148,14 @@ class OpenRouterDecisionBackend:
         if not self.allow_offsite:
             raise OffsiteNotAllowed("OpenRouter requires allow_offsite=True before sending text")
         if not self._api_key:
-            raise BackendError("OPENROUTER_API_KEY is not configured")
+            raise BackendError("OPENROUTER_API_KEY is not configured", request_started=False)
         payload = build_request(self.model, context, start, end, policy, question)
         try:
             import httpx
         except ImportError:
-            raise BackendError("Install pii-joe[openrouter] to use this backend") from None
+            raise BackendError(
+                "Install pii-joe[openrouter] to use this backend", request_started=False
+            ) from None
         started = time.perf_counter()
         # No redirects or retries; neither authorization nor submitted text is logged here.
         async with httpx.AsyncClient(

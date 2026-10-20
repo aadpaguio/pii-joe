@@ -81,12 +81,48 @@ class Detection:
     offsite: bool = False
     backend: str | None = None
     run_id: str | None = None
+    requests: tuple["RequestRecord", ...] = ()
+    settings: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "spans", tuple(self.spans))
+        object.__setattr__(self, "requests", tuple(self.requests))
+        object.__setattr__(self, "settings", tuple(self.settings))
         if any(span.end > len(self.text) for span in self.spans):
             raise ValueError("Span extends beyond original text")
         if not math.isfinite(self.latency_seconds) or self.latency_seconds < 0:
             raise ValueError("Latency must be finite and nonnegative")
         if type(self.calls) is not int or self.calls < 0:
             raise ValueError("Calls must be a nonnegative integer")
+
+
+@dataclass(frozen=True)
+class RequestRecord:
+    """Text-free ledger of one started backend invocation (one request, zero retries)."""
+
+    ordinal: int
+    question: Literal["presence", "category"]
+    region: tuple[int, int]
+    context: tuple[int, int]
+    visible_intervals: tuple[tuple[int, int], ...]
+    submitted_characters: int
+    offsite: bool
+    status: Literal["started", "success", "failed", "cancelled", "not_sent"] = "started"
+    model: str | None = None
+    request_id: str | None = None
+    p_yes: float | None = None
+    choice: str | None = None
+    probabilities: tuple[tuple[str, float], ...] = ()
+    cost: Cost = field(default_factory=Cost)
+    latency_seconds: float = 0.0
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+
+    @property
+    def original_characters(self) -> int:
+        return sum(end - start for start, end in self.visible_intervals)
+
+    @property
+    def offsite_original_characters(self) -> int:
+        """Conservative transmission count, excluding explicit pre-transport failures."""
+        return self.original_characters if self.offsite and self.status != "not_sent" else 0

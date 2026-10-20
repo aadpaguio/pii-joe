@@ -13,11 +13,18 @@ Question = Literal["presence", "category", "both"]
 
 
 class BackendError(RuntimeError):
-    """Sanitized backend failure. No response bodies, input text, or credentials."""
+    """Sanitized failure; request_started=False identifies a pre-transport rejection."""
+
+    def __init__(self, message: str, *, request_started: bool = True) -> None:
+        super().__init__(message)
+        self.request_started = request_started
 
 
 class OffsiteNotAllowed(BackendError):
     """Raised before any transport when offsite execution was not enabled."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, request_started=False)
 
 
 @dataclass(frozen=True)
@@ -70,5 +77,9 @@ class DecisionBackend(Protocol):
     async def decide(
         self, context: str, start: int, end: int, policy: Policy, *, question: Question
     ) -> DecisionResult:
-        """Score a region in its context. Offsets address the supplied context."""
+        """One request, no hidden retries. Offsets address the supplied context.
+
+        Pre-transport failures use BackendError(request_started=False). Other failures
+        conservatively count as attempts that may have reached the execution endpoint.
+        """
         ...
