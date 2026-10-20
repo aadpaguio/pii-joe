@@ -1,0 +1,55 @@
+"""Validate frozen data and exact reconstruction of category inputs."""
+
+import importlib.util
+import json
+from pathlib import Path
+
+from pii_joe import Policy
+from pii_joe.evaluation import load_synthetic
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_script(name, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_validation_is_reproducible_separate_and_does_not_copy_policy_examples(monkeypatch):
+    generator = load_script("generate_policy_validation", monkeypatch)
+    stored = [
+        json.loads(line)
+        for line in (ROOT / "tests/fixtures/policy-validation.jsonl").read_text().splitlines()
+    ]
+    assert stored == generator.build()
+    assert len(stored) == 20
+    descriptions = " ".join(c.description for c in Policy.default().categories)
+    old_rows = [
+        json.loads(line)
+        for line in (ROOT / "tests/fixtures/synthetic-probes.jsonl").read_text().splitlines()
+    ]
+    assert not {r["text"] for r in stored} & {r["text"] for r in old_rows}
+    assert not {r["id"] for r in stored} & {r["id"] for r in old_rows}
+    for row in old_rows + stored:
+        for span in row["gold_spans"]:
+            assert span["value"] not in descriptions
+            assert row["text"][span["start"] : span["end"]] == span["value"]
+    docs, _ = load_synthetic(
+        ROOT / "tests/fixtures/policy-validation.jsonl", ROOT / "configs/synthetic-mapping.json"
+    )
+    assert len(docs) == 20
+    assert sum(not doc.gold_spans for doc in docs) == 6
+
+
+def test_category_inputs_restore_protected_text_without_gold_in_prompt(monkeypatch):
+    probe = load_script("probe_jev_batching", monkeypatch)
+    from pii_joe.evaluation.datasets import Document
+
+    doc = Document("test", "Ann works with Bea.", ())
+    case = {"context": [0, 19], "regions": [[15, 19]], "visible_intervals": [[3, 19]]}
+    context, regions = probe.submitted_case(case, doc)
+    assert context == "[PII] works with Bea."
+    assert context[slice(*regions[0])] == "Bea."

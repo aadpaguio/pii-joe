@@ -67,13 +67,15 @@ _V2 = (
         "account_number",
         "A person's account identifier, including customer, bank, or credit-card numbers. "
         "A component counts when context identifies it as part of that identifier. "
-        "Example: 'ACCT-Q793' or its 'Q793' component. Ordinary counts and version numbers do not count.",
+        "Example: 'ACCT-Q793' or its 'Q793' component. "
+        "Ordinary counts and version numbers do not count.",
     ),
     (
         "private_address",
         "A person's private physical or mailing address, whole or partial: house number, street, "
         "unit, city, state, or postal code. Use context to recognize a component even when other "
-        "components are outside the region. Example: 'Harborlight Crescent' or 'Fableport, VT 05873'. "
+        "components are outside the region. Example: 'Harborlight Crescent' or 'Fableport, VT "
+        "05873'. "
         "An unrelated place mention or the word 'address' alone does not count.",
     ),
     (
@@ -110,7 +112,8 @@ _V2 = (
     (
         "secret",
         "A password, API key, authentication token, recovery code, or other secret, including a "
-        "recognizable fragment established by context. Example: the invented password 'velvet-kite-793'. "
+        "recognizable fragment established by context. Example: the invented "
+        "password 'velvet-kite-793'. "
         "Generic mentions of passwords or tokens do not count.",
     ),
 )

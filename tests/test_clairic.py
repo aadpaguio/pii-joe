@@ -12,7 +12,7 @@ from pii_joe.backends.clairic import build_request, normalize_response
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures/clairic/clairic-probe.json").read_text())
 SINGLE = FIXTURE["records"][1]
-POLICY = Policy.default()
+POLICY = Policy.default(version="v1")
 
 
 def test_captured_responses_normalize_to_exact_grounded_spans_and_field_scores():
@@ -177,7 +177,7 @@ def test_unique_value_with_multiple_supplied_occurrence_spans_is_grounded():
     policy = Policy(
         tuple(
             category
-            for category in Policy.default().categories
+            for category in Policy.default(version="v1").categories
             if category.name in fixture["request"]["fields"]
         )
     )

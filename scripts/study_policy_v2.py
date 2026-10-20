@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Bounded wording comparison and fresh paired validation. No retries."""
+
+import argparse
+import asyncio
+import json
+import random
+import subprocess
+from dataclasses import asdict
+from pathlib import Path
+
+from dotenv import load_dotenv
+from probe_jev_batching import submitted_case
+from run_synthetic_pilot import digest, file_hash, write_json
+
+from pii_joe import (
+    Cost,
+    DecisionConfig,
+    DecisionDetector,
+    ExtractionConfig,
+    ExtractionDetector,
+    Policy,
+)
+from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend
+from pii_joe.evaluation import load_synthetic
+from pii_joe.evaluation.run import Budget, BudgetedDecision, BudgetedExtraction, evaluate_document
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def policies():
+    names = set(
+        json.loads((ROOT / "configs/synthetic-mapping.json").read_text())["mapping"].values()
+    )
+    return {
+        version: Policy(
+            tuple(c for c in Policy.default(version=version).categories if c.name in names)
+        )
+        for version in ("v1", "v2")
+    }
+
+
+def category_cases(documents):
+    cases = []
+    for doc in documents:
+        row = json.loads(
+            (ROOT / "results/synthetic-pilot-v3/cells" / f"{doc.id}-decision.json").read_text()
+        )
+        if row["status"] != "success":
+            raise ValueError("Incomplete source pilot")
+        for request in row["requests"]:
+            if request["question"] != "category" or request["status"] != "success":
+                continue
+            region = request["region"]
+            gold_categories = sorted(
+                {
+                    g.category
+                    for g in doc.gold_spans
+                    if max(g.start, region[0]) < min(g.end, region[1])
+                }
+            )
+            cases.append(
+                {
+                    "id": f"{doc.id}-{request['ordinal']:03d}",
+                    "document_id": doc.id,
+                    "region": region,
+                    "context": request["context"],
+                    "visible_intervals": request["visible_intervals"],
+                    "gold_categories": gold_categories,
+                }
+            )
+    return cases
+
+
+def recording_transport(directory, unit):
+    import httpx
+
+    class Recording(httpx.AsyncBaseTransport):
+        counter = 0
+
+        async def handle_async_request(self, request):
+            index = self.counter
+            self.counter += 1
+            path = directory / f"{unit}-{index:03d}.json"
+            record = {"request": json.loads(request.content), "status": "started"}
+            write_json(path, record)
+            inner = httpx.AsyncHTTPTransport(retries=0)
+            try:
+                response = await inner.handle_async_request(request)
+                await response.aread()
+                record.update(
+                    status="response", http_status=response.status_code, response=response.json()
+                )
+                write_json(path, record)
+                return response
+            finally:
+                await inner.aclose()
+
+    return Recording()
+
+
+async def run(args):
+    load_dotenv(ROOT / ".env")
+    if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip():
+        raise SystemExit("Commit study code and data before live calls")
+    old_docs, old_policy = load_synthetic(
+        ROOT / "tests/fixtures/synthetic-probes.jsonl", ROOT / "configs/synthetic-mapping.json"
+    )
+    fresh, _ = load_synthetic(
+        ROOT / "tests/fixtures/policy-validation.jsonl", ROOT / "configs/synthetic-mapping.json"
+    )
+    policy = policies()
+    recorded = json.loads((ROOT / "configs/runs/synthetic-pilot-v3.json").read_text())
+    if [asdict(c) for c in old_policy.categories] != recorded["identity"]["policy"]:
+        raise ValueError("Old policy does not match source pilot")
+    cases = category_cases(old_docs)
+    config_d = DecisionConfig(concurrency=2, max_calls=128)
+    config_e = ExtractionConfig(max_calls=16)
+    rng = random.Random(593)
+    order = []
+    for case in cases:
+        versions = ["v1", "v2"]
+        rng.shuffle(versions)
+        order.extend(("category", case["id"], version, "decision") for version in versions)
+    for doc in fresh:
+        conditions = [
+            (version, method) for version in policy for method in ("decision", "extraction")
+        ]
+        rng.shuffle(conditions)
+        order.extend(("fresh", doc.id, version, method) for version, method in conditions)
+    identity = {
+        "revision": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
+        "policy": {v: [asdict(c) for c in p.categories] for v, p in policy.items()},
+        "policy_sha256": {v: digest([asdict(c) for c in p.categories]) for v, p in policy.items()},
+        "files": {
+            name: file_hash(ROOT / name)
+            for name in (
+                "tests/fixtures/synthetic-probes.jsonl",
+                "tests/fixtures/policy-validation.jsonl",
+                "configs/synthetic-mapping.json",
+                "configs/runs/synthetic-pilot-v3.json",
+                "uv.lock",
+                "src/pii_joe/backends/jev.py",
+                "src/pii_joe/backends/clairic.py",
+            )
+        },
+        "cases": cases,
+        "order": order,
+        "seed": 593,
+        "threshold": 0.5,
+        "decision_config": asdict(config_d),
+        "extraction_config": asdict(config_e),
+        "models": {"decision": "typesafe/jev-1.13", "extraction": "@cf/cloudflare/clairic"},
+        "max_calls": 1200,
+        "stop_after_usd": 0.04,
+        "retries": 0,
+        "scope": "Frozen v3 category requests; 20 new authored documents; reserved cases excluded",
+        "cost": "Jev reported USD; Clairic estimated USD; shared post-response stop",
+    }
+    fingerprint = digest(identity)
+    out = Path(args.output)
+    for folder in ("cells", "raw"):
+        (out / folder).mkdir(parents=True, exist_ok=True)
+    manifest = out / "manifest.json"
+    if manifest.exists() and json.loads(manifest.read_text())["fingerprint"] != fingerprint:
+        raise SystemExit("Manifest changed; use a fresh output directory")
+    write_json(manifest, {"identity": identity, "fingerprint": fingerprint})
+    budget = Budget(1200, 0.04)
+    existing = set()
+    for phase, identifier, version, method in order:
+        unit = f"{phase}-{identifier}-{version}-{method}"
+        path = out / "cells" / f"{unit}.json"
+        if path.exists():
+            row = json.loads(path.read_text())
+            if row["fingerprint"] != fingerprint or row["unit"] != unit:
+                raise ValueError("Invalid cached cell")
+            existing.add(unit)
+            for request in row["requests"]:
+                if request["status"] != "not_sent":
+                    budget.attempts += 1
+                    budget.observe(Cost(**request["cost"]))
+            if row["status"] != "success":
+                budget.stopped = "Cached failure; review before further calls"
+    if len(list((out / "raw").glob("*.json"))) != budget.attempts:
+        raise SystemExit("Unaccounted raw request: review usage before continuing")
+    case_by_id = {case["id"]: case for case in cases}
+    docs_by_id = {doc.id: doc for doc in (*old_docs, *fresh)}
+    for phase, identifier, version, method in order:
+        unit = f"{phase}-{identifier}-{version}-{method}"
+        if unit in existing:
+            continue
+        if budget.stopped:
+            break
+        transport = recording_transport(out / "raw", unit)
+        if method == "decision":
+            backend = BudgetedDecision(
+                OpenRouterDecisionBackend(allow_offsite=True, transport=transport), budget
+            )
+        else:
+            backend = BudgetedExtraction(
+                ClairicBackend(allow_offsite=True, transport=transport), budget
+            )
+        if phase == "category":
+            case = case_by_id[identifier]
+            context, regions = submitted_case(
+                {**case, "regions": [case["region"]]}, docs_by_id[case["document_id"]]
+            )
+            result = await backend.decide(
+                context, *regions[0], policy[version], question="category"
+            )
+            row = {
+                "status": "success",
+                "result": asdict(result),
+                "gold_categories": case["gold_categories"],
+                "requests": [{"status": "success", "cost": asdict(result.cost)}],
+            }
+        else:
+            detector = (
+                DecisionDetector(backend, allow_offsite=True, config=config_d)
+                if method == "decision"
+                else ExtractionDetector(backend, allow_offsite=True, config=config_e)
+            )
+            row = await evaluate_document(
+                docs_by_id[identifier], detector, policy[version], [0, 0.5]
+            )
+        row.update(
+            unit=unit,
+            phase=phase,
+            identifier=identifier,
+            version=version,
+            method=method,
+            fingerprint=fingerprint,
+        )
+        write_json(out / "cells" / f"{unit}.json", row)
+        print(
+            f"{unit}: {row['status']}; {budget.attempts} requests; ${budget.observed_usd:.6f}",
+            flush=True,
+        )
+        if row["status"] != "success":
+            budget.stopped = "Failed cell; stop for review"
+    write_json(out / "usage.json", asdict(budget))
+    if len(list((out / "cells").glob("*.json"))) != len(order) or budget.stopped:
+        raise SystemExit("Study incomplete; saved completed cells and raw requests")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-offsite", action="store_true", required=True)
+    parser.add_argument("--output", default="results/policy-v2-study")
+    asyncio.run(run(parser.parse_args()))

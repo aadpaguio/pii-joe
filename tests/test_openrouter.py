@@ -157,7 +157,7 @@ def test_live_captured_synthetic_fixtures_offline():
     assert fixture["attempts"] == 3
     assert fixture["retries"] == 0
     for record in fixture["records"]:
-        result = normalize_response(record["response"], Policy.default(), "both", 0.0)
+        result = normalize_response(record["response"], Policy.default(version="v1"), "both", 0.0)
         assert result.model == "typesafe/jev-1.13-20260917"
         assert result.cost.currency == "USD"
         assert result.input_tokens > 0
@@ -175,7 +175,7 @@ def test_live_captured_synthetic_fixtures_offline():
                 context,
                 start,
                 start + len(state["region"]),
-                Policy.default(),
+                Policy.default(version="v1"),
                 "both",
             )
             == record["request"]

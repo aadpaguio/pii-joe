@@ -44,3 +44,22 @@ The validator checks the stored corpus against the authored source, document
 counts, split isolation, unique IDs, span ordering and bounds, categories, exact
 slice agreement, and negative examples. The generator computes offsets from
 explicitly labeled segments rather than discovering them by regex or search.
+
+## Policy v2 validation set
+
+`policy-validation.jsonl` has 20 new authored documents. It was written after
+policy v2 was committed, and frozen before model calls. It uses the same schema,
+source-format version, six-category mapping, and explicit segment labels as the
+development corpus. Its IDs and text are separate from both earlier sets.
+Rebuild it with `python scripts/generate_policy_validation.py`.
+
+Labels include parts of a private address when context establishes that role,
+such as a customer's city and postal code or apartment unit. Every character
+inside a labeled full address or name belongs to that entity, including spaces.
+Generic field labels, ordinary numbers, calendar discussion, and place mentions
+without a private-address link remain negative. These rules are documented
+before the validation run; labels must not be changed to match model output.
+
+This new set is used once to compare old and new policies. After that comparison,
+it is used validation data, not an untouched test set. The original five reserved
+hard cases remain reserved.
