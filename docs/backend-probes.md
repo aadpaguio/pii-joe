@@ -1,6 +1,6 @@
 # Backend contract probes
 
-Checked October 20, 2026. The OpenRouter decision probe succeeded; direct TypeSafe and Clairic remain unprobed.
+Checked October 20, 2026. The OpenRouter decision probe succeeded; direct TypeSafe remains unprobed; Clairic inference was attempted but rejected at authentication.
 
 ## OpenRouter / Jev
 
@@ -27,6 +27,12 @@ The normalized backend supports presence-only, category-only, and combined quest
 | Backend | Verified / pending |
 | --- | --- |
 | Direct TypeSafe | [Pinned SDK source](decision-sdk-contract.md) inspected; credentials, live model/usage/error envelopes unprobed. OpenRouter success does not establish direct deployment equivalence. |
-| Clairic | [Cloudflare model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) inspected. Credentials unavailable in this project's `.env` at probe time. Live list alignment, Unicode units/end convention, truncation, usage passes, and score event remain gates. Field confidence needs an explicit ADR clarification before comparable curves; no invented per-item scores or provider fixtures. |
+| Clairic | [Cloudflare model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) inspected. A user-provided credential can list the sole accessible account, but the first inference request returned HTTP 401 / Cloudflare error 10000 (Authentication error). No successful inference or usage was returned; account/token Workers AI permissions remain unverified. Live list alignment, Unicode units/end convention, truncation, usage passes, and score event remain gates. Field confidence needs an explicit ADR clarification before comparable curves; no invented per-item scores or provider fixtures. |
+
+## Clairic access attempt
+
+A user-provided `CLOUDFLARE_API_KEY` authenticated successfully for `GET /client/v4/accounts`; exactly one account was returned. Its ID was saved only to Git-ignored `.env` as `CLOUDFLARE_ACCOUNT_ID`. A single authored negative-text request, with all eight Categories as list-of-text fields, then received HTTP 401 / error 10000. No retries or further inference calls were made. No token values or account IDs are recorded in this document. The failure response contained no usage, so its billing is unknown rather than assumed zero.
+
+The [Cloudflare REST setup guide](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) requires an API token with Workers AI Read and Edit permissions. Listing accounts alone does not verify inference access. Next access step: use the dashboard's Workers AI → Use REST API → Create a Workers AI API Token flow, then replace `CLOUDFLARE_API_KEY` (or set `CLOUDFLARE_AUTH_TOKEN`). `scripts/probe_clairic.py --allow-offsite` loads ignored `.env`, makes at most three sequential synthetic requests, uses no retries, saves each attempt to ignored `results/`, and stops on the first error. Estimated cost uses reported input tokens at the documented $0.10/M rate; it is not an invoice measurement or provider-enforced spending cap.
 
 Next: build decision bisection against deterministic fakes and this observed contract; obtain Cloudflare access and resolve extraction score/offset semantics before its live adapter.

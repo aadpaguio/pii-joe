@@ -19,7 +19,9 @@ models:
     endpoint: 'https://api.typesafe.ai/v1/systemone'
     offsite: true
   clairic:
-    status: unprobed
+    status: authentication_blocked
+    last_inference_http_status: 401
+    last_error_code: 10000
     model_id: '@cf/cloudflare/clairic'
     endpoint: null
     offsite: true
