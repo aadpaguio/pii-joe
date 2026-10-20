@@ -22,6 +22,7 @@ from pii_joe import (
     Policy,
 )
 from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend
+from pii_joe.backends.jev import build_request, normalize_response
 from pii_joe.evaluation import load_synthetic
 from pii_joe.evaluation.run import Budget, BudgetedDecision, BudgetedExtraction, evaluate_document
 
@@ -70,6 +71,25 @@ def category_cases(documents):
                 }
             )
     return cases
+
+
+def category_row(result, case):
+    # DecisionResult freezes probabilities with MappingProxyType; asdict cannot copy it.
+    return {
+        "status": "success",
+        "gold_categories": case["gold_categories"],
+        "result": {
+            "model": result.model,
+            "choice": result.choice,
+            "probabilities": dict(result.probabilities),
+            "request_id": result.request_id,
+            "input_tokens": result.input_tokens,
+            "output_tokens": result.output_tokens,
+            "cost": asdict(result.cost),
+            "latency_seconds": result.latency_seconds,
+        },
+        "requests": [{"status": "success", "cost": asdict(result.cost)}],
+    }
 
 
 def recording_transport(directory, unit):
@@ -157,14 +177,70 @@ async def run(args):
         "scope": "Frozen v3 category requests; 20 new authored documents; reserved cases excluded",
         "cost": "Jev reported USD; Clairic estimated USD; shared post-response stop",
     }
-    fingerprint = digest(identity)
     out = Path(args.output)
     for folder in ("cells", "raw"):
         (out / folder).mkdir(parents=True, exist_ok=True)
     manifest = out / "manifest.json"
-    if manifest.exists() and json.loads(manifest.read_text())["fingerprint"] != fingerprint:
-        raise SystemExit("Manifest changed; use a fresh output directory")
-    write_json(manifest, {"identity": identity, "fingerprint": fingerprint})
+    audit = {}
+    if manifest.exists():
+        previous = json.loads(manifest.read_text())
+        if digest(previous["identity"]) != digest(identity) and args.resume_save_fix:
+            old_revision = previous["identity"]["revision"]
+            changed = (
+                subprocess.check_output(
+                    ["git", "diff", "--name-only", old_revision, identity["revision"]]
+                )
+                .decode()
+                .splitlines()
+            )
+            allowed = {"scripts/study_policy_v2.py", "tests/test_policy_study.py"}
+            if not set(changed) <= allowed:
+                raise SystemExit("Resume fix changed files beyond runner/tests")
+            audit = {
+                "save_fix_revision": identity["revision"],
+                "reason": "Recover saved first response after mappingproxy serialization failure",
+            }
+            identity["revision"] = old_revision
+        if digest(previous["identity"]) != digest(identity):
+            raise SystemExit("Manifest changed; use a fresh output directory")
+        audit = audit or previous.get("save_fix", {})
+    fingerprint = digest(identity)
+    write_json(manifest, {"identity": identity, "fingerprint": fingerprint, "save_fix": audit})
+    if args.resume_save_fix:
+        for phase, identifier, version, method in order:
+            unit = f"{phase}-{identifier}-{version}-{method}"
+            path = out / "cells" / f"{unit}.json"
+            raw_path = out / "raw" / f"{unit}-000.json"
+            if path.exists() or not raw_path.exists():
+                continue
+            if phase != "category":
+                raise SystemExit("Only category responses can be recovered")
+            case = next(c for c in cases if c["id"] == identifier)
+            doc = next(d for d in old_docs if d.id == case["document_id"])
+            context, regions = submitted_case({**case, "regions": [case["region"]]}, doc)
+            raw = json.loads(raw_path.read_text())
+            expected = build_request(
+                "typesafe/jev-1.13", context, *regions[0], policy[version], "category"
+            )
+            if (
+                raw["status"] != "response"
+                or raw["http_status"] != 200
+                or raw["request"] != expected
+            ):
+                raise SystemExit("Cannot safely recover raw response")
+            result = normalize_response(raw["response"], policy[version], "category", 0.0)
+            row = category_row(result, case)
+            row["result"]["latency_seconds"] = None
+            row.update(
+                unit=unit,
+                phase=phase,
+                identifier=identifier,
+                version=version,
+                method=method,
+                fingerprint=fingerprint,
+                recovered_from_raw=True,
+            )
+            write_json(path, row)
     budget = Budget(1200, 0.04)
     existing = set()
     for phase, identifier, version, method in order:
@@ -208,12 +284,7 @@ async def run(args):
             result = await backend.decide(
                 context, *regions[0], policy[version], question="category"
             )
-            row = {
-                "status": "success",
-                "result": asdict(result),
-                "gold_categories": case["gold_categories"],
-                "requests": [{"status": "success", "cost": asdict(result.cost)}],
-            }
+            row = category_row(result, case)
         else:
             detector = (
                 DecisionDetector(backend, allow_offsite=True, config=config_d)
@@ -247,4 +318,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-offsite", action="store_true", required=True)
     parser.add_argument("--output", default="results/policy-v2-study")
+    parser.add_argument("--resume-save-fix", action="store_true")
     asyncio.run(run(parser.parse_args()))

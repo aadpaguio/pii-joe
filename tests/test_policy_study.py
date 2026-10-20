@@ -53,3 +53,18 @@ def test_category_inputs_restore_protected_text_without_gold_in_prompt(monkeypat
     context, regions = probe.submitted_case(case, doc)
     assert context == "[PII] works with Bea."
     assert context[slice(*regions[0])] == "Bea."
+
+
+def test_category_result_is_json_serializable_despite_frozen_probability_map(monkeypatch):
+    from pii_joe import Cost
+    from pii_joe.backends import DecisionResult
+
+    study = load_script("study_policy_v2", monkeypatch)
+    result = DecisionResult(
+        model="test",
+        choice="none",
+        probabilities={"none": 1.0},
+        cost=Cost(0.001, "USD", "measured"),
+    )
+    row = study.category_row(result, {"gold_categories": []})
+    assert json.loads(json.dumps(row))["result"]["probabilities"] == {"none": 1.0}
