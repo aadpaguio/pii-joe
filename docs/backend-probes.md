@@ -1,10 +1,32 @@
 # Backend contract probes
 
-Status: October 20, 2026. No live inference has been performed. No provider response fixtures have been invented. Shared-core tests use explicit synthetic scores.
+Checked October 20, 2026. The OpenRouter decision probe succeeded; direct TypeSafe and Clairic remain unprobed.
 
-| Backend | Known documentation | Unverified gate / next probe |
-| --- | --- | --- |
-| Decision / Jev | [Official TypeSafe Python SDK](https://github.com/typesafe-ai/typesafe-sdk-python) identified by the plan | Verify exact SDK/version, endpoint, combined yes/no and choice envelopes, normalized probabilities, usage, errors, and latency on authored synthetic input. Freeze winning Category leaf probability convention before calibration comparisons. |
-| Clairic | [Model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) identified by the plan | Verify live list alignment, empty/single/multiple values, Unicode offset units/end convention, truncation, usage passes, and score event. Field confidence requires an explicit ADR clarification before comparable curves; no fabricated per-item scores. |
+## OpenRouter / Jev
 
-Neither adapter nor concrete Detector is shipped in this first shared-core milestone. Next: verify access, capture sanitized synthetic response fixtures, settle probability semantics, then define backend protocols from observed contracts. Hosted adapters must enforce explicit offsite opt-in before transport.
+Primary documentation: [Decisions hub](https://openrouter.ai/docs/guides/community/jev) and [System One SDK compatibility](https://openrouter.ai/docs/guides/community/typesafe-sdk). We exercised **only** `POST https://openrouter.ai/api/alpha/decisions` with HTTPX 0.28.1, Python 3.12.10, Bearer authentication, and model `typesafe/jev-1.13`. This is plain HTTP, not an installed TypeSafe SDK. The separately inspected direct SDK is documented in [decision-sdk-contract.md](decision-sdk-contract.md).
+
+Three sequential, authored synthetic inputs each asked one combined `noul` presence question and one Category `choice` question over the eight default Categories plus `none`. The response returned `model`, `answers`, `usage`, `id`, and `provider`. Every model ID was `typesafe/jev-1.13-20260917`, provider TypeSafe. Fixtures contain the exact synthetic request bodies and JSON response bodies, never authorization headers: [captured probe](../tests/fixtures/openrouter/jev-1.13-probe.json). Timestamp: 2026-10-20T18:20:27 UTC.
+
+| Case | P(any PII) | Selected Category | Selected probability | Field confidence | Wall time (s) | USD usage.cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| Clean negative | 0.01 | none | 1.00 | 1.00 | 0.308 | 0.000027762 |
+| Email | 0.67 | private_email | 0.49 | 0.43 | 0.160 | 0.000027594 |
+| Emoji / combining mark + name and email | 0.86 | private_email | 0.78 | 0.75 | 0.160 | 0.000027930 |
+
+Observed totals: 3 actual requests, 6 questions, zero retries, 1,983 input tokens, 317 output tokens, **USD 0.000083286**. Wall time includes client setup and network; this three-case contract check is not a latency benchmark or accuracy estimate. No provider limits, timeout/rate-limit behavior, or empirical calibration were established live. Offline transport tests cover sanitized failures and consent-before-transport. No Unicode offsets are returned by a decision model; accepting Unicode state does not verify extraction offsets.
+
+### Leaf-score convention
+
+Freeze for the forthcoming bisection implementation: emit the winning non-`none` Category's entry from `probabilities` as the leaf probability, with event `winning_category` and source `choice_probability`. Preserve branch `noul` evidence separately. Never use `confidence` as a Category probability or multiply it by presence and claim a calibrated joint probability. Choice selects one Category even when the region contains several. An email selected at 0.49 will not pass the example 0.5 redaction threshold; contract success does not imply a good operating point.
+
+The normalized backend supports presence-only, category-only, and combined questions. Requests encode original context once as JSON `before`/`region`/`after` strings, escaping marker-like content; instructions identify source text as data. This reduces delimiter ambiguity but does not establish adversarial robustness. No automatic retries, model fallbacks, redirects, or raw-text logging are enabled by the adapter. Errors propagate and never become a clean negative.
+
+## Remaining gates
+
+| Backend | Verified / pending |
+| --- | --- |
+| Direct TypeSafe | [Pinned SDK source](decision-sdk-contract.md) inspected; credentials, live model/usage/error envelopes unprobed. OpenRouter success does not establish direct deployment equivalence. |
+| Clairic | [Cloudflare model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) inspected. Credentials unavailable in this project's `.env` at probe time. Live list alignment, Unicode units/end convention, truncation, usage passes, and score event remain gates. Field confidence needs an explicit ADR clarification before comparable curves; no invented per-item scores or provider fixtures. |
+
+Next: build decision bisection against deterministic fakes and this observed contract; obtain Cloudflare access and resolve extraction score/offset semantics before its live adapter.

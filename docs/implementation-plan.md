@@ -32,7 +32,7 @@ Suggested two-person split, to confirm at kickoff: Arnald owns shared library/re
 ## Stage 0: answer the questions that can invalidate the harness
 
 - [x] Create 30 hand-written synthetic documents with gold character spans: clean negatives, isolated PII, dense PII, repeated values, ambiguous Categories, sentence-boundary cases, Unicode/emoji/combining marks, and values at window edges. Reserve a separate hard-case set for final reporting.
-- [ ] Run combined yes/no and Category-choice questions on one accessible decision model. Capture the exact model identifier, endpoint, SDK version, response envelope, probability vectors, latency, usage, and failure modes. This first probe can ask about gold chunks; it need not wait for bisection.
+- [x] Run combined yes/no and Category-choice questions on one accessible decision model. Capture the exact model identifier, endpoint, SDK version, response envelope, probability vectors, latency, usage, and failure modes. This first probe can ask about gold chunks; it need not wait for bisection.
 - [ ] Send all Categories as Clairic list-of-text fields in one request. Inspect empty, singleton, and multi-item lists; per-item versus field metadata; truncation; and offset/value agreement. Use synthetic content for shareable fixtures.
 - [ ] Check live access to Clairic, Jev/OpenRouter, and d1; separately check BU SCC GPU availability. Missing access must not hold up model-independent work. Record credentials as available/missing without storing their values.
 - [ ] Freeze the eight default Categories and descriptions from the authoritative Privacy Filter model material; check the exact mapping for each dataset and baseline. Do not guess names from memory.
@@ -244,7 +244,7 @@ Completed the first queue item's shared-core scope: Python 3.12 src-layout packa
 
 Verification: 19 offline tests, synthetic fixture validation (35 documents / 47 gold spans), Ruff lint/format, strict source type checking, local example, wheel/sdist build, and clean wheel installation. No live inference, dataset downloads, backend response fixtures, or calibration claims. The access register and model manifest explicitly retain unknowns.
 
-Next milestone: verify decision/Clairic access and response contracts, settle extraction probability/offset semantics, then implement backend protocols and both concrete Detectors against deterministic fakes and observed provider fixtures. The initial package does not yet expose `DecisionDetector` or `ExtractionDetector`; the examples in this plan remain target APIs.
+Follow-up milestone: verified OpenRouter/JeV with three authored combined-question requests (USD 0.000083286 total), captured synthetic response fixtures, and added a normalized async decision backend with explicit offsite consent and no retries. [Probe evidence](backend-probes.md) freezes the leaf-score convention. Direct TypeSafe and Clairic remain unprobed. Next: decision bisection against deterministic fakes, plus Cloudflare access and extraction probability/offset verification. The initial package does not yet expose `DecisionDetector` or `ExtractionDetector`; the examples in this plan remain target APIs.
 
 ## Immediate implementation queue
 

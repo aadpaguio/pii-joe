@@ -1,13 +1,13 @@
 # Data and model access register
 
-Checked October 20, 2026. This bootstrap performed no credential discovery and no model or dataset downloads. “Not checked” is not evidence of missing access. Never record credential values here.
+Checked October 20, 2026. The initial bootstrap performed no credential discovery or downloads. Subsequently, the user provided a Git-ignored `.env`; only credential variable names/availability were inspected, and OpenRouter was probed with authored text. No weights or datasets were downloaded. “Not checked” is not evidence of missing access. Never record credential values here.
 
 | Resource | Access | Terms / hosted use | Next action |
 | --- | --- | --- | --- |
 | Authored synthetic probes | Local authored fixtures | Authored for this repository; no third-party dataset text | Validate spans; use development probes first; reserve hard cases |
 | Jev / direct TypeSafe | Not checked | Not reviewed | Confirm configured credentials/endpoint without exposing secrets; inspect official SDK |
-| OpenRouter | Not checked | Not reviewed | Verify transport separately from direct TypeSafe |
-| Clairic / Cloudflare | Not checked | Not reviewed | Confirm account access; probe synthetic text only |
+| OpenRouter | Key available in ignored `.env`; three Jev requests succeeded | Authored synthetic text only; terms for third-party dataset upload remain unreviewed | Decision transport verified separately; see backend-probes.md |
+| Clairic / Cloudflare | No credential configured in project `.env` at probe time; account availability unknown | Not reviewed | Confirm account access; probe synthetic text only |
 | d1 | Not checked | Not reviewed | Verify only after primary path |
 | BU SCC | Not checked | GPU availability unknown | Confirm allocation/hardware before selecting weights |
 | Privacy Filter | Not downloaded | Model card lists Apache-2.0; no local license snapshot captured | Pin revision and capture license before baseline installation |

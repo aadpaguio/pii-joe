@@ -1,13 +1,23 @@
-# Contract/access gates only: these entries do not configure working adapters.
+# Checked contracts; these are records, not a runtime adapter registry.
 schema_version: 1
 checked_on: '2026-10-20'
 models:
-  jev:
-    status: unprobed
-    model_id: null
-    endpoint: null
+  jev_openrouter:
+    status: live_probed
+    model_id: 'typesafe/jev-1.13'
+    returned_model_id: 'typesafe/jev-1.13-20260917'
+    endpoint: 'https://openrouter.ai/api/alpha/decisions'
+    transport: 'httpx==0.28.1'
     offsite: true
-    probability_source: null
+    probability_source: noul_and_choice_probabilities
+    timeout_seconds: 30
+    retries: 0
+    probe_fixture: tests/fixtures/openrouter/jev-1.13-probe.json
+  jev_direct:
+    status: source_inspected_only
+    inspected_sdk: 'typesafe-sdk==0.7.5'
+    endpoint: 'https://api.typesafe.ai/v1/systemone'
+    offsite: true
   clairic:
     status: unprobed
     model_id: '@cf/cloudflare/clairic'

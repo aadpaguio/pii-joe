@@ -2,20 +2,20 @@
 
 An async-first Python library for PII detection and local redaction. Decision-model bisection and extraction-model single-pass detection are separate planned contributions sharing one redaction API.
 
-**Current milestone:** shared types, default/custom policies, redaction/restore, Exact-span propagation, and the async Detector base contract. Model adapters, bisection, windowing, evaluation, and the demo are not implemented yet. No credentials or network calls are needed for the current library.
+**Current milestone:** shared types, policies, redaction/restore, Exact-span propagation, the async Detector base contract, and a live-probed OpenRouter decision backend. Concrete Detectors, extraction adapter, bisection, windowing, evaluation, and the demo remain pending. Core imports and offline tests require no credentials or network calls.
 
 ## Development
 
 Python 3.12+; development is pinned to 3.12.10. Install [uv](https://docs.astral.sh/uv/) and run:
 
 ```sh
-uv sync --locked
-uv run pytest
-uv run python scripts/validate_synthetic_probes.py
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy
-uv run python examples/local_redaction.py
+uv sync --locked --all-extras
+uv run --all-extras pytest
+uv run --all-extras python scripts/validate_synthetic_probes.py
+uv run --all-extras ruff check .
+uv run --all-extras ruff format --check .
+uv run --all-extras mypy
+uv run --all-extras python examples/local_redaction.py
 uv build
 ```
 
@@ -41,3 +41,26 @@ This example supplies authored spans; it does not detect PII. `redact()` can reu
 Keep Detections and Redactions scoped to the caller: they retain original text in memory. Their normal representations hide text and restoration values, but explicit serialization is the caller's responsibility. Mask mode uses `[REDACTED]` and retains no restoration lookup. Restore is a single replacement pass; modified/unknown placeholders are left alone.
 
 See the [implementation plan](docs/implementation-plan.md), [default policy evidence](docs/default-policy.md), [backend gates](docs/backend-probes.md), and [access register](docs/data-and-model-access.md). Local `data/`, `results/`, environment files, and logs are ignored; do not commit raw PII or restoration tables.
+
+## OpenRouter decision backend
+
+Install `pii-joe[openrouter]` for hosted inference. The library reads `OPENROUTER_API_KEY` from the environment; it never loads `.env` automatically. Enable offsite execution explicitly:
+
+```python
+from pii_joe import Policy
+from pii_joe.backends import OpenRouterDecisionBackend
+
+backend = OpenRouterDecisionBackend(allow_offsite=True)
+# Inside an async function:
+# result = await backend.decide(text, 0, len(text), Policy.default(), question="both")
+```
+
+`decide()` scores a region in its supplied context; it does not locate spans. It makes one request with zero retries, rejects incomplete responses, and preserves the returned model ID, raw probability vector, usage, and measured USD cost when supplied. Presence and Category questions can be requested separately. Scores do not establish empirical calibration.
+
+To repeat the three-request authored probe, create a Git-ignored `.env` containing `OPENROUTER_API_KEY`, then run:
+
+```sh
+uv run --all-extras python scripts/probe_openrouter.py --allow-offsite
+```
+
+This script alone loads `.env`. It sends three small synthetic texts, stores response bodies without HTTP headers in ignored `results/`, and stops before the next request if observed cost reaches $0.01 or is missing. This is a post-response cost check, not a provider-enforced spending cap. Live calls never run in CI. See [probe evidence](docs/backend-probes.md) for measured results and remaining gates.
