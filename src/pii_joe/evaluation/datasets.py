@@ -28,7 +28,8 @@ class Document:
 
 def load_synthetic(path: Path, mapping_path: Path) -> tuple[tuple[Document, ...], Policy]:
     mapping = json.loads(mapping_path.read_text())["mapping"]
-    defaults = Policy.default()
+    # Historical authored pilots used v1; keep their replay policy stable.
+    defaults = Policy.default(version="v1")
     names = {category.name for category in defaults.categories}
     if not mapping or any(value is not None and value not in names for value in mapping.values()):
         raise ValueError("Invalid explicit Category mapping")
