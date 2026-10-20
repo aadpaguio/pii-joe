@@ -103,7 +103,7 @@ def test_mask_and_private_representations():
 def test_exact_propagation_case_sensitive_overlapping_and_deduplicated():
     detection = Detection("ana banana Ana", (span(0, 3), span(0, 3, 0.7)))
     result = propagate(detection)
-    assert [(s.start, s.end) for s in result.spans] == [(0, 3), (5, 8), (7, 10)]
+    assert [(s.start, s.end) for s in result.spans] == [(0, 3)]
     assert not result.spans[0].provenance.propagated
     assert all(s.provenance.propagated for s in result.spans[1:])
     assert all(s.probability == 0.9 for s in result.spans)
@@ -182,3 +182,23 @@ def test_sync_wrapper_and_active_loop_error():
         assert (await detector.adetect("async", Policy.default())).text == "async"
 
     asyncio.run(active_loop())
+
+
+@pytest.mark.parametrize(
+    "text,value,expected",
+    [
+        ("Ann filed the Annual report.", "Ann", [(0, 3)]),
+        ("Ann. (Ann) Ann's", "Ann", [(0, 3), (6, 9), (11, 14)]),
+        ("1234 512345", "1234", [(0, 4)]),
+        ("José Joséphine", "José", [(0, 4)]),
+        ("Ann Ann_suffix prefix_Ann", "Ann", [(0, 3)]),
+        ("aa aaa", "aa", [(0, 2)]),
+        ("@handle @handle", "@handle", [(0, 7), (8, 15)]),
+        ("(555)(555)", "(555)", [(0, 5), (5, 10)]),
+    ],
+)
+def test_exact_propagation_respects_unicode_word_boundaries(text, value, expected):
+    original = Detection(text, (span(0, len(value)),))
+    result = propagate(original)
+    assert [(s.start, s.end) for s in result.spans] == expected
+    assert not result.spans[0].provenance.propagated

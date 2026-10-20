@@ -5,6 +5,18 @@ from dataclasses import replace
 from .types import Detection, Span
 
 
+def _isword(ch: str) -> bool:
+    return ch.isalnum() or ch == "_"
+
+
+def _bounded(text: str, start: int, end: int) -> bool:
+    if _isword(text[start]) and start > 0 and _isword(text[start - 1]):
+        return False
+    if _isword(text[end - 1]) and end < len(text) and _isword(text[end]):
+        return False
+    return True
+
+
 def propagate(detection: Detection) -> Detection:
     spans: dict[tuple[int, int, str], Span] = {}
     # Prefer higher score, then original evidence, then stable input order.
@@ -16,6 +28,9 @@ def propagate(detection: Detection) -> Detection:
         value = detection.text[span.start : span.end]
         cursor = 0
         while (start := detection.text.find(value, cursor)) != -1:
+            if not _bounded(detection.text, start, start + len(value)):
+                cursor = start + 1
+                continue
             candidate = replace(
                 span,
                 start=start,

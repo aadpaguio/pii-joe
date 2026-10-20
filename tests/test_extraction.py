@@ -159,8 +159,9 @@ def test_duplicate_scores_keep_best_and_ledger_retains_all_evidence():
 
 
 def test_fully_protected_windows_are_skipped_and_empty_input_has_no_calls():
-    backend = FakeExtractor()
-    result = detect(backend, "AdaAdaAda", window_characters=3, overlap_characters=0)
+    result = detect(
+        FakeExtractor(values=("[X]",)), "[X][X][X]", window_characters=3, overlap_characters=0
+    )
     assert result.calls == 1
     assert len(result.spans) == 3
     assert dict(result.settings)["skipped_protected_windows"] == "2"
@@ -304,3 +305,9 @@ def test_concurrent_runs_have_independent_windows_protection_and_ledger():
 def test_invalid_configuration(kwargs):
     with pytest.raises(ValueError):
         ExtractionConfig(**kwargs)
+
+
+def test_internal_protection_does_not_hide_name_inside_a_longer_word():
+    backend = FakeExtractor(values=("Ann",))
+    detect(backend, "Ann xxx Annual", window_characters=8, overlap_characters=0)
+    assert backend.calls == ["Ann xxx ", "Annual"]

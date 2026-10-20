@@ -122,7 +122,7 @@ Hosted backends must raise before any request unless `allow_offsite=True`. Base 
 3. Build replacements against original offsets in one pass. Each distinct original union value gets a stable placeholder within that Redaction. Resolve label conflicts deterministically and avoid collisions with literal placeholder-like text already in the input.
 4. `restore()` replaces only placeholders belonging to that Redaction, using one non-recursive pass. Unknown or modified placeholders stay unchanged. Test repeated placeholders and values containing placeholder syntax.
 5. Mask mode emits a fixed irreversible marker and retains no restoration lookup. Threshold changes operate entirely on the Detection, with zero backend calls.
-6. Propagate only Exact spans by identical, case-sensitive literal occurrences in the original string. Preserve Category, probability, and provenance; deduplicate identical `(start, end, category)` results deterministically. Do not propagate Enclosing spans or infer new spellings. Evaluate with propagation consistently enabled and include a disabled ablation.
+6. Propagate only Exact spans by identical, case-sensitive literal occurrences at word boundaries in the original string. Preserve Category, probability, and provenance; deduplicate identical `(start, end, category)` results deterministically. Do not propagate Enclosing spans or infer new spellings. Evaluate with propagation consistently enabled and include a disabled ablation.
 
 ## DecisionDetector: bisection
 
@@ -280,3 +280,9 @@ Next: inspect Category/document-level errors, add the first baseline and local h
 4. Implement both backend protocols and adapters; add a minimal authored paired evaluation.
 5. Build bisection and extraction windowing against fake backends, then validate live on the same synthetic documents.
 6. Add the heat map and first baseline; prepare preliminary results for the November 6 report before expanding model breadth.
+
+## Span corrections — October 20
+
+Trim leading/trailing whitespace only when emitting decision Enclosing spans. Sentence partitioning, split boundaries and request regions stay unchanged; internal protection uses the trimmed discoveries. Exact propagation now matches identical, case-sensitive occurrences at word boundaries using Unicode alphanumeric characters plus underscore, with checks only on a value's word-character edges. Directly detected source spans are retained. Both output propagation and extraction's internal protection share this rule. Regression coverage includes Unicode names, numbers, punctuation, whitespace/newlines, dense leaves and later-context protection (145 offline tests).
+
+Commit these corrections before a fresh `synthetic-pilot-v3`. Preserve v2 artifacts and distinguish deterministic output/propagation corrections from model changes or ordinary response variability. Probe Jev batching separately under a pre-recorded rule before adopting any request-scheduling changes.

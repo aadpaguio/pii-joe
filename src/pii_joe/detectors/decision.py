@@ -85,6 +85,15 @@ def sentence_intervals(text: str) -> tuple[Interval, ...]:
     return tuple(intervals)
 
 
+def _trim(text: str, region: Interval) -> Interval | None:
+    start, end = region
+    while start < end and text[start].isspace():
+        start += 1
+    while end > start and text[end - 1].isspace():
+        end -= 1
+    return (start, end) if start < end else None
+
+
 def _word_count(text: str, interval: Interval) -> int:
     return len(re.findall(r"\S+", text[interval[0] : interval[1]]))
 
@@ -281,10 +290,13 @@ class DecisionDetector(Detector):
             for node, result in zip(classify, choices, strict=True):
                 if result.choice is None or result.choice == "none":
                     continue
+                region = _trim(text, node.region)
+                if region is None:
+                    continue
                 score = result.probabilities[result.choice]
                 spans.append(
                     Span(
-                        *node.region,
+                        *region,
                         result.choice,
                         score,
                         "enclosing",

@@ -36,7 +36,7 @@ assert redaction.text == "Contact <PRIVATE_PERSON_1>."
 assert restore(redaction.text, redaction) == text
 ```
 
-This example supplies authored spans; it does not detect PII. `redact()` can reuse a Detection at different thresholds without model calls. `propagate(detection)` copies Exact spans to identical, case-sensitive occurrences. Overlapping intervals merge; adjacent intervals stay separate. Labels resolve by highest probability, then Category name and original offsets. Identical union values share a placeholder; conflicts resolve using the same rule across occurrences.
+This example supplies authored spans; it does not detect PII. `redact()` can reuse a Detection at different thresholds without model calls. `propagate(detection)` copies Exact spans to identical, case-sensitive occurrences at word boundaries. Boundary checks apply at alphanumeric/underscore edges; already detected spans are retained. Overlapping intervals merge; adjacent intervals stay separate. Labels resolve by highest probability, then Category name and original offsets. Identical union values share a placeholder; conflicts resolve using the same rule across occurrences.
 
 Keep Detections and Redactions scoped to the caller: they retain original text in memory. Their normal representations hide text and restoration values, but explicit serialization is the caller's responsibility. Mask mode uses `[REDACTED]` and retains no restoration lookup. Restore is a single replacement pass; modified/unknown placeholders are left alone.
 

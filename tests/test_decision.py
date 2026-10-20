@@ -357,3 +357,40 @@ def test_scheduler_results_do_not_depend_on_request_completion_order():
     assert [(r.region, r.question, r.visible_intervals) for r in normal.requests] == [
         (r.region, r.question, r.visible_intervals) for r in reordered.requests
     ]
+
+
+@pytest.mark.parametrize(
+    "text,dense",
+    [
+        ("  Ada \n", False),
+        ("  one two three four five six \n", True),
+    ],
+)
+def test_emitted_spans_trim_whitespace_without_changing_requests(text, dense):
+    backend = FakeBackend(presence=lambda region: 0.99 if dense else 0.8)
+    result = detect(backend, text)
+    assert result.spans
+    for s in result.spans:
+        assert text[s.start : s.end] == text[s.start : s.end].strip()
+        assert text[s.start : s.end]
+        assert not text[s.start : s.end].endswith("\n")
+    assert backend.calls[0][0] == text
+    assert backend.calls[0][1:3] == (0, len(text))
+    assert redact(result).text.endswith(" \n")
+
+
+def test_trimmed_discoveries_protect_pii_but_keep_whitespace_in_later_context():
+    text = "Ada has aa bb cc dd ee ff gg hh ii jj"
+    backend = FakeBackend()
+    result = detect(backend, text, dense_max_words=1)
+    assert all(text[s.start : s.end] == text[s.start : s.end].strip() for s in result.spans)
+    later = [context for context, _, _, _ in backend.calls if "[PII]" in context]
+    assert later
+    assert all("Ada" not in context for context in later)
+    assert any("[PII] " in context for context in later)
+
+
+def test_whitespace_only_emission_region_is_empty():
+    from pii_joe.detectors.decision import _trim
+
+    assert _trim(" \t\n", (0, 3)) is None

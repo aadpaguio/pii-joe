@@ -31,6 +31,7 @@ detection = detector.detect(text, policy)
 redaction = redact(detection)
 print(redaction.text)
 print(f"{detection.calls} local requests; {len(detection.spans)} Enclosing spans")
+assert redaction.text == "<PRIVATE_PERSON_1> quiet museum with her <PRIVATE_PERSON_2>"
 assert restore(redaction.text, redaction) == text
 assert all(span.precision == "enclosing" for span in detection.spans)
 assert not any(record.offsite_original_characters for record in detection.requests)
