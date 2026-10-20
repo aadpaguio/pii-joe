@@ -24,7 +24,7 @@ Commit implementation changes first. Live runs require a clean working tree so e
 
 ```sh
 uv sync --locked --all-extras
-uv run --all-extras python scripts/run_synthetic_pilot.py --allow-offsite
+uv run --all-extras python scripts/run_synthetic_pilot.py --allow-offsite --max-calls 285 --stop-after-usd 0.0475
 ```
 
 Defaults: 30 documents in fixed source order; decision then extraction per document; documents sequential; decision request concurrency 2; 400 total attempted-request limit; USD 0.05 combined observed-cost stop. Decision and extraction also retain per-document caps of 64 and 16 requests. There are zero automatic retries. A request reservation enforces the global call limit across methods. The cost stop combines reported/estimated amounts after responses and cannot prevent an in-flight request from exceeding it; it is not a provider-enforced cap. Unknown cost or backend failures stop further live execution. Cancelled calls propagate cancellation. Failed cells are stored, never silently dropped or auto-retried.
@@ -40,3 +40,9 @@ uv run --all-extras python scripts/report_synthetic_pilot.py
 ```
 
 This exports only a text-free JSON summary, run manifest and Markdown report. Raw per-document ledgers remain ignored under `results/`. No secrets or account IDs belong in exported artifacts. Run new live measurements in a fresh directory; do not confuse cached replay with fresh latency observations.
+
+## Initial stopped run and corrected repeat
+
+The first live run (`results/synthetic-pilot-v1`, code aca046e) stopped at document 16 after the Clairic parser rejected unequal value/span counts. It completed 15 pairs, 32 cells and 114 attempts, with USD 0.00244914 in known reported/estimated usage plus one unknown-cost failed attempt. A separate one-request diagnostic on that authored repeated-value input returned one unique value with two valid occurrence spans. Its 449 input tokens imply estimated USD 0.00004490. Both outputs are retained; the diagnostic is not scored as a replacement for the failed cell.
+
+The corrected parser validates grounded membership rather than positional alignment, with a captured repeated-value regression fixture. A fresh 30-document run uses its own code-pinned manifest under `results/synthetic-pilot-v2`. Its 285-request cap reserves the previous 114 attempts plus one diagnostic within 400 combined requests. Its USD 0.0475 observed-cost stop reserves prior known usage; the earlier failed attempt still has unknown cost, so this is not a claim of a hard all-attempt billing cap. Results from different revisions are not silently mixed.

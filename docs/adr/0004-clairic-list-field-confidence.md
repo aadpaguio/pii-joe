@@ -4,7 +4,9 @@ Status: accepted for initial adapter development, October 20, 2026. This clarifi
 
 ## Evidence
 
-Three successful authored synthetic requests using all eight default Categories as list-of-text fields returned parallel `value`/`spans` arrays and a single `confidence` per field. They exposed neither `p_null` nor per-item probabilities. Empty lists also carried field confidence. Exact requests and responses are in [the probe fixture](../../tests/fixtures/clairic/clairic-probe.json). The [model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) shows the same shape.
+Three successful authored synthetic requests using all eight default Categories as list-of-text fields returned `value`/`spans` arrays (parallel in these initial examples) and a single `confidence` per field. They exposed neither `p_null` nor per-item probabilities. Empty lists also carried field confidence. Exact requests and responses are in [the probe fixture](../../tests/fixtures/clairic/clairic-probe.json). The [model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) shows the same shape.
+
+A subsequent paired-pilot diagnostic found that a repeated value can appear once in `value` with multiple occurrence spans in `spans`. See [the repeated-value fixture](../../tests/fixtures/clairic/repeated-value-probe.json). Equal lengths and positional alignment are not universal contracts. Ground every supplied span against returned values, and require each returned value to be represented by a supplied span; never search for or invent offsets.
 
 ## Decision
 

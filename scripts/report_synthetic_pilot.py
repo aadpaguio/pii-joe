@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,8 +19,11 @@ def fmt(value, kind="number"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default="results/synthetic-pilot-v1")
+    parser.add_argument("--input", default="results/synthetic-pilot-v2")
+    parser.add_argument("--name", default="synthetic-pilot-v2")
     args = parser.parse_args()
+    if not re.fullmatch(r"[a-z0-9-]+", args.name):
+        parser.error("Report name must use lowercase letters, numbers and hyphens")
     source = Path(args.input)
     summary = json.loads((source / "summary.json").read_text())
     manifest = json.loads((source / "manifest.json").read_text())
@@ -29,8 +33,8 @@ def main():
     reports.mkdir(exist_ok=True)
     configs = ROOT / "configs/runs"
     configs.mkdir(exist_ok=True)
-    (reports / "synthetic-pilot-v1.json").write_text(json.dumps(summary, indent=2) + "\n")
-    (configs / "synthetic-pilot-v1.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (reports / f"{args.name}.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (configs / f"{args.name}.json").write_text(json.dumps(manifest, indent=2) + "\n")
     lines = [
         "# Authored synthetic paired pilot",
         "",
@@ -128,16 +132,16 @@ def main():
         "## Reproduction",
         "",
         "See [evaluation instructions](../evaluation.md). The "
-        "[manifest](../../configs/runs/synthetic-pilot-v1.json) pins code, fixtures, mapping, "
+        f"[manifest](../../configs/runs/{args.name}.json) pins code, fixtures, mapping, "
         "Policy, prompt sources, lockfile and settings. The "
-        "[JSON summary](synthetic-pilot-v1.json) retains full micro counts and exposure. "
+        f"[JSON summary]({args.name}.json) retains full micro counts and exposure. "
         "Per-document text-free span/request ledgers remain in ignored local results. "
         "Re-running live calls incurs new costs and may produce different outputs because "
         "hosted deployments are mutable. Resume/replay uses stored accuracy and original "
         "latency records, not fresh latency measurements.",
         "",
     ]
-    (reports / "synthetic-pilot-v1.md").write_text("\n".join(lines))
+    (reports / f"{args.name}.md").write_text("\n".join(lines))
     print(
         "Published summary, manifest and Markdown report; no original text or credentials exported"
     )

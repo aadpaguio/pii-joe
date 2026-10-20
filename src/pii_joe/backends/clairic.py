@@ -87,8 +87,6 @@ def normalize_response(
             values, offsets = answer["value"], answer["spans"]
             if not isinstance(values, list) or not isinstance(offsets, list):
                 raise ValueError
-            if len(values) != len(offsets):
-                raise ValueError
             score = answer["confidence"]
             if isinstance(score, bool) or not isinstance(score, int | float):
                 raise ValueError
@@ -100,16 +98,23 @@ def normalize_response(
                 field=category.name,
             )
             confidences.append((category.name, float(score)))
-            for value, interval in zip(values, offsets, strict=True):
-                if not isinstance(value, str) or not value:
-                    raise ValueError
+            if any(not isinstance(value, str) or not value for value in values):
+                raise ValueError
+            expected_values = set(values)
+            grounded_values = set()
+            # Clairic may return unique values but all occurrence spans. Ground each
+            # supplied span without assuming positional alignment or searching for offsets.
+            for interval in offsets:
                 if not isinstance(interval, list) or len(interval) != 2:
                     raise ValueError
                 start, end = interval
                 span = Span(start, end, category.name, float(score), "exact", provenance)
-                if end > len(text) or text[start:end] != value:
+                if end > len(text) or text[start:end] not in expected_values:
                     raise ValueError
+                grounded_values.add(text[start:end])
                 spans.append(span)
+            if grounded_values != expected_values:
+                raise ValueError
         return ExtractionResult(
             spans=tuple(spans), field_confidences=tuple(confidences), **metadata
         )

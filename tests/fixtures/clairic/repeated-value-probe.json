@@ -1,0 +1,117 @@
+{
+  "http_status": 200,
+  "request": {
+    "model": "clairic",
+    "state": "repeat@example.test was recorded twice: repeat@example.test.",
+    "fields": {
+      "account_number": {
+        "type": "list",
+        "items": "text",
+        "instructions": "Extract every matching value copied exactly from the source. Account identifiers, including bank and credit card numbers."
+      },
+      "private_address": {
+        "type": "list",
+        "items": "text",
+        "instructions": "Extract every matching value copied exactly from the source. A person's private physical or mailing address."
+      },
+      "private_email": {
+        "type": "list",
+        "items": "text",
+        "instructions": "Extract every matching value copied exactly from the source. A person's private email address."
+      },
+      "private_person": {
+        "type": "list",
+        "items": "text",
+        "instructions": "Extract every matching value copied exactly from the source. A private person's name or identifying personal reference."
+      },
+      "private_phone": {
+        "type": "list",
+        "items": "text",
+        "instructions": "Extract every matching value copied exactly from the source. A person's private telephone number."
+      },
+      "private_date": {
+        "type": "list",
+        "items": "text",
+        "instructions": "Extract every matching value copied exactly from the source. A private date associated with an individual."
+      }
+    }
+  },
+  "response": {
+    "result": {
+      "model": "clairic",
+      "answers": {
+        "account_number": {
+          "type": "list",
+          "value": [],
+          "spans": [],
+          "confidence": 0.06866131650554308
+        },
+        "private_address": {
+          "type": "list",
+          "value": [],
+          "spans": [],
+          "confidence": 0.9505761612446644
+        },
+        "private_email": {
+          "type": "list",
+          "value": [
+            "repeat@example.test"
+          ],
+          "spans": [
+            [
+              0,
+              19
+            ],
+            [
+              40,
+              59
+            ]
+          ],
+          "confidence": 0.8779459819664133
+        },
+        "private_person": {
+          "type": "list",
+          "value": [
+            "repeat@example.test"
+          ],
+          "spans": [
+            [
+              0,
+              19
+            ],
+            [
+              40,
+              59
+            ]
+          ],
+          "confidence": 0.2533352949002155
+        },
+        "private_phone": {
+          "type": "list",
+          "value": [],
+          "spans": [],
+          "confidence": 0.9239849213819852
+        },
+        "private_date": {
+          "type": "list",
+          "value": [],
+          "spans": [],
+          "confidence": 0.6677092390640702
+        }
+      },
+      "truncated": false,
+      "usage": {
+        "state_tokens": 11,
+        "image_tokens": 0,
+        "schema_tokens": 438,
+        "input_tokens": 449,
+        "output_tokens": 0,
+        "passes": 1
+      }
+    },
+    "success": true,
+    "errors": [],
+    "messages": []
+  },
+  "latency_seconds": 0.2815029170596972
+}

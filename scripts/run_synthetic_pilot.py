@@ -190,7 +190,7 @@ async def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-offsite", action="store_true", required=True)
-    parser.add_argument("--output", default="results/synthetic-pilot-v1")
+    parser.add_argument("--output", default="results/synthetic-pilot-v2")
     parser.add_argument("--limit", type=int, default=30)
     parser.add_argument("--max-calls", type=int, default=400)
     parser.add_argument("--stop-after-usd", type=float, default=0.05)

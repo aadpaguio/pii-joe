@@ -168,3 +168,26 @@ def test_invalid_json_timeout_and_cancellation():
         )
         with pytest.raises(expected):
             asyncio.run(backend.extract("text", POLICY))
+
+
+def test_unique_value_with_multiple_supplied_occurrence_spans_is_grounded():
+    fixture = json.loads(
+        (Path(__file__).parent / "fixtures/clairic/repeated-value-probe.json").read_text()
+    )
+    policy = Policy(
+        tuple(
+            category
+            for category in Policy.default().categories
+            if category.name in fixture["request"]["fields"]
+        )
+    )
+    text = fixture["request"]["state"]
+    result = normalize_response(fixture["response"], text, policy)
+    email = [span for span in result.spans if span.category == "private_email"]
+    assert [(s.start, s.end) for s in email] == [(0, 19), (40, 59)]
+    assert all(text[s.start : s.end] == "repeat@example.test" for s in email)
+    assert all(s.provenance.source == "field_confidence" for s in email)
+    body = copy.deepcopy(fixture["response"])
+    body["result"]["answers"]["private_email"]["spans"][1] = [39, 59]
+    with pytest.raises(BackendError):
+        normalize_response(body, text, policy)
