@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_v1_matches_recorded_pilot_policy_and_v2_keeps_names():
     old = Policy.default(version="v1")
-    new = Policy.default()
+    new = Policy.default(version="v2")
     recorded = json.loads((ROOT / "configs/runs/synthetic-pilot-v3.json").read_text())
 
     # The report manifest wraps the original execution manifest.
@@ -36,12 +36,13 @@ def test_v1_matches_recorded_pilot_policy_and_v2_keeps_names():
     } == {p["name"]: p["description"] for p in policy}
     assert [c.name for c in old.categories] == [c.name for c in new.categories]
     assert old != new
+    assert Policy.default() == old
     with pytest.raises(ValueError, match="Unknown"):
         Policy.default(version="v3")
 
 
 def test_v2_descriptions_reach_both_questions_and_extraction():
-    policy = Policy.default()
+    policy = Policy.default(version="v2")
     decision = jev_request("test", "text", 0, 4, policy, "both")
     extraction = clairic_request("text", policy)
     for category in policy.categories:

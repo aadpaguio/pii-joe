@@ -1,0 +1,2891 @@
+{
+  "identity": {
+    "revision": "541ad3fb9583f2c8933387749dedd9180a361a11",
+    "policy": {
+      "v1": [
+        {
+          "name": "account_number",
+          "description": "Account identifiers, including bank and credit card numbers."
+        },
+        {
+          "name": "private_address",
+          "description": "A person's private physical or mailing address."
+        },
+        {
+          "name": "private_email",
+          "description": "A person's private email address."
+        },
+        {
+          "name": "private_person",
+          "description": "A private person's name or identifying personal reference."
+        },
+        {
+          "name": "private_phone",
+          "description": "A person's private telephone number."
+        },
+        {
+          "name": "private_date",
+          "description": "A private date associated with an individual."
+        }
+      ],
+      "v2": [
+        {
+          "name": "account_number",
+          "description": "A person's account identifier, including customer, bank, or credit-card numbers. A component counts when context identifies it as part of that identifier. Example: 'ACCT-Q793' or its 'Q793' component. Ordinary counts and version numbers do not count."
+        },
+        {
+          "name": "private_address",
+          "description": "A person's private physical or mailing address, whole or partial: house number, street, unit, city, state, or postal code. Use context to recognize a component even when other components are outside the region. Example: 'Harborlight Crescent' or 'Fableport, VT 05873'. An unrelated place mention or the word 'address' alone does not count."
+        },
+        {
+          "name": "private_email",
+          "description": "A person's email address, or a component identifiable from context as part of that address. Example: 'oria@sample.invalid'. Generic mentions of email or standalone public domain names do not count."
+        },
+        {
+          "name": "private_person",
+          "description": "A private person's name, whole or partial: given name, surname, initials, or nickname. Use context to recognize a name component even when the rest is outside the region. Example: 'Elowen', 'Drax', or 'E. Drax'. Generic roles and words used with a non-name meaning do not count."
+        },
+        {
+          "name": "private_phone",
+          "description": "A person's telephone number, including a recognizable country code, area code, local number, or extension when context identifies it as part of that contact number. Example: '202-555-0194' or its extension. Ordinary numbers do not count."
+        },
+        {
+          "name": "private_date",
+          "description": "A date linked to a private individual, whole or partial, including birth dates and their day, month, or year components when context establishes that link. Example: the year '1973' in a stated birth date. Calendar discussion without a person link does not count."
+        }
+      ]
+    },
+    "policy_sha256": {
+      "v1": "512692a15b531b370d0000a3f8cb023376bd40eb7252cfa7ed7edf24a60b0032",
+      "v2": "a087c988df12c55b259f564b24063807caa7adb1a18e18914aa8e0f24e3a1bc9"
+    },
+    "files": {
+      "tests/fixtures/synthetic-probes.jsonl": "f63779472fcbcda629ade6e6d16105d11a99016859ca7276a4d889a8ec21b9f9",
+      "tests/fixtures/policy-validation.jsonl": "878363c8c98a392024ee92ba074496b7ded57a360da36b2273df2b0cb5827df2",
+      "configs/synthetic-mapping.json": "59a17483b5a24b6944c44f467d2526c87ccf46ae3d3b125da443986f81fee963",
+      "configs/runs/synthetic-pilot-v3.json": "35d951183ab19ec6a7b10a4e6c0136758502b771cc11f39db0eadbab1f007537",
+      "uv.lock": "8a0329bf388a93f5fe8792da22a4399f55669639f1d3da5cc51d3132832f26e9",
+      "src/pii_joe/backends/jev.py": "74f069777ab7f1b751a0753cb6894958bed7d7681b2bd5443a0e2d4e3c3e28d5",
+      "src/pii_joe/backends/clairic.py": "f6003b3da2808101a4e9f354174340fb87bc11260dda70866314727ecc500d30"
+    },
+    "cases": [
+      {
+        "id": "synthetic-probe-003-007",
+        "document_id": "synthetic-probe-003",
+        "region": [
+          0,
+          17
+        ],
+        "context": [
+          0,
+          64
+        ],
+        "visible_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-003-008",
+        "document_id": "synthetic-probe-003",
+        "region": [
+          17,
+          31
+        ],
+        "context": [
+          0,
+          64
+        ],
+        "visible_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-003-009",
+        "document_id": "synthetic-probe-003",
+        "region": [
+          31,
+          49
+        ],
+        "context": [
+          0,
+          64
+        ],
+        "visible_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-003-010",
+        "document_id": "synthetic-probe-003",
+        "region": [
+          49,
+          64
+        ],
+        "context": [
+          0,
+          64
+        ],
+        "visible_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-004-007",
+        "document_id": "synthetic-probe-004",
+        "region": [
+          16,
+          26
+        ],
+        "context": [
+          0,
+          59
+        ],
+        "visible_intervals": [
+          [
+            0,
+            59
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-004-008",
+        "document_id": "synthetic-probe-004",
+        "region": [
+          26,
+          41
+        ],
+        "context": [
+          0,
+          59
+        ],
+        "visible_intervals": [
+          [
+            0,
+            59
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-004-013",
+        "document_id": "synthetic-probe-004",
+        "region": [
+          41,
+          46
+        ],
+        "context": [
+          0,
+          59
+        ],
+        "visible_intervals": [
+          [
+            0,
+            16
+          ],
+          [
+            25,
+            59
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-004-014",
+        "document_id": "synthetic-probe-004",
+        "region": [
+          46,
+          59
+        ],
+        "context": [
+          0,
+          59
+        ],
+        "visible_intervals": [
+          [
+            0,
+            16
+          ],
+          [
+            25,
+            59
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-007-001",
+        "document_id": "synthetic-probe-007",
+        "region": [
+          0,
+          20
+        ],
+        "context": [
+          0,
+          20
+        ],
+        "visible_intervals": [
+          [
+            0,
+            20
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-008-001",
+        "document_id": "synthetic-probe-008",
+        "region": [
+          0,
+          27
+        ],
+        "context": [
+          0,
+          27
+        ],
+        "visible_intervals": [
+          [
+            0,
+            27
+          ]
+        ],
+        "gold_categories": [
+          "private_email"
+        ]
+      },
+      {
+        "id": "synthetic-probe-009-003",
+        "document_id": "synthetic-probe-009",
+        "region": [
+          0,
+          25
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            0,
+            47
+          ]
+        ],
+        "gold_categories": [
+          "private_phone"
+        ]
+      },
+      {
+        "id": "synthetic-probe-009-004",
+        "document_id": "synthetic-probe-009",
+        "region": [
+          25,
+          47
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            0,
+            47
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-010-007",
+        "document_id": "synthetic-probe-010",
+        "region": [
+          0,
+          19
+        ],
+        "context": [
+          0,
+          66
+        ],
+        "visible_intervals": [
+          [
+            0,
+            66
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-010-008",
+        "document_id": "synthetic-probe-010",
+        "region": [
+          19,
+          31
+        ],
+        "context": [
+          0,
+          66
+        ],
+        "visible_intervals": [
+          [
+            0,
+            66
+          ]
+        ],
+        "gold_categories": [
+          "private_address"
+        ]
+      },
+      {
+        "id": "synthetic-probe-010-009",
+        "document_id": "synthetic-probe-010",
+        "region": [
+          31,
+          45
+        ],
+        "context": [
+          0,
+          66
+        ],
+        "visible_intervals": [
+          [
+            0,
+            66
+          ]
+        ],
+        "gold_categories": [
+          "private_address"
+        ]
+      },
+      {
+        "id": "synthetic-probe-010-010",
+        "document_id": "synthetic-probe-010",
+        "region": [
+          45,
+          66
+        ],
+        "context": [
+          0,
+          66
+        ],
+        "visible_intervals": [
+          [
+            0,
+            66
+          ]
+        ],
+        "gold_categories": [
+          "private_address"
+        ]
+      },
+      {
+        "id": "synthetic-probe-011-003",
+        "document_id": "synthetic-probe-011",
+        "region": [
+          0,
+          17
+        ],
+        "context": [
+          0,
+          41
+        ],
+        "visible_intervals": [
+          [
+            0,
+            41
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-011-004",
+        "document_id": "synthetic-probe-011",
+        "region": [
+          17,
+          41
+        ],
+        "context": [
+          0,
+          41
+        ],
+        "visible_intervals": [
+          [
+            0,
+            41
+          ]
+        ],
+        "gold_categories": [
+          "account_number"
+        ]
+      },
+      {
+        "id": "synthetic-probe-012-003",
+        "document_id": "synthetic-probe-012",
+        "region": [
+          0,
+          21
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            0,
+            47
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-012-006",
+        "document_id": "synthetic-probe-012",
+        "region": [
+          21,
+          36
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            0,
+            47
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-012-007",
+        "document_id": "synthetic-probe-012",
+        "region": [
+          36,
+          47
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            0,
+            47
+          ]
+        ],
+        "gold_categories": [
+          "private_date"
+        ]
+      },
+      {
+        "id": "synthetic-probe-013-003",
+        "document_id": "synthetic-probe-013",
+        "region": [
+          0,
+          22
+        ],
+        "context": [
+          0,
+          38
+        ],
+        "visible_intervals": [
+          [
+            0,
+            38
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-013-004",
+        "document_id": "synthetic-probe-013",
+        "region": [
+          22,
+          38
+        ],
+        "context": [
+          0,
+          38
+        ],
+        "visible_intervals": [
+          [
+            0,
+            38
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-014-003",
+        "document_id": "synthetic-probe-014",
+        "region": [
+          22,
+          60
+        ],
+        "context": [
+          0,
+          60
+        ],
+        "visible_intervals": [
+          [
+            0,
+            60
+          ]
+        ],
+        "gold_categories": [
+          "private_email",
+          "private_phone"
+        ]
+      },
+      {
+        "id": "synthetic-probe-014-006",
+        "document_id": "synthetic-probe-014",
+        "region": [
+          0,
+          10
+        ],
+        "context": [
+          0,
+          60
+        ],
+        "visible_intervals": [
+          [
+            0,
+            22
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-014-007",
+        "document_id": "synthetic-probe-014",
+        "region": [
+          10,
+          22
+        ],
+        "context": [
+          0,
+          60
+        ],
+        "visible_intervals": [
+          [
+            0,
+            22
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-015-007",
+        "document_id": "synthetic-probe-015",
+        "region": [
+          57,
+          75
+        ],
+        "context": [
+          0,
+          104
+        ],
+        "visible_intervals": [
+          [
+            0,
+            104
+          ]
+        ],
+        "gold_categories": [
+          "private_address"
+        ]
+      },
+      {
+        "id": "synthetic-probe-015-008",
+        "document_id": "synthetic-probe-015",
+        "region": [
+          75,
+          104
+        ],
+        "context": [
+          0,
+          104
+        ],
+        "visible_intervals": [
+          [
+            0,
+            104
+          ]
+        ],
+        "gold_categories": [
+          "account_number",
+          "private_date"
+        ]
+      },
+      {
+        "id": "synthetic-probe-015-013",
+        "document_id": "synthetic-probe-015",
+        "region": [
+          0,
+          14
+        ],
+        "context": [
+          0,
+          104
+        ],
+        "visible_intervals": [
+          [
+            0,
+            57
+          ],
+          [
+            74,
+            75
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-015-014",
+        "document_id": "synthetic-probe-015",
+        "region": [
+          14,
+          29
+        ],
+        "context": [
+          0,
+          104
+        ],
+        "visible_intervals": [
+          [
+            0,
+            57
+          ],
+          [
+            74,
+            75
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-015-015",
+        "document_id": "synthetic-probe-015",
+        "region": [
+          29,
+          45
+        ],
+        "context": [
+          0,
+          104
+        ],
+        "visible_intervals": [
+          [
+            0,
+            57
+          ],
+          [
+            74,
+            75
+          ]
+        ],
+        "gold_categories": [
+          "private_address"
+        ]
+      },
+      {
+        "id": "synthetic-probe-015-016",
+        "document_id": "synthetic-probe-015",
+        "region": [
+          45,
+          57
+        ],
+        "context": [
+          0,
+          104
+        ],
+        "visible_intervals": [
+          [
+            0,
+            57
+          ],
+          [
+            74,
+            75
+          ]
+        ],
+        "gold_categories": [
+          "private_address"
+        ]
+      },
+      {
+        "id": "synthetic-probe-016-003",
+        "document_id": "synthetic-probe-016",
+        "region": [
+          0,
+          33
+        ],
+        "context": [
+          0,
+          60
+        ],
+        "visible_intervals": [
+          [
+            0,
+            60
+          ]
+        ],
+        "gold_categories": [
+          "private_email"
+        ]
+      },
+      {
+        "id": "synthetic-probe-016-004",
+        "document_id": "synthetic-probe-016",
+        "region": [
+          33,
+          60
+        ],
+        "context": [
+          0,
+          60
+        ],
+        "visible_intervals": [
+          [
+            0,
+            60
+          ]
+        ],
+        "gold_categories": [
+          "private_email"
+        ]
+      },
+      {
+        "id": "synthetic-probe-017-002",
+        "document_id": "synthetic-probe-017",
+        "region": [
+          0,
+          18
+        ],
+        "context": [
+          0,
+          18
+        ],
+        "visible_intervals": [
+          [
+            0,
+            18
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-017-005",
+        "document_id": "synthetic-probe-017",
+        "region": [
+          18,
+          34
+        ],
+        "context": [
+          18,
+          47
+        ],
+        "visible_intervals": [
+          [
+            18,
+            47
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-017-006",
+        "document_id": "synthetic-probe-017",
+        "region": [
+          34,
+          47
+        ],
+        "context": [
+          18,
+          47
+        ],
+        "visible_intervals": [
+          [
+            18,
+            47
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-018-007",
+        "document_id": "synthetic-probe-018",
+        "region": [
+          0,
+          17
+        ],
+        "context": [
+          0,
+          62
+        ],
+        "visible_intervals": [
+          [
+            0,
+            62
+          ]
+        ],
+        "gold_categories": [
+          "account_number"
+        ]
+      },
+      {
+        "id": "synthetic-probe-018-008",
+        "document_id": "synthetic-probe-018",
+        "region": [
+          17,
+          27
+        ],
+        "context": [
+          0,
+          62
+        ],
+        "visible_intervals": [
+          [
+            0,
+            62
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-018-009",
+        "document_id": "synthetic-probe-018",
+        "region": [
+          27,
+          46
+        ],
+        "context": [
+          0,
+          62
+        ],
+        "visible_intervals": [
+          [
+            0,
+            62
+          ]
+        ],
+        "gold_categories": [
+          "account_number"
+        ]
+      },
+      {
+        "id": "synthetic-probe-018-010",
+        "document_id": "synthetic-probe-018",
+        "region": [
+          46,
+          62
+        ],
+        "context": [
+          0,
+          62
+        ],
+        "visible_intervals": [
+          [
+            0,
+            62
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-019-004",
+        "document_id": "synthetic-probe-019",
+        "region": [
+          16,
+          36
+        ],
+        "context": [
+          16,
+          54
+        ],
+        "visible_intervals": [
+          [
+            16,
+            54
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-019-007",
+        "document_id": "synthetic-probe-019",
+        "region": [
+          36,
+          44
+        ],
+        "context": [
+          16,
+          54
+        ],
+        "visible_intervals": [
+          [
+            35,
+            54
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-019-008",
+        "document_id": "synthetic-probe-019",
+        "region": [
+          44,
+          54
+        ],
+        "context": [
+          16,
+          54
+        ],
+        "visible_intervals": [
+          [
+            35,
+            54
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-020-004",
+        "document_id": "synthetic-probe-020",
+        "region": [
+          18,
+          38
+        ],
+        "context": [
+          18,
+          56
+        ],
+        "visible_intervals": [
+          [
+            18,
+            56
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-020-007",
+        "document_id": "synthetic-probe-020",
+        "region": [
+          38,
+          46
+        ],
+        "context": [
+          18,
+          56
+        ],
+        "visible_intervals": [
+          [
+            37,
+            56
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-020-008",
+        "document_id": "synthetic-probe-020",
+        "region": [
+          46,
+          56
+        ],
+        "context": [
+          18,
+          56
+        ],
+        "visible_intervals": [
+          [
+            37,
+            56
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-021-004",
+        "document_id": "synthetic-probe-021",
+        "region": [
+          23,
+          41
+        ],
+        "context": [
+          23,
+          58
+        ],
+        "visible_intervals": [
+          [
+            23,
+            58
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-021-005",
+        "document_id": "synthetic-probe-021",
+        "region": [
+          41,
+          58
+        ],
+        "context": [
+          23,
+          58
+        ],
+        "visible_intervals": [
+          [
+            23,
+            58
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-022-004",
+        "document_id": "synthetic-probe-022",
+        "region": [
+          29,
+          51
+        ],
+        "context": [
+          29,
+          71
+        ],
+        "visible_intervals": [
+          [
+            29,
+            71
+          ]
+        ],
+        "gold_categories": [
+          "private_email"
+        ]
+      },
+      {
+        "id": "synthetic-probe-022-007",
+        "document_id": "synthetic-probe-022",
+        "region": [
+          51,
+          63
+        ],
+        "context": [
+          29,
+          71
+        ],
+        "visible_intervals": [
+          [
+            50,
+            71
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-022-008",
+        "document_id": "synthetic-probe-022",
+        "region": [
+          63,
+          71
+        ],
+        "context": [
+          29,
+          71
+        ],
+        "visible_intervals": [
+          [
+            50,
+            71
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-023-003",
+        "document_id": "synthetic-probe-023",
+        "region": [
+          22,
+          42
+        ],
+        "context": [
+          0,
+          42
+        ],
+        "visible_intervals": [
+          [
+            0,
+            42
+          ]
+        ],
+        "gold_categories": [
+          "private_email"
+        ]
+      },
+      {
+        "id": "synthetic-probe-023-006",
+        "document_id": "synthetic-probe-023",
+        "region": [
+          0,
+          10
+        ],
+        "context": [
+          0,
+          42
+        ],
+        "visible_intervals": [
+          [
+            0,
+            22
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-023-007",
+        "document_id": "synthetic-probe-023",
+        "region": [
+          10,
+          22
+        ],
+        "context": [
+          0,
+          42
+        ],
+        "visible_intervals": [
+          [
+            0,
+            22
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-024-004",
+        "document_id": "synthetic-probe-024",
+        "region": [
+          0,
+          16
+        ],
+        "context": [
+          0,
+          30
+        ],
+        "visible_intervals": [
+          [
+            0,
+            30
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-024-005",
+        "document_id": "synthetic-probe-024",
+        "region": [
+          16,
+          30
+        ],
+        "context": [
+          0,
+          30
+        ],
+        "visible_intervals": [
+          [
+            0,
+            30
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-025-003",
+        "document_id": "synthetic-probe-025",
+        "region": [
+          0,
+          28
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            0,
+            47
+          ]
+        ],
+        "gold_categories": [
+          "account_number"
+        ]
+      },
+      {
+        "id": "synthetic-probe-025-006",
+        "document_id": "synthetic-probe-025",
+        "region": [
+          28,
+          36
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            27,
+            47
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-025-007",
+        "document_id": "synthetic-probe-025",
+        "region": [
+          36,
+          47
+        ],
+        "context": [
+          0,
+          47
+        ],
+        "visible_intervals": [
+          [
+            27,
+            47
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      },
+      {
+        "id": "synthetic-probe-026-003",
+        "document_id": "synthetic-probe-026",
+        "region": [
+          0,
+          20
+        ],
+        "context": [
+          0,
+          45
+        ],
+        "visible_intervals": [
+          [
+            0,
+            45
+          ]
+        ],
+        "gold_categories": [
+          "private_phone"
+        ]
+      },
+      {
+        "id": "synthetic-probe-026-004",
+        "document_id": "synthetic-probe-026",
+        "region": [
+          20,
+          45
+        ],
+        "context": [
+          0,
+          45
+        ],
+        "visible_intervals": [
+          [
+            0,
+            45
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-027-003",
+        "document_id": "synthetic-probe-027",
+        "region": [
+          21,
+          41
+        ],
+        "context": [
+          0,
+          41
+        ],
+        "visible_intervals": [
+          [
+            0,
+            41
+          ]
+        ],
+        "gold_categories": [
+          "private_email"
+        ]
+      },
+      {
+        "id": "synthetic-probe-027-006",
+        "document_id": "synthetic-probe-027",
+        "region": [
+          0,
+          9
+        ],
+        "context": [
+          0,
+          41
+        ],
+        "visible_intervals": [
+          [
+            0,
+            21
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-027-007",
+        "document_id": "synthetic-probe-027",
+        "region": [
+          9,
+          21
+        ],
+        "context": [
+          0,
+          41
+        ],
+        "visible_intervals": [
+          [
+            0,
+            21
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-028-001",
+        "document_id": "synthetic-probe-028",
+        "region": [
+          0,
+          17
+        ],
+        "context": [
+          0,
+          17
+        ],
+        "visible_intervals": [
+          [
+            0,
+            17
+          ]
+        ],
+        "gold_categories": [
+          "private_email"
+        ]
+      },
+      {
+        "id": "synthetic-probe-029-003",
+        "document_id": "synthetic-probe-029",
+        "region": [
+          0,
+          26
+        ],
+        "context": [
+          0,
+          48
+        ],
+        "visible_intervals": [
+          [
+            0,
+            48
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-030-002",
+        "document_id": "synthetic-probe-030",
+        "region": [
+          56,
+          77
+        ],
+        "context": [
+          56,
+          77
+        ],
+        "visible_intervals": [
+          [
+            56,
+            77
+          ]
+        ],
+        "gold_categories": [
+          "account_number"
+        ]
+      },
+      {
+        "id": "synthetic-probe-030-005",
+        "document_id": "synthetic-probe-030",
+        "region": [
+          0,
+          20
+        ],
+        "context": [
+          0,
+          56
+        ],
+        "visible_intervals": [
+          [
+            0,
+            56
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-030-008",
+        "document_id": "synthetic-probe-030",
+        "region": [
+          20,
+          36
+        ],
+        "context": [
+          0,
+          56
+        ],
+        "visible_intervals": [
+          [
+            0,
+            56
+          ]
+        ],
+        "gold_categories": []
+      },
+      {
+        "id": "synthetic-probe-030-009",
+        "document_id": "synthetic-probe-030",
+        "region": [
+          36,
+          56
+        ],
+        "context": [
+          0,
+          56
+        ],
+        "visible_intervals": [
+          [
+            0,
+            56
+          ]
+        ],
+        "gold_categories": [
+          "private_person"
+        ]
+      }
+    ],
+    "order": [
+      [
+        "category",
+        "synthetic-probe-003-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-003-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-003-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-003-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-003-009",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-003-009",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-003-010",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-003-010",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-013",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-013",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-014",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-004-014",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-007-001",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-007-001",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-008-001",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-008-001",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-009-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-009-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-009-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-009-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-009",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-009",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-010",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-010-010",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-011-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-011-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-011-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-011-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-012-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-012-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-012-006",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-012-006",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-012-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-012-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-013-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-013-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-013-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-013-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-014-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-014-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-014-006",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-014-006",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-014-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-014-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-013",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-013",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-014",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-014",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-015",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-015",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-016",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-015-016",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-016-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-016-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-016-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-016-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-017-002",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-017-002",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-017-005",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-017-005",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-017-006",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-017-006",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-009",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-009",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-010",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-018-010",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-019-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-019-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-019-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-019-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-019-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-019-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-020-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-020-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-020-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-020-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-020-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-020-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-021-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-021-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-021-005",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-021-005",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-022-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-022-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-022-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-022-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-022-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-022-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-023-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-023-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-023-006",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-023-006",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-023-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-023-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-024-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-024-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-024-005",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-024-005",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-025-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-025-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-025-006",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-025-006",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-025-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-025-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-026-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-026-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-026-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-026-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-027-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-027-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-027-006",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-027-006",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-027-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-027-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-028-001",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-028-001",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-029-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-029-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-002",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-002",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-005",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-005",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-009",
+        "v1",
+        "decision"
+      ],
+      [
+        "category",
+        "synthetic-probe-030-009",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-001",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-001",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-001",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-001",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-002",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-002",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-002",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-002",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-003",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-003",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-003",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-003",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-004",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-004",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-004",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-004",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-005",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-005",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-005",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-005",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-006",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-006",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-006",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-006",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-007",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-007",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-007",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-007",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-008",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-008",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-008",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-008",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-009",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-009",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-009",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-009",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-010",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-010",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-010",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-010",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-011",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-011",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-011",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-011",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-012",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-012",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-012",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-012",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-013",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-013",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-013",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-013",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-014",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-014",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-014",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-014",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-015",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-015",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-015",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-015",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-016",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-016",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-016",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-016",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-017",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-017",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-017",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-017",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-018",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-018",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-018",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-018",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-019",
+        "v1",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-019",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-019",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-019",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-020",
+        "v1",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-020",
+        "v2",
+        "extraction"
+      ],
+      [
+        "fresh",
+        "policy-validation-020",
+        "v2",
+        "decision"
+      ],
+      [
+        "fresh",
+        "policy-validation-020",
+        "v1",
+        "extraction"
+      ]
+    ],
+    "seed": 593,
+    "threshold": 0.5,
+    "decision_config": {
+      "pruning_threshold": 0.05,
+      "leaf_words": 3,
+      "dense_max_words": 8,
+      "dense_threshold": 0.9,
+      "concurrency": 2,
+      "timeout_seconds": 30.0,
+      "max_calls": 128,
+      "max_sentence_characters": 16000,
+      "max_cost": null,
+      "cost_currency": "USD"
+    },
+    "extraction_config": {
+      "window_characters": 4000,
+      "overlap_characters": 512,
+      "max_calls": 16,
+      "timeout_seconds": 30.0,
+      "max_cost": null,
+      "cost_currency": "USD"
+    },
+    "models": {
+      "decision": "typesafe/jev-1.13",
+      "extraction": "@cf/cloudflare/clairic"
+    },
+    "max_calls": 1200,
+    "stop_after_usd": 0.04,
+    "retries": 0,
+    "scope": "Frozen v3 category requests; 20 new authored documents; reserved cases excluded",
+    "cost": "Jev reported USD; Clairic estimated USD; shared post-response stop"
+  },
+  "fingerprint": "766bc6768942cdf9adea90a674671a3f7e2925bf7674e3156ab229abc7f06df4",
+  "save_fix": {
+    "save_fix_revision": "e8296c6d53bfdec5e6695d26852a21e47de3e804",
+    "reason": "Recover saved first response after mappingproxy serialization failure"
+  }
+}

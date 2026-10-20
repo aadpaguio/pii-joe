@@ -1,0 +1,3609 @@
+{
+  "category_comparison": {
+    "pii_chunks": 36,
+    "pii_free_chunks": 35,
+    "pii_none_to_category": 3,
+    "pii_none_to_correct_category": 2,
+    "pii_category_to_none": 0,
+    "new_false_positives": 1,
+    "removed_false_positives": 5,
+    "versions": {
+      "v1": {
+        "pii_none": 3,
+        "pii_wrong_category": 4,
+        "pii_correct_category": 29,
+        "pii_free_category": 12,
+        "requests": 71,
+        "input_tokens": 34697,
+        "cost_usd": 0.0014572740000000004
+      },
+      "v2": {
+        "pii_none": 0,
+        "pii_wrong_category": 3,
+        "pii_correct_category": 33,
+        "pii_free_category": 8,
+        "requests": 71,
+        "input_tokens": 56565,
+        "cost_usd": 0.00237573
+      }
+    }
+  },
+  "fresh_validation": {
+    "requested_documents": 20,
+    "paired_documents": 20,
+    "missing_or_failed_documents": [],
+    "conditions": {
+      "decision-v1": {
+        "gold": 363,
+        "non_pii": 1094,
+        "true_redacted": 306,
+        "excess_redacted": 467,
+        "recall": 0.8429752066115702,
+        "over_redaction": 0.42687385740402195,
+        "all_returned_pii": 306,
+        "all_returned_non_pii": 488,
+        "requests": 210,
+        "input_tokens": 91425,
+        "cost_usd": 0.00383985,
+        "cost_statuses": [
+          "measured"
+        ],
+        "returned_models": [
+          "typesafe/jev-1.13-20260917"
+        ],
+        "gold_characters_transmitted": 3583
+      },
+      "decision-v2": {
+        "gold": 363,
+        "non_pii": 1094,
+        "true_redacted": 335,
+        "excess_redacted": 338,
+        "recall": 0.9228650137741047,
+        "over_redaction": 0.30895795246800734,
+        "all_returned_pii": 335,
+        "all_returned_non_pii": 338,
+        "requests": 202,
+        "input_tokens": 150036,
+        "cost_usd": 0.006301512,
+        "cost_statuses": [
+          "measured"
+        ],
+        "returned_models": [
+          "typesafe/jev-1.13-20260917"
+        ],
+        "gold_characters_transmitted": 3463
+      },
+      "extraction-v1": {
+        "gold": 363,
+        "non_pii": 1094,
+        "true_redacted": 279,
+        "excess_redacted": 29,
+        "recall": 0.768595041322314,
+        "over_redaction": 0.026508226691042046,
+        "all_returned_pii": 357,
+        "all_returned_non_pii": 57,
+        "requests": 20,
+        "input_tokens": 9185,
+        "cost_usd": 0.0009185,
+        "cost_statuses": [
+          "estimated"
+        ],
+        "returned_models": [
+          "clairic"
+        ],
+        "gold_characters_transmitted": 363
+      },
+      "extraction-v2": {
+        "gold": 363,
+        "non_pii": 1094,
+        "true_redacted": 213,
+        "excess_redacted": 48,
+        "recall": 0.5867768595041323,
+        "over_redaction": 0.043875685557586835,
+        "all_returned_pii": 360,
+        "all_returned_non_pii": 88,
+        "requests": 20,
+        "input_tokens": 21465,
+        "cost_usd": 0.0021465,
+        "cost_statuses": [
+          "estimated"
+        ],
+        "returned_models": [
+          "clairic"
+        ],
+        "gold_characters_transmitted": 363
+      }
+    }
+  },
+  "usage": {
+    "max_calls": 1200,
+    "stop_after_usd": 0.04,
+    "attempts": 594,
+    "observed_usd": 0.017039366,
+    "stopped": null
+  },
+  "category_answers": [
+    {
+      "case_id": "synthetic-probe-003-007",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.99
+        },
+        "request_id": "gen-dec-1792531237-PequKDCICGv7vW6SUgSb",
+        "input_tokens": 485,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.037e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": null
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.01,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.98
+        },
+        "request_id": "gen-dec-1792531298-iPuaciKE1s9YLDzNMhl4",
+        "input_tokens": 793,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3306e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.29730008402839303
+      }
+    },
+    {
+      "case_id": "synthetic-probe-003-008",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.07,
+          "private_email": 0.07,
+          "private_person": 0.01,
+          "private_phone": 0.11,
+          "private_date": 0.0,
+          "none": 0.74
+        },
+        "request_id": "gen-dec-1792531298-dbmX0cjHl3M9btr9L9uJ",
+        "input_tokens": 486,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0412e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20880412496626377
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.03,
+          "private_email": 0.03,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.94
+        },
+        "request_id": "gen-dec-1792531298-uT6FmvExGZDZshzHNsDC",
+        "input_tokens": 794,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3348e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.45411608403082937
+      }
+    },
+    {
+      "case_id": "synthetic-probe-003-009",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.47,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.53
+        },
+        "request_id": "gen-dec-1792531299-8qy7EzWR6prpEaHJajQZ",
+        "input_tokens": 486,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0412e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.18217491696123034
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.25,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.75
+        },
+        "request_id": "gen-dec-1792531299-XfopbMrq9qJho7ahJ32j",
+        "input_tokens": 794,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3348e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2004303749417886
+      }
+    },
+    {
+      "case_id": "synthetic-probe-003-010",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.02,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.98
+        },
+        "request_id": "gen-dec-1792531299-U0e7ALgq6D1zVHGNSOji",
+        "input_tokens": 485,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.037e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2112682081060484
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.99
+        },
+        "request_id": "gen-dec-1792531299-m93BE1o3jVRZ4qPBJKqK",
+        "input_tokens": 793,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3306e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2065657500643283
+      }
+    },
+    {
+      "case_id": "synthetic-probe-004-007",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.58,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.42
+        },
+        "request_id": "gen-dec-1792531300-WCCpA71ZuMAOtCCo6HZd",
+        "input_tokens": 489,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0538e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.24532983405515552
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.51,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.49
+        },
+        "request_id": "gen-dec-1792531300-q5qmPiTQZ0M3xnmFRo6h",
+        "input_tokens": 797,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3474e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19160729099530727
+      }
+    },
+    {
+      "case_id": "synthetic-probe-004-008",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.34,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.66
+        },
+        "request_id": "gen-dec-1792531300-XRpQhARO5ZR1mlG4AkD3",
+        "input_tokens": 489,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0538e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.21886979194823653
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.51,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.48
+        },
+        "request_id": "gen-dec-1792531300-2C8mT1lKWdwJAuDGGp4I",
+        "input_tokens": 797,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3474e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20089300000108778
+      }
+    },
+    {
+      "case_id": "synthetic-probe-004-013",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.16,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.84
+        },
+        "request_id": "gen-dec-1792531300-9bvb8UTqPfC0p0nJGYCy",
+        "input_tokens": 490,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.058e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.18454604095313698
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.03,
+          "private_email": 0.0,
+          "private_person": 0.04,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.93
+        },
+        "request_id": "gen-dec-1792531301-gbLZYoZpadmg0aGszaXP",
+        "input_tokens": 798,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3516e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.27406925009563565
+      }
+    },
+    {
+      "case_id": "synthetic-probe-004-014",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.04,
+          "private_email": 0.0,
+          "private_person": 0.07,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.89
+        },
+        "request_id": "gen-dec-1792531301-1Dy0ykS3jd8ZiM2ADCA7",
+        "input_tokens": 489,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0538e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.250567042035982
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.19,
+          "private_email": 0.0,
+          "private_person": 0.03,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.78
+        },
+        "request_id": "gen-dec-1792531301-lyEjYJNiA01KPpb2O7Os",
+        "input_tokens": 797,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3474e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2355331659782678
+      }
+    },
+    {
+      "case_id": "synthetic-probe-007-001",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.99,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531302-c6uQvlT3RzeNSnxQ3QAn",
+        "input_tokens": 476,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 1.9992e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.24961358401924372
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 1.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.0
+        },
+        "request_id": "gen-dec-1792531301-pyG7csxPLnwm73DrqAvs",
+        "input_tokens": 784,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.2928e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22600737505126745
+      }
+    },
+    {
+      "case_id": "synthetic-probe-008-001",
+      "gold_categories": [
+        "private_email"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.61,
+          "private_person": 0.07,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.32
+        },
+        "request_id": "gen-dec-1792531302-9yUGmH7XY2dAlpexYowg",
+        "input_tokens": 477,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0034e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.18735404103063047
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.69,
+          "private_person": 0.11,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.2
+        },
+        "request_id": "gen-dec-1792531302-QBsupDdOA032SAmM0GtV",
+        "input_tokens": 785,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.297e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.18296787491999567
+      }
+    },
+    {
+      "case_id": "synthetic-probe-009-003",
+      "gold_categories": [
+        "private_phone"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_phone",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.84,
+          "private_date": 0.0,
+          "none": 0.16
+        },
+        "request_id": "gen-dec-1792531302-690wGTNXf3im4R2ilVVB",
+        "input_tokens": 493,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0706e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2450775409815833
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_phone",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.74,
+          "private_date": 0.0,
+          "none": 0.26
+        },
+        "request_id": "gen-dec-1792531302-V6sQdSHBeXkoCkUaxs0t",
+        "input_tokens": 801,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3642e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1931380000896752
+      }
+    },
+    {
+      "case_id": "synthetic-probe-009-004",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.05,
+          "private_date": 0.0,
+          "none": 0.95
+        },
+        "request_id": "gen-dec-1792531303-jqG65jfJ63yVsBFxdIKZ",
+        "input_tokens": 493,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0706e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20379337493795902
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.04,
+          "private_date": 0.0,
+          "none": 0.96
+        },
+        "request_id": "gen-dec-1792531303-ePSefaIM2wsPR7LpS43Z",
+        "input_tokens": 801,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3642e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2225605419371277
+      }
+    },
+    {
+      "case_id": "synthetic-probe-010-007",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.24,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.76
+        },
+        "request_id": "gen-dec-1792531303-iD5MSENdpke6G8Z6jYE1",
+        "input_tokens": 498,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0916e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.278726291959174
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.14,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.86
+        },
+        "request_id": "gen-dec-1792531303-h7poeaAPTo3y8L0vVtCP",
+        "input_tokens": 806,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3852e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17837787501048297
+      }
+    },
+    {
+      "case_id": "synthetic-probe-010-008",
+      "gold_categories": [
+        "private_address"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.56,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.44
+        },
+        "request_id": "gen-dec-1792531304-Nk8QgnvPdD1LtVUjOAyt",
+        "input_tokens": 500,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.1e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.3001287499209866
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.81,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.19
+        },
+        "request_id": "gen-dec-1792531303-KN77bj51cO4aJ1CALLwc",
+        "input_tokens": 808,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3936e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2123784590512514
+      }
+    },
+    {
+      "case_id": "synthetic-probe-010-009",
+      "gold_categories": [
+        "private_address"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.17,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.83
+        },
+        "request_id": "gen-dec-1792531304-FXnvdZrhm0T5AAMFBgOu",
+        "input_tokens": 500,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.1e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.25071345805190504
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.77,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.23
+        },
+        "request_id": "gen-dec-1792531304-e0GdAvB0C1UWvOqH2Em7",
+        "input_tokens": 808,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3936e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.21029791596811265
+      }
+    },
+    {
+      "case_id": "synthetic-probe-010-010",
+      "gold_categories": [
+        "private_address"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.39,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.61
+        },
+        "request_id": "gen-dec-1792531305-MOAUWfWbPgHF9enekgRJ",
+        "input_tokens": 498,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0916e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22747154103126377
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.76,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.24
+        },
+        "request_id": "gen-dec-1792531304-ei6mZSgM70dPKQU6NhaA",
+        "input_tokens": 806,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3852e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20938562497030944
+      }
+    },
+    {
+      "case_id": "synthetic-probe-011-003",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.77,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.23
+        },
+        "request_id": "gen-dec-1792531305-xpqgZA3ZwcvuNjQ4z4VG",
+        "input_tokens": 486,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0412e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22131220798473805
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.5,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.5
+        },
+        "request_id": "gen-dec-1792531305-Lw392ItGyqdHQQ24KLub",
+        "input_tokens": 794,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3348e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.18376549996901304
+      }
+    },
+    {
+      "case_id": "synthetic-probe-011-004",
+      "gold_categories": [
+        "account_number"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.88,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.12
+        },
+        "request_id": "gen-dec-1792531306-iWADSzQu5FZUXNQgWEKL",
+        "input_tokens": 486,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0412e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19323512504342943
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.97,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.03
+        },
+        "request_id": "gen-dec-1792531305-W4ZqtZ4MmGL7izJBaIxR",
+        "input_tokens": 794,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3348e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2751295829657465
+      }
+    },
+    {
+      "case_id": "synthetic-probe-012-003",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_date",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.09,
+          "private_phone": 0.0,
+          "private_date": 0.48,
+          "none": 0.43
+        },
+        "request_id": "gen-dec-1792531306-m53KJiW0OZXA3fgqEiAq",
+        "input_tokens": 494,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0748e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.15987708396278322
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.02,
+          "private_email": 0.0,
+          "private_person": 0.02,
+          "private_phone": 0.0,
+          "private_date": 0.25,
+          "none": 0.71
+        },
+        "request_id": "gen-dec-1792531306-ssBBr4oNQL453q0uouOw",
+        "input_tokens": 802,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3684e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.27374387497548014
+      }
+    },
+    {
+      "case_id": "synthetic-probe-012-006",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_date",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.99,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531306-3AduQH6l3eMEWFtS2cGe",
+        "input_tokens": 494,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0748e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22023966698907316
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_date",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.91,
+          "none": 0.09
+        },
+        "request_id": "gen-dec-1792531306-q0WM5KlWFW8yK6OLo3kS",
+        "input_tokens": 802,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3684e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.25251237500924617
+      }
+    },
+    {
+      "case_id": "synthetic-probe-012-007",
+      "gold_categories": [
+        "private_date"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_date",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 1.0,
+          "none": 0.0
+        },
+        "request_id": "gen-dec-1792531307-xMmXOiCViWgy8KMkbXOc",
+        "input_tokens": 493,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0706e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17835262499284
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_date",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 1.0,
+          "none": 0.0
+        },
+        "request_id": "gen-dec-1792531307-PzhOVogOMsvpcVAafP4w",
+        "input_tokens": 801,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3642e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23590800003148615
+      }
+    },
+    {
+      "case_id": "synthetic-probe-013-003",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.02,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.98
+        },
+        "request_id": "gen-dec-1792531307-Jf4yAN1Mi7lLW1WjYq3a",
+        "input_tokens": 488,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0496e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20795662491582334
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.99
+        },
+        "request_id": "gen-dec-1792531307-YgbytaSfMhDDJ7HvFuMc",
+        "input_tokens": 796,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3432e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.197444541961886
+      }
+    },
+    {
+      "case_id": "synthetic-probe-013-004",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.02,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.98
+        },
+        "request_id": "gen-dec-1792531308-YDuSPphUhWZBkprQF9Yf",
+        "input_tokens": 488,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0496e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19377100002020597
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.01,
+          "private_address": 0.03,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.96
+        },
+        "request_id": "gen-dec-1792531308-fHsbfkKtFZu50bUpMmSj",
+        "input_tokens": 796,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3432e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.29520004196092486
+      }
+    },
+    {
+      "case_id": "synthetic-probe-014-003",
+      "gold_categories": [
+        "private_email",
+        "private_phone"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_phone",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.2,
+          "private_person": 0.0,
+          "private_phone": 0.79,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531308-K70gEM8fWy6Ax6Fr6c8U",
+        "input_tokens": 498,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0916e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1941454999614507
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_phone",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.33,
+          "private_person": 0.0,
+          "private_phone": 0.66,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531308-3dvaXovGWcdqm1m2zerh",
+        "input_tokens": 806,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3852e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.24337562499567866
+      }
+    },
+    {
+      "case_id": "synthetic-probe-014-006",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.01,
+          "private_person": 0.98,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531309-lQ2xjGnS4Au9Dp4Sa1qK",
+        "input_tokens": 483,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0286e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22119054105132818
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.01,
+          "private_person": 0.98,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531308-jLt8rPVgoT3OezOzHNXC",
+        "input_tokens": 791,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3222e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2547200840199366
+      }
+    },
+    {
+      "case_id": "synthetic-probe-014-007",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.07,
+          "private_email": 0.74,
+          "private_person": 0.02,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.17
+        },
+        "request_id": "gen-dec-1792531309-rqw9c3etq5UAmHYpKYgq",
+        "input_tokens": 483,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0286e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17990679200738668
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.09,
+          "private_email": 0.43,
+          "private_person": 0.09,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.39
+        },
+        "request_id": "gen-dec-1792531309-4O2qtXX8RBHFkUf4lHCU",
+        "input_tokens": 791,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3222e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.26908262504730374
+      }
+    },
+    {
+      "case_id": "synthetic-probe-015-007",
+      "gold_categories": [
+        "private_address"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.46,
+          "private_address": 0.32,
+          "private_email": 0.0,
+          "private_person": 0.01,
+          "private_phone": 0.0,
+          "private_date": 0.01,
+          "none": 0.2
+        },
+        "request_id": "gen-dec-1792531310-tbLFgzbi5jZX0FGyrYr3",
+        "input_tokens": 522,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.1924e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.15800525003578514
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.2,
+          "private_address": 0.71,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.01,
+          "none": 0.08
+        },
+        "request_id": "gen-dec-1792531309-KEbDq3S7mw1gWhybJv96",
+        "input_tokens": 830,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.486e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2059179999632761
+      }
+    },
+    {
+      "case_id": "synthetic-probe-015-008",
+      "gold_categories": [
+        "account_number",
+        "private_date"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.79,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.01,
+          "private_phone": 0.0,
+          "private_date": 0.04,
+          "none": 0.15
+        },
+        "request_id": "gen-dec-1792531310-Pt6D7nOzARkMSO27zGYy",
+        "input_tokens": 521,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.1882e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20116745796985924
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.89,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.04,
+          "none": 0.07
+        },
+        "request_id": "gen-dec-1792531310-rDtu8qbFikEBhBSsRgX4",
+        "input_tokens": 829,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.4818e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.210776082938537
+      }
+    },
+    {
+      "case_id": "synthetic-probe-015-013",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.03,
+          "private_email": 0.0,
+          "private_person": 0.95,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.02
+        },
+        "request_id": "gen-dec-1792531310-EwMHDWt67eH2oLYOBO0A",
+        "input_tokens": 497,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0874e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17378766695037484
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.97,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.02
+        },
+        "request_id": "gen-dec-1792531310-i35TAcFuFbrWW5aX0F2R",
+        "input_tokens": 805,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.381e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19269558298401535
+      }
+    },
+    {
+      "case_id": "synthetic-probe-015-014",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.87,
+          "private_email": 0.0,
+          "private_person": 0.04,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.09
+        },
+        "request_id": "gen-dec-1792531311-NR8CkcwVHoZJ78QlbabC",
+        "input_tokens": 497,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0874e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.21494779200293124
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.01,
+          "private_address": 0.65,
+          "private_email": 0.0,
+          "private_person": 0.19,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.15
+        },
+        "request_id": "gen-dec-1792531311-cHgfjJ1TGW86T9yrNFRl",
+        "input_tokens": 805,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.381e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.27141758298967034
+      }
+    },
+    {
+      "case_id": "synthetic-probe-015-015",
+      "gold_categories": [
+        "private_address"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.97,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.03
+        },
+        "request_id": "gen-dec-1792531311-wss5jL8aH4v3BQ8b0EsF",
+        "input_tokens": 497,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0874e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1929496250813827
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.99,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531311-8TdtMmQ2OP5YQB1xmLXe",
+        "input_tokens": 805,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.381e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2514984169974923
+      }
+    },
+    {
+      "case_id": "synthetic-probe-015-016",
+      "gold_categories": [
+        "private_address"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.6900000000000001,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.31
+        },
+        "request_id": "gen-dec-1792531311-lKGHghnaSCi6CStLbpaR",
+        "input_tokens": 497,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0874e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23624437500257045
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.9,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.1
+        },
+        "request_id": "gen-dec-1792531312-xEBsfpEdNCx59VrxJIV2",
+        "input_tokens": 805,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.381e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22220749990083277
+      }
+    },
+    {
+      "case_id": "synthetic-probe-016-003",
+      "gold_categories": [
+        "private_email"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.76,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.24
+        },
+        "request_id": "gen-dec-1792531312-C3SEsCPHFPAcBZKMwj2S",
+        "input_tokens": 484,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0328e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19879666692577302
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.79,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.21
+        },
+        "request_id": "gen-dec-1792531312-gsqt8YeRJNclBRmIGYNo",
+        "input_tokens": 792,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3264e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2893279589479789
+      }
+    },
+    {
+      "case_id": "synthetic-probe-016-004",
+      "gold_categories": [
+        "private_email"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.78,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.22
+        },
+        "request_id": "gen-dec-1792531313-avmzgAGivOPA55pjnYsU",
+        "input_tokens": 484,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0328e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.26866645796690136
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.84,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.16
+        },
+        "request_id": "gen-dec-1792531312-CrueVuv5ztpMT8Ycy8eq",
+        "input_tokens": 792,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3264e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19321154104545712
+      }
+    },
+    {
+      "case_id": "synthetic-probe-017-002",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.83,
+          "private_phone": 0.01,
+          "private_date": 0.0,
+          "none": 0.16
+        },
+        "request_id": "gen-dec-1792531313-K7QWRmU4kMMfNtsNcTxl",
+        "input_tokens": 477,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0034e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20180904096923769
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.89,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.11
+        },
+        "request_id": "gen-dec-1792531313-ZcSGbewkt16IB2USlMOU",
+        "input_tokens": 785,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.297e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19267241703346372
+      }
+    },
+    {
+      "case_id": "synthetic-probe-017-005",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.96,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.04
+        },
+        "request_id": "gen-dec-1792531313-KS0WqnbA52CmzcNze5Xw",
+        "input_tokens": 480,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19733329198788851
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.92,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.07
+        },
+        "request_id": "gen-dec-1792531313-oUo5V0a0LoZAX0Wc4amU",
+        "input_tokens": 788,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17459420894738287
+      }
+    },
+    {
+      "case_id": "synthetic-probe-017-006",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.55,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.45
+        },
+        "request_id": "gen-dec-1792531314-PTZcdzpTfpO8BV7QgGbk",
+        "input_tokens": 480,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22465045796707273
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.32,
+          "private_phone": 0.01,
+          "private_date": 0.0,
+          "none": 0.67
+        },
+        "request_id": "gen-dec-1792531314-FSLmDiZO95we1qOSGr8O",
+        "input_tokens": 788,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17785687500145286
+      }
+    },
+    {
+      "case_id": "synthetic-probe-018-007",
+      "gold_categories": [
+        "account_number"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.87,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.13
+        },
+        "request_id": "gen-dec-1792531314-5OGfxzy1RBtN0s1115gS",
+        "input_tokens": 499,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0958e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.15215216705109924
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.97,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.03
+        },
+        "request_id": "gen-dec-1792531314-Uo6KsaWMIwKxXlgR8ivS",
+        "input_tokens": 807,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3894e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.25028749997727573
+      }
+    },
+    {
+      "case_id": "synthetic-probe-018-008",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.39,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.61
+        },
+        "request_id": "gen-dec-1792531314-uRZQK4jlRZ3SfP6d9f85",
+        "input_tokens": 500,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.1e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19407658302225173
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.32,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.68
+        },
+        "request_id": "gen-dec-1792531315-76c0MPzP9iwq6QjAAYMN",
+        "input_tokens": 808,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3936e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2097824999364093
+      }
+    },
+    {
+      "case_id": "synthetic-probe-018-009",
+      "gold_categories": [
+        "account_number"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.86,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.14
+        },
+        "request_id": "gen-dec-1792531315-qPDOHID65vLmHcj3lK8a",
+        "input_tokens": 499,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0958e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23737341701053083
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.97,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.03
+        },
+        "request_id": "gen-dec-1792531315-AV3fH884IIj9ikEmPyuS",
+        "input_tokens": 807,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3894e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2823629999766126
+      }
+    },
+    {
+      "case_id": "synthetic-probe-018-010",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.31,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.6900000000000001
+        },
+        "request_id": "gen-dec-1792531315-Mjk8Xuj9jRFFzWgYpRDH",
+        "input_tokens": 498,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0916e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17735758295748383
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.08,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.92
+        },
+        "request_id": "gen-dec-1792531316-qwq5szasj57zSd3sEbbO",
+        "input_tokens": 806,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3852e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1797923749545589
+      }
+    },
+    {
+      "case_id": "synthetic-probe-019-004",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.95,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.05
+        },
+        "request_id": "gen-dec-1792531316-U10cLdaDHKYkEYEvL7C5",
+        "input_tokens": 481,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0202e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20917729195207357
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.51,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.48
+        },
+        "request_id": "gen-dec-1792531316-bvw1Fhsoo1QMHMKWaHhM",
+        "input_tokens": 789,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3138e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1626415419159457
+      }
+    },
+    {
+      "case_id": "synthetic-probe-019-007",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.94,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.06
+        },
+        "request_id": "gen-dec-1792531316-8XN9KH0RmaBra10nyb33",
+        "input_tokens": 481,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0202e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22684662498068064
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.76,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.24
+        },
+        "request_id": "gen-dec-1792531316-ibJjDxQU3j5WGAlcf0mY",
+        "input_tokens": 789,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3138e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19961758295539767
+      }
+    },
+    {
+      "case_id": "synthetic-probe-019-008",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.99,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531317-IKxrkDKVZCcM45tzhu6p",
+        "input_tokens": 480,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17246150004211813
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.98,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531317-hgRps40A0YgHJ6w1kFwh",
+        "input_tokens": 788,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2190590420505032
+      }
+    },
+    {
+      "case_id": "synthetic-probe-020-004",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.9400000000000001,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.06
+        },
+        "request_id": "gen-dec-1792531317-l9yVjH8eDJMkuwbcVDVi",
+        "input_tokens": 481,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0202e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17158399999607354
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.53,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.46
+        },
+        "request_id": "gen-dec-1792531317-5Pmst1TnZXS3yKuUktM7",
+        "input_tokens": 789,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3138e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19353825005237013
+      }
+    },
+    {
+      "case_id": "synthetic-probe-020-007",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.93,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.06
+        },
+        "request_id": "gen-dec-1792531317-627ll0t8eQ2twuWCSs89",
+        "input_tokens": 481,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0202e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22530066699255258
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.03,
+          "private_email": 0.0,
+          "private_person": 0.73,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.24
+        },
+        "request_id": "gen-dec-1792531317-33g7YoCH96PfM99PsvM3",
+        "input_tokens": 789,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3138e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.16674158396199346
+      }
+    },
+    {
+      "case_id": "synthetic-probe-020-008",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.22,
+          "private_email": 0.0,
+          "private_person": 0.02,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.76
+        },
+        "request_id": "gen-dec-1792531318-ih64vWi113VuWLzWOjqY",
+        "input_tokens": 480,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.271310375072062
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_address",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.61,
+          "private_email": 0.0,
+          "private_person": 0.03,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.36
+        },
+        "request_id": "gen-dec-1792531318-B4BF9X85e5x7uXmnXVY7",
+        "input_tokens": 788,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.18656183301936835
+      }
+    },
+    {
+      "case_id": "synthetic-probe-021-004",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.06,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.94
+        },
+        "request_id": "gen-dec-1792531318-QTeHtDF4psYmct2molBE",
+        "input_tokens": 492,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0664e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2157936660805717
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.03,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.97
+        },
+        "request_id": "gen-dec-1792531318-os5gcxSanca4BeBVkgcJ",
+        "input_tokens": 800,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.36e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19235483405645937
+      }
+    },
+    {
+      "case_id": "synthetic-probe-021-005",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.05,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.95
+        },
+        "request_id": "gen-dec-1792531319-z08BPEWHIYBtrvHzfZiJ",
+        "input_tokens": 492,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0664e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2019664580002427
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.02,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.98
+        },
+        "request_id": "gen-dec-1792531319-mtpCeMbHVvLrNOIokmNQ",
+        "input_tokens": 800,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.36e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19485629198607057
+      }
+    },
+    {
+      "case_id": "synthetic-probe-022-004",
+      "gold_categories": [
+        "private_email"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.67,
+          "private_person": 0.01,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.32
+        },
+        "request_id": "gen-dec-1792531319-hcCQeH6LaR84xcp30bro",
+        "input_tokens": 480,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23034379200544208
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.8200000000000001,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.18
+        },
+        "request_id": "gen-dec-1792531319-i1dLR275vmTP8R6z6HQs",
+        "input_tokens": 788,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.38124941592104733
+      }
+    },
+    {
+      "case_id": "synthetic-probe-022-007",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.01,
+          "private_person": 0.04,
+          "private_phone": 0.08,
+          "private_date": 0.0,
+          "none": 0.87
+        },
+        "request_id": "gen-dec-1792531320-YT0drPNiZ65UMo9gVx4g",
+        "input_tokens": 481,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0202e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.3113395000109449
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.01,
+          "private_person": 0.02,
+          "private_phone": 0.05,
+          "private_date": 0.0,
+          "none": 0.91
+        },
+        "request_id": "gen-dec-1792531320-9cjX3l6i3Es8UZfC8Vee",
+        "input_tokens": 789,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3138e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19167820794973522
+      }
+    },
+    {
+      "case_id": "synthetic-probe-022-008",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.03,
+          "private_email": 0.02,
+          "private_person": 0.06,
+          "private_phone": 0.04,
+          "private_date": 0.0,
+          "none": 0.85
+        },
+        "request_id": "gen-dec-1792531320-IJkv4wrN276XUjtmLZ3j",
+        "input_tokens": 480,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19942529103718698
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.01,
+          "private_person": 0.01,
+          "private_phone": 0.01,
+          "private_date": 0.0,
+          "none": 0.96
+        },
+        "request_id": "gen-dec-1792531320-imVRH2nbtQTY127Swygg",
+        "input_tokens": 788,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20236600004136562
+      }
+    },
+    {
+      "case_id": "synthetic-probe-023-003",
+      "gold_categories": [
+        "private_email"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.81,
+          "private_person": 0.01,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.18
+        },
+        "request_id": "gen-dec-1792531321-Ae9lU0610p1TryrfHtFN",
+        "input_tokens": 487,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0454e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.3275502909673378
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.94,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.06
+        },
+        "request_id": "gen-dec-1792531321-0Y168lZmWeKXkMrdtZif",
+        "input_tokens": 795,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.339e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20797616697382182
+      }
+    },
+    {
+      "case_id": "synthetic-probe-023-006",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.67,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.33
+        },
+        "request_id": "gen-dec-1792531321-gg9vJ052gL9kHXODq2BZ",
+        "input_tokens": 485,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.037e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23061554098967463
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.37,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.63
+        },
+        "request_id": "gen-dec-1792531321-k369XsmBFwgxgYQRmVc2",
+        "input_tokens": 793,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3306e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.24306412506848574
+      }
+    },
+    {
+      "case_id": "synthetic-probe-023-007",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 1.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.0
+        },
+        "request_id": "gen-dec-1792531321-MKsVk7tVhuVlX6j6T1nI",
+        "input_tokens": 485,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.037e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20988595904782414
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 1.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.0
+        },
+        "request_id": "gen-dec-1792531322-V04bWgNcV0E6RiBOENbI",
+        "input_tokens": 793,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3306e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20659004198387265
+      }
+    },
+    {
+      "case_id": "synthetic-probe-024-004",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.74,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.26
+        },
+        "request_id": "gen-dec-1792531322-7WTBSPIunxt4kAIvvcpW",
+        "input_tokens": 482,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0244e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23516879102680832
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.31,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.69
+        },
+        "request_id": "gen-dec-1792531322-9Waa8gwTtsiflIB5YhSj",
+        "input_tokens": 790,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.318e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.26186341594439
+      }
+    },
+    {
+      "case_id": "synthetic-probe-024-005",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.98,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531322-igGnSlhKU7yNIUIRd5vh",
+        "input_tokens": 483,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0286e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1995567090343684
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.98,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531323-vHF4nlV5asafNnzsqFKk",
+        "input_tokens": 791,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3222e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2731280419975519
+      }
+    },
+    {
+      "case_id": "synthetic-probe-025-003",
+      "gold_categories": [
+        "account_number"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.22,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.69,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.09
+        },
+        "request_id": "gen-dec-1792531323-HG1bH9kTVOnK0wFiXogw",
+        "input_tokens": 495,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.079e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.3004370409762487
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.71,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.17,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.12
+        },
+        "request_id": "gen-dec-1792531323-QF9yissO8TQRuzohxI8f",
+        "input_tokens": 803,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3726e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20254354202188551
+      }
+    },
+    {
+      "case_id": "synthetic-probe-025-006",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.29,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.71
+        },
+        "request_id": "gen-dec-1792531324-3ZIkDK2HsYmWsJD6X8Br",
+        "input_tokens": 483,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0286e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19046937499660999
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.02,
+          "private_email": 0.0,
+          "private_person": 0.1,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.88
+        },
+        "request_id": "gen-dec-1792531323-SeCgBXyokMnLQ1MaFxCN",
+        "input_tokens": 791,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3222e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.37830049998592585
+      }
+    },
+    {
+      "case_id": "synthetic-probe-025-007",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.99,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.01
+        },
+        "request_id": "gen-dec-1792531324-bcuAln3mESTvSojgke1c",
+        "input_tokens": 482,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0244e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20206887496169657
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.98,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.02
+        },
+        "request_id": "gen-dec-1792531324-Az8qHuQSqF6svBMdqsct",
+        "input_tokens": 790,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.318e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.6375615830766037
+      }
+    },
+    {
+      "case_id": "synthetic-probe-026-003",
+      "gold_categories": [
+        "private_phone"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_phone",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.75,
+          "private_date": 0.0,
+          "none": 0.25
+        },
+        "request_id": "gen-dec-1792531325-rHd6joQ0aZtixpMedmb4",
+        "input_tokens": 492,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0664e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22240358300041407
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_phone",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.93,
+          "private_date": 0.0,
+          "none": 0.07
+        },
+        "request_id": "gen-dec-1792531325-ZxFApsfm2GUqkfdjskuT",
+        "input_tokens": 800,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.36e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2173892919672653
+      }
+    },
+    {
+      "case_id": "synthetic-probe-026-004",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.39,
+          "private_date": 0.0,
+          "none": 0.61
+        },
+        "request_id": "gen-dec-1792531325-dsb9QWqsAQEb8P3Egp79",
+        "input_tokens": 492,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0664e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.24141091597266495
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.21,
+          "private_date": 0.0,
+          "none": 0.79
+        },
+        "request_id": "gen-dec-1792531325-1YmDpcN8MoFKVnHpe4e2",
+        "input_tokens": 800,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.36e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2747379579814151
+      }
+    },
+    {
+      "case_id": "synthetic-probe-027-003",
+      "gold_categories": [
+        "private_email"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.76,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.24
+        },
+        "request_id": "gen-dec-1792531326-rE023kJhV0fEixg84tlt",
+        "input_tokens": 481,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0202e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.26248091692104936
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.59,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.41
+        },
+        "request_id": "gen-dec-1792531326-AgySau1rpghRGQ0dg00M",
+        "input_tokens": 789,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3138e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19020420801825821
+      }
+    },
+    {
+      "case_id": "synthetic-probe-027-006",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.03,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.97
+        },
+        "request_id": "gen-dec-1792531326-MMcKn5mFwhe3vq0uW9YC",
+        "input_tokens": 480,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23347637499682605
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 1.0
+        },
+        "request_id": "gen-dec-1792531326-S0wAnufLvwuZxLzZgwiU",
+        "input_tokens": 788,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2073580410797149
+      }
+    },
+    {
+      "case_id": "synthetic-probe-027-007",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.02,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.98
+        },
+        "request_id": "gen-dec-1792531327-AckMnvNs77Rm3KYXYHVJ",
+        "input_tokens": 480,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.016e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2868238330120221
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.01,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.99
+        },
+        "request_id": "gen-dec-1792531327-e6etposd1b5KEQN1sJhY",
+        "input_tokens": 788,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3096e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23575608292594552
+      }
+    },
+    {
+      "case_id": "synthetic-probe-028-001",
+      "gold_categories": [
+        "private_email"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.54,
+          "private_person": 0.01,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.45
+        },
+        "request_id": "gen-dec-1792531327-0X2SQ2lT1SMkSbBFwcj8",
+        "input_tokens": 475,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 1.995e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.23809987504500896
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_email",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.78,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.22
+        },
+        "request_id": "gen-dec-1792531327-0w7kZnyXtDlA3TiztV5V",
+        "input_tokens": 783,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.2886e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.22580345789901912
+      }
+    },
+    {
+      "case_id": "synthetic-probe-029-003",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.04,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.96
+        },
+        "request_id": "gen-dec-1792531328-wQYqOM6lZnoWGNUl3Fyb",
+        "input_tokens": 503,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.1126e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2535181660205126
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.99
+        },
+        "request_id": "gen-dec-1792531328-DGvE1eh3nbaNMrf2JrT9",
+        "input_tokens": 811,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.4062e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.20857112505473197
+      }
+    },
+    {
+      "case_id": "synthetic-probe-030-002",
+      "gold_categories": [
+        "account_number"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.74,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.26
+        },
+        "request_id": "gen-dec-1792531328-oIljeQEfarxfltGNz8hw",
+        "input_tokens": 483,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0286e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2189593749353662
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "account_number",
+        "probabilities": {
+          "account_number": 0.9,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.0,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.1
+        },
+        "request_id": "gen-dec-1792531328-dYvUzqDcRI90kCrBvbk8",
+        "input_tokens": 791,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3222e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.26211720798164606
+      }
+    },
+    {
+      "case_id": "synthetic-probe-030-005",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.34,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.66
+        },
+        "request_id": "gen-dec-1792531329-VTCOH1cOqcpt2UIgqis4",
+        "input_tokens": 486,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 2.0412e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.3319497500779107
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "none",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.22,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.78
+        },
+        "request_id": "gen-dec-1792531329-T2waXo8hGmjMkLNl0Htm",
+        "input_tokens": 794,
+        "output_tokens": 72,
+        "cost": {
+          "amount": 3.3348e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1773560419678688
+      }
+    },
+    {
+      "case_id": "synthetic-probe-030-008",
+      "gold_categories": [],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.93,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.07
+        },
+        "request_id": "gen-dec-1792531329-1dqFS1mupvjSKYoleUJx",
+        "input_tokens": 487,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0454e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.19543150009121746
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.76,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.24
+        },
+        "request_id": "gen-dec-1792531329-rjJoPkT23JhGchCTZxnK",
+        "input_tokens": 795,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.339e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.2164280000142753
+      }
+    },
+    {
+      "case_id": "synthetic-probe-030-009",
+      "gold_categories": [
+        "private_person"
+      ],
+      "v1": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.0,
+          "private_email": 0.0,
+          "private_person": 0.73,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.27
+        },
+        "request_id": "gen-dec-1792531329-4qYrixtOBlEUF40WZelb",
+        "input_tokens": 488,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 2.0496e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.1889200418954715
+      },
+      "v2": {
+        "model": "typesafe/jev-1.13-20260917",
+        "choice": "private_person",
+        "probabilities": {
+          "account_number": 0.0,
+          "private_address": 0.01,
+          "private_email": 0.0,
+          "private_person": 0.59,
+          "private_phone": 0.0,
+          "private_date": 0.0,
+          "none": 0.4
+        },
+        "request_id": "gen-dec-1792531330-ozMGOSWP6fXjMhDlPCi8",
+        "input_tokens": 796,
+        "output_tokens": 73,
+        "cost": {
+          "amount": 3.3432e-05,
+          "currency": "USD",
+          "status": "measured"
+        },
+        "latency_seconds": 0.17420137498993427
+      }
+    }
+  ]
+}

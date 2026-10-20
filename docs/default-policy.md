@@ -8,8 +8,10 @@ The plain-language descriptions in `Policy.default()` are PII-Joe instructions, 
 
 ## Default policy v2
 
-`Policy.default()` now selects v2. `Policy.default(version="v1")` preserves the
-original descriptions for comparisons. Category names and order are unchanged.
+`Policy.default(version="v2")` selects the new descriptions. `Policy.default()`
+continues to select v1: the validation run improved Jev but reduced Clairic
+redaction at the fixed cutoff. V2 is available for explicit experiments; it has
+not replaced the shared default. Category names and order are unchanged.
 The complete descriptions, rather than the version name, determine the policy
 fingerprint in a run manifest. Custom policies still use `Policy(categories)`.
 
@@ -41,3 +43,10 @@ contain no other personal dates.
 Before evaluating TAB or PII-Masking-300k, check their annotation guides and
 record an explicit mapping and policy. Do not assume their boundaries or
 category meanings match this project's authored rules.
+
+Historical evaluation loaders and pilot scripts keep the v1 policy. The v2
+study builds both mapped policies explicitly. Use
+`uv run --all-extras python scripts/study_policy_v2.py --allow-offsite` for the
+version comparison, with a fresh output directory for a new experiment.
+See the [measured results](reports/policy-v2.md), including the effect of wording
+on Clairic's field scores.

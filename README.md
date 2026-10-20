@@ -125,3 +125,21 @@ The [chunk-size study](docs/reports/jev-chunks-v1.md) compares one-, two-, and
 three-word settings on all 30 development documents. Smaller chunks hid less
 innocent text, but they also missed more PII and required more requests. The
 report includes the counts, request evidence, cost, and a paper-ready chart.
+
+## Write category descriptions as model instructions
+
+**Default policy v2** is available through `Policy.default(version="v2")`.
+`Policy.default()` still uses v1. V2 improved Jev in the new-document test, but
+reduced Clairic redaction at the same cutoff, so it has not replaced the shared default.
+
+Jev reads each description in both its search and category questions. Clairic
+reads it as a field instruction. Say what a category includes, which partial
+values count, and when context is needed. Give a short invented example and a
+clear exclusion. For example, a customer's city and ZIP can be part of their
+private address; a city mentioned in travel notes is not automatically private.
+
+Write these rules from your labeling guide. Never copy evaluation values into
+the instructions or keep changing the wording until known failures disappear.
+Check each dataset's annotation rules before choosing a policy. When you change
+the descriptions, rerun both methods and record the complete policy fingerprint.
+See [policy scope](docs/default-policy.md) and the [v2 comparison](docs/reports/policy-v2.md).

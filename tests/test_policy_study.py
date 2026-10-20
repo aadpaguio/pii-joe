@@ -26,7 +26,7 @@ def test_validation_is_reproducible_separate_and_does_not_copy_policy_examples(m
     ]
     assert stored == generator.build()
     assert len(stored) == 20
-    descriptions = " ".join(c.description for c in Policy.default().categories)
+    descriptions = " ".join(c.description for c in Policy.default(version="v2").categories)
     old_rows = [
         json.loads(line)
         for line in (ROOT / "tests/fixtures/synthetic-probes.jsonl").read_text().splitlines()
@@ -68,3 +68,61 @@ def test_category_result_is_json_serializable_despite_frozen_probability_map(mon
     )
     row = study.category_row(result, {"gold_categories": []})
     assert json.loads(json.dumps(row))["result"]["probabilities"] == {"none": 1.0}
+
+
+def test_category_comparison_keeps_wrong_labels_separate_from_recovered_pii(monkeypatch):
+    report = load_script("report_policy_v2", monkeypatch)
+
+    def row(gold, choice):
+        return {
+            "gold_categories": gold,
+            "result": {"choice": choice, "input_tokens": 10, "cost": {"amount": 0.001}},
+        }
+
+    result = report.compare_categories(
+        [
+            (row(["private_person"], "none"), row(["private_person"], "private_person")),
+            (row(["private_address"], "none"), row(["private_address"], "account_number")),
+            (row([], "none"), row([], "private_address")),
+            (row([], "private_person"), row([], "none")),
+        ]
+    )
+    assert result["pii_none_to_category"] == 2
+    assert result["pii_none_to_correct_category"] == 1
+    assert result["new_false_positives"] == 1
+    assert result["removed_false_positives"] == 1
+    assert result["versions"]["v2"]["pii_wrong_category"] == 1
+
+
+def test_fresh_comparison_excludes_documents_missing_one_condition(monkeypatch):
+    report = load_script("report_policy_v2", monkeypatch)
+    rows = []
+    for identifier in ("complete", "incomplete"):
+        for version in ("v1", "v2"):
+            for method in ("decision", "extraction"):
+                if identifier == "incomplete" and version == "v2" and method == "extraction":
+                    continue
+                rows.append(
+                    {
+                        "identifier": identifier,
+                        "version": version,
+                        "method": method,
+                        "status": "success",
+                        "requests": [],
+                        "curves": {
+                            "0.50": {
+                                "gold": 10,
+                                "non_pii": 20,
+                                "true_redacted": 8,
+                                "excess_redacted": 2,
+                            }
+                        },
+                        "exposure": {"gold_pii_characters_transmitted": 30},
+                    }
+                )
+    for row in rows:
+        row["curves"]["0.00"] = row["curves"]["0.50"]
+    result = report.summarize_fresh(rows, ["complete", "incomplete"])
+    assert result["paired_documents"] == 1
+    assert result["missing_or_failed_documents"] == ["incomplete"]
+    assert all(c["gold"] == 10 and c["recall"] == 0.8 for c in result["conditions"].values())

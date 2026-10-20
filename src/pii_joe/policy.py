@@ -28,7 +28,7 @@ class Policy:
             raise ValueError("Category names must be unique")
 
     @classmethod
-    def default(cls, *, version: str = "v2") -> "Policy":
+    def default(cls, *, version: str = "v1") -> "Policy":
         """Names follow Privacy Filter; descriptions are PII-Joe instructions.
 
         See docs/default-policy.md for source and scope limitations.
