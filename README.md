@@ -6,7 +6,7 @@ An async-first Python library for PII detection and local redaction. Decision-mo
 
 ## Development
 
-Python 3.12+; development is pinned to 3.12.10. Install [uv](https://docs.astral.sh/uv/) and run:
+Python 3.12+; development is pinned to 3.12.10. Install [uv](https://docs.astral.sh/uv/) **0.13.4 or newer** and run:
 
 ```sh
 uv sync --locked --all-extras
@@ -18,6 +18,9 @@ uv run --all-extras mypy
 uv run --all-extras python examples/local_redaction.py
 uv build
 ```
+
+See the [TLS incident assessment](docs/tls-security.md) for the October 2026
+certificate update, local upgrade steps, and the old-pip trap when creating new environments.
 
 Core has no runtime dependencies. `uv.lock` pins development dependencies. CI runs the same offline checks.
 
