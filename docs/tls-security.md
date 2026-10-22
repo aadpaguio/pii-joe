@@ -114,3 +114,79 @@ This checks this specific root in those two bundles. It is not a full security
 audit or a check of every trust store on the machine. Keep TLS verification
 enabled; do not work around certificate errors with `verify=False`, insecure
 host flags, or an unreviewed replacement CA file.
+
+## Follow-up: local Python protection applied
+
+Completed October 22, 2026:
+
+- Homebrew `uv` and `uvx` are 0.13.5. The older commands in `~/.local/bin`
+  now link to the Homebrew copies. Disabled backups are outside PATH.
+- Homebrew `ca-certificates` is 2026-10-20. Its bundle does not contain the
+  affected root.
+- `~/.zshenv` now exports
+  `SSL_CERT_FILE=/opt/homebrew/etc/ca-certificates/cert.pem`. The prior file is
+  backed up under `~/.local/share/pii-joe/security-backups/`. New zsh sessions
+  pass that maintained bundle to Python instead of its old default file.
+- Conda base was updated from pip 23.2.1 to 26.2.2, certifi 2025.8.3 to
+  2026.10.19, and ca-certificates 2025.7.15 to 2026.10.20. Exactly those three
+  Conda package records changed. Their existing dependencies already satisfied
+  the new packages' requirements.
+
+Conda's general solver reported pre-existing inconsistencies in base. Its dry
+run was stopped before changing packages. The three compatible security packages
+were then downloaded through a patched TLS client, checked against their
+repository SHA-256 hashes, and installed offline through Conda's explicit-file
+installation path. Other Conda packages were not updated. This does not repair
+the pre-existing environment inconsistencies.
+
+Verified after the changes:
+
+- The project's default Python SSL context uses the Homebrew bundle and omits
+  the affected root.
+- Conda's own default bundle omits it even with `SSL_CERT_FILE` unset.
+- Conda certifi and pip's separate bundled CA store both omit it.
+- A TLS handshake to `pypi.org` succeeds.
+- A TLS handshake to the incident demonstration host
+  `dv-g3b-emudhra.we-have-a-problem.com` fails certificate verification with
+  `unable to get local issuer certificate`. No HTTP request or credential was
+  sent to that host.
+- All 162 repo tests pass.
+
+For the already-open terminal, load the setting:
+
+```sh
+source ~/.zshenv
+```
+
+Restart existing notebook kernels and other long-running Python processes.
+The Apple-owned `/private/etc/ssl/cert.pem` was not edited and still contains
+that root. The shell setting protects Python processes that inherit it; it does
+not change the macOS Keychain, every app, or Python launched from a GUI without
+that environment. Keep applying Apple's certificate and OS updates separately.
+
+### Additional Homebrew changes
+
+Homebrew automatically upgraded dependent packages during the CA update. That
+step should have been disabled to keep the change narrow. The completed updates
+are recorded here; old installations were not deliberately cleaned up.
+
+| Package | Before | After |
+|---|---|---|
+| krb5 | 1.22.2 | 1.22.2_2 |
+| libpq | 18.3 | 18.6_1 |
+| p11-kit | 0.25.5 | 0.26.5 |
+| gnutls | 3.8.9 | 3.8.13_2 |
+| libevent | 2.1.12_1 | 2.1.13_1 |
+| libmicrohttpd | 1.0.1 | 1.0.10 |
+| librdkafka | 2.14.1 | 2.16.0_1 |
+| librist | 0.2.11 | 0.2.20 |
+| libssh | 0.11.1 | 0.12.2_1 |
+| ffmpeg | 7.1.1_3 | 9.0.2_1 |
+| srt | 1.5.4 | 1.5.7_1 |
+| unbound | 1.23.0 | 1.26.2 |
+
+Homebrew also installed or updated supporting dependencies: libtasn1, readline,
+libunistring, json-c, gettext, nettle, xz, cjson, dav1d, mpg123, lame, libvmaf,
+libvpx, opus, sdl3, sdl2-compat, svt-av1, x264, x265, and libnghttp2.
+These changes were outside the intended CA-only update. They were not rolled
+back automatically, which could create further dependency mismatches.
