@@ -33,6 +33,9 @@ class DecisionConfig:
     max_sentence_characters: int = 16000
     max_cost: float | None = None
     cost_currency: str = "USD"
+    # Ask the Category question in the same request as presence for any region that may be
+    # classified later, instead of a separate category request (TypeSafe "speculative fan-out").
+    fan_out: bool = True
 
     def __post_init__(self) -> None:
         probability(self.pruning_threshold)
@@ -158,7 +161,7 @@ class DecisionDetector(Detector):
         def records() -> tuple[RequestRecord, ...]:
             return tuple(ledger[key] for key in sorted(ledger))
 
-        async def wave(nodes: list[_Node], question: Question) -> list[DecisionResult]:
+        async def wave(nodes: list[_Node], questions: list[Question]) -> list[DecisionResult]:
             nonlocal next_ordinal
             if len(ledger) + len(nodes) > config.max_calls:
                 raise DecisionFailure(
@@ -167,20 +170,20 @@ class DecisionDetector(Detector):
             # Snapshot before launching any task; completions cannot change same-wave payloads.
             protected = tuple((span.start, span.end) for span in spans)
             prepared = []
-            for node in nodes:
+            for node, question in zip(nodes, questions, strict=True):
                 mapped = protect_context(text, node.context, protected)
                 a, b = mapped.submitted_interval(*node.region)
                 ordinal = next_ordinal
                 next_ordinal += 1
-                prepared.append((node, mapped, a, b, ordinal))
+                prepared.append((node, mapped, a, b, ordinal, question))
 
             async def invoke(index: int) -> DecisionResult:
-                node, mapped, a, b, ordinal = prepared[index]
+                node, mapped, a, b, ordinal, question = prepared[index]
                 async with semaphore:
                     tick = time.perf_counter()
                     ledger[ordinal] = RequestRecord(
                         ordinal,
-                        "presence" if question == "presence" else "category",
+                        question,
                         node.region,
                         node.context,
                         mapped.visible_intervals,
@@ -196,9 +199,9 @@ class DecisionDetector(Detector):
                                 policy,
                                 question=question,
                             )
-                        if question == "presence" and result.p_yes is None:
+                        if question != "category" and result.p_yes is None:
                             raise BackendError("Missing branch probability")
-                        if question == "category":
+                        if question != "presence":
                             expected = {category.name for category in policy.categories} | {"none"}
                             if result.choice is None or set(result.probabilities) != expected:
                                 raise BackendError("Invalid Category probability vector")
@@ -258,8 +261,23 @@ class DecisionDetector(Detector):
                     )
             return results
 
+        answered: dict[tuple[Interval, Interval], DecisionResult] = {}
+        speculative = max(config.leaf_words, config.dense_max_words)
         while frontier:
-            results = await wave(frontier, "presence")
+            asked: list[Question] = [
+                "both"
+                if config.fan_out
+                and (
+                    _word_count(text, node.region) <= speculative
+                    or _split(text, node.region) is None
+                )
+                else "presence"
+                for node in frontier
+            ]
+            results = await wave(frontier, asked)
+            for node, question, result in zip(frontier, asked, results, strict=True):
+                if question == "both":
+                    answered[node.region, node.context] = result
             dense: dict[tuple[Interval, Interval], list[int]] = {}
             for i, node in enumerate(frontier):
                 if node.dense_parent is not None:
@@ -286,7 +304,10 @@ class DecisionDetector(Detector):
                         _Node(child, node.context, dense_parent) for child in children
                     )
             classify.sort(key=lambda node: node.region)
-            choices = await wave(classify, "category")
+            pending = [node for node in classify if (node.region, node.context) not in answered]
+            asked_now = await wave(pending, ["category"] * len(pending))
+            fresh = dict(zip(pending, asked_now, strict=True))
+            choices = [answered.get((n.region, n.context)) or fresh[n] for n in classify]
             for node, result in zip(classify, choices, strict=True):
                 if result.choice is None or result.choice == "none":
                     continue

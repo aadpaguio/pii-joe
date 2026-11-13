@@ -102,7 +102,7 @@ class RequestRecord:
     """Text-free ledger of one started backend invocation (one request, zero retries)."""
 
     ordinal: int
-    question: Literal["presence", "category", "extraction"]
+    question: Literal["presence", "category", "both", "extraction"]
     region: tuple[int, int]
     context: tuple[int, int]
     visible_intervals: tuple[tuple[int, int], ...]

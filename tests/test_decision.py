@@ -38,16 +38,18 @@ class FakeBackend:
         self.peak = max(self.peak, self.active)
         try:
             await asyncio.sleep(self.delay)
+            p_yes = self.presence(context[start:end]) if question != "category" else None
             if question == "presence":
                 return DecisionResult(
                     "fake-v1",
-                    p_yes=self.presence(context[start:end]),
+                    p_yes=p_yes,
                     request_id=f"request-{index}",
                     cost=self.cost,
                 )
             choice = self.choice(context[start:end]) if callable(self.choice) else self.choice
             return DecisionResult(
                 "fake-v1",
+                p_yes=p_yes,
                 choice=choice,
                 probabilities={
                     "person": 0.7 if choice == "person" else 0.2,
@@ -64,6 +66,7 @@ class FakeBackend:
 
 
 def detect(backend, text, **config):
+    config.setdefault("fan_out", False)  # most tests pin the separate-request sequence
     return DecisionDetector(backend, config=DecisionConfig(**config)).detect(text, POLICY)
 
 
@@ -173,7 +176,9 @@ def test_protection_changes_later_context_offsets_without_propagating_enclosing(
     redact(result, threshold=0.99)
     redact(result, mode="mask")
     assert len(backend.calls) == calls
-    disabled = DecisionDetector(FakeBackend(), config=DecisionConfig(dense_max_words=1)).detect(
+    disabled = DecisionDetector(
+        FakeBackend(), config=DecisionConfig(dense_max_words=1, fan_out=False)
+    ).detect(
         text,
         POLICY,
         propagate=False,
@@ -193,7 +198,9 @@ def test_source_map_with_unicode_overlapping_protection_and_literal_markers():
 
 def test_request_ledger_cost_offsite_and_bounded_concurrency():
     backend = FakeBackend(delay=0.001, offsite=True)
-    detector = DecisionDetector(backend, allow_offsite=True, config=DecisionConfig(concurrency=2))
+    detector = DecisionDetector(
+        backend, allow_offsite=True, config=DecisionConfig(concurrency=2, fan_out=False)
+    )
     text = "Ada. Bea. Cia. Dia."
     result = detector.detect(text, POLICY)
     assert backend.peak == 2
@@ -280,7 +287,7 @@ def test_timeout_and_external_cancellation():
 
 def test_concurrent_detections_share_no_run_state():
     async def run():
-        detector = DecisionDetector(FakeBackend(delay=0.001))
+        detector = DecisionDetector(FakeBackend(delay=0.001), config=DecisionConfig(fan_out=False))
         first, second = await asyncio.gather(
             detector.adetect("Ada", POLICY),
             detector.adetect("Beatrice", POLICY),
@@ -394,3 +401,17 @@ def test_whitespace_only_emission_region_is_empty():
     from pii_joe.detectors.decision import _trim
 
     assert _trim(" \t\n", (0, 3)) is None
+
+
+@pytest.mark.parametrize("text", ["one", "one two three four five six", "a b c d e f g h i j"])
+def test_fan_out_matches_separate_requests_with_fewer_calls(text):
+    score = lambda region: 0.95 if len(region.split()) <= 3 else 0.6  # noqa: E731
+    separate = detect(FakeBackend(presence=score), text)
+    backend = FakeBackend(presence=score)
+    fanned = detect(backend, text, fan_out=True)
+    assert [(s.start, s.end, s.category, s.probability) for s in fanned.spans] == [
+        (s.start, s.end, s.category, s.probability) for s in separate.spans
+    ]
+    assert "category" not in [call[3] for call in backend.calls]
+    assert "both" in [r.question for r in fanned.requests]
+    assert fanned.calls < separate.calls
