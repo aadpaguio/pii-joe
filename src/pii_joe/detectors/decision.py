@@ -35,7 +35,7 @@ class DecisionConfig:
     cost_currency: str = "USD"
     # Ask the Category question in the same request as presence for any region that may be
     # classified later, instead of a separate category request (TypeSafe "speculative fan-out").
-    fan_out: bool = False
+    fan_out: bool = True
 
     def __post_init__(self) -> None:
         probability(self.pruning_threshold)

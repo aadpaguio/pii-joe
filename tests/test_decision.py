@@ -66,6 +66,7 @@ class FakeBackend:
 
 
 def detect(backend, text, **config):
+    config.setdefault("fan_out", False)  # most tests pin the separate-request sequence
     return DecisionDetector(backend, config=DecisionConfig(**config)).detect(text, POLICY)
 
 
@@ -175,7 +176,9 @@ def test_protection_changes_later_context_offsets_without_propagating_enclosing(
     redact(result, threshold=0.99)
     redact(result, mode="mask")
     assert len(backend.calls) == calls
-    disabled = DecisionDetector(FakeBackend(), config=DecisionConfig(dense_max_words=1)).detect(
+    disabled = DecisionDetector(
+        FakeBackend(), config=DecisionConfig(dense_max_words=1, fan_out=False)
+    ).detect(
         text,
         POLICY,
         propagate=False,
@@ -195,7 +198,9 @@ def test_source_map_with_unicode_overlapping_protection_and_literal_markers():
 
 def test_request_ledger_cost_offsite_and_bounded_concurrency():
     backend = FakeBackend(delay=0.001, offsite=True)
-    detector = DecisionDetector(backend, allow_offsite=True, config=DecisionConfig(concurrency=2))
+    detector = DecisionDetector(
+        backend, allow_offsite=True, config=DecisionConfig(concurrency=2, fan_out=False)
+    )
     text = "Ada. Bea. Cia. Dia."
     result = detector.detect(text, POLICY)
     assert backend.peak == 2
@@ -282,7 +287,7 @@ def test_timeout_and_external_cancellation():
 
 def test_concurrent_detections_share_no_run_state():
     async def run():
-        detector = DecisionDetector(FakeBackend(delay=0.001))
+        detector = DecisionDetector(FakeBackend(delay=0.001), config=DecisionConfig(fan_out=False))
         first, second = await asyncio.gather(
             detector.adetect("Ada", POLICY),
             detector.adetect("Beatrice", POLICY),

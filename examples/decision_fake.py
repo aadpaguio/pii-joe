@@ -12,10 +12,12 @@ class ScriptedBackend:
         self, context: str, start: int, end: int, policy: Policy, *, question: Question
     ) -> DecisionResult:
         present = any(name in context[start:end] for name in ("Ada", "Bea"))
+        p_yes = 0.8 if present else 0.01
         if question == "presence":
-            return DecisionResult("scripted-v1", p_yes=0.8 if present else 0.01)
+            return DecisionResult("scripted-v1", p_yes=p_yes)
         return DecisionResult(
             "scripted-v1",
+            p_yes=p_yes if question == "both" else None,
             choice="private_person" if present else "none",
             probabilities={
                 "private_person": 0.8 if present else 0.1,

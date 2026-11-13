@@ -74,3 +74,17 @@ The [v3 report](reports/synthetic-pilot-v3.md) attributes the implementation imp
 The [results](backend-probes.md#jev-batching-probe--pre-registered-development-experiment) failed the adoption rule despite 35.07% savings per question: batching caused three prune flips versus two for repeat noise, and the largest order delta exceeded noise. Production scheduling and the single-region backend contract therefore remain unchanged. Combined-leaf agreement (6/6) and successful limit tests up to 32 questions do not override those gates. No ADR 0005 is warranted for adoption.
 
 Reproduce the analysis (no model calls) from the ignored raw artifact with `uv run --all-extras python scripts/report_jev_batching.py`. A new live run requires explicit `--allow-offsite`, a clean committed tree, the committed case spec, a fresh `--output`, and the same pre-registered USD 0.02 stop. The script refuses to overwrite/repeat an existing raw artifact.
+
+## Decision fan-out probe
+
+[The pre-registered protocol](fan-out-protocol.md), the `fan_out` implementation, and the probe script were committed at `e115c83` before execution. Each of the 30 authored development documents ran three times with `typesafe/jev-1.13`: A and A′ with separate requests, and B with `fan_out=True`. All 90 cells succeeded, and every request returned `typesafe/jev-1.13-20260917`.
+
+| Condition | Requests | Reported USD | Wall time | Recall @0.5 | Over-redaction @0.5 |
+| --- | --- | --- | --- | --- | --- |
+| A (separate) | 197 | 0.003581 | 30.8 s | 87.44% | 33.60% |
+| A′ (separate) | 198 | 0.003602 | 30.3 s | 89.24% | 36.65% |
+| B (fan-out) | 130 | 0.003230 | 19.5 s | 86.55% | 35.17% |
+
+Fan-out made 34% fewer requests than the A/A′ mean and cost 10% less. Its redacted characters differed from A and A′ by 44.5 characters on average, against 39 characters of repeat noise between A and A′. All five gates passed, so `fan_out=True` is now the default. The recall gate passed narrowly: B's 86.55% cleared the 86.44% floor by 0.11 points. These are development results, not held-out estimates.
+
+Rerun with `uv run --all-extras python scripts/run_fan_out_probe.py --allow-offsite --output <fresh directory>` from a clean committed tree.
