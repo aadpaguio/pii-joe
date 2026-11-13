@@ -51,6 +51,7 @@ Errors raise `DecisionFailure` with `.requests`; partial results are never retur
 | `max_sentence_characters` | 16,000 | Preflight character guard, not a measured backend token limit |
 | `max_cost` | None | Optional observed cost stop after each completed wave |
 | `cost_currency` | USD | Required currency when enabling the cost stop |
+| `fan_out` | False | Experimental. Regions of at most `max(leaf_words, dense_max_words)` words, or indivisible, ask presence and Category in one `both` request; classification reuses that answer instead of a separate Category request. Not yet gated like the [batching probe](evaluation.md#jev-batching-experiment) |
 
 Configuration plus the propagation option is recorded in `Detection.settings`. Oversized roots fail before any calls; no context clipping or fallback splitting occurs. Schema/token limits still depend on the backend and policy; the character guard cannot establish token fit. No retries are performed by the OpenRouter adapter. The optional cost stop is not a hard spending cap: a whole wave is already launched before its costs arrive. With a cost stop enabled, missing or mixed-currency usage stops execution explicitly. Otherwise total cost remains unknown when any component is unknown; measured/estimated statuses remain distinct.
 

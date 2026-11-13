@@ -38,16 +38,18 @@ class FakeBackend:
         self.peak = max(self.peak, self.active)
         try:
             await asyncio.sleep(self.delay)
+            p_yes = self.presence(context[start:end]) if question != "category" else None
             if question == "presence":
                 return DecisionResult(
                     "fake-v1",
-                    p_yes=self.presence(context[start:end]),
+                    p_yes=p_yes,
                     request_id=f"request-{index}",
                     cost=self.cost,
                 )
             choice = self.choice(context[start:end]) if callable(self.choice) else self.choice
             return DecisionResult(
                 "fake-v1",
+                p_yes=p_yes,
                 choice=choice,
                 probabilities={
                     "person": 0.7 if choice == "person" else 0.2,
@@ -394,3 +396,17 @@ def test_whitespace_only_emission_region_is_empty():
     from pii_joe.detectors.decision import _trim
 
     assert _trim(" \t\n", (0, 3)) is None
+
+
+@pytest.mark.parametrize("text", ["one", "one two three four five six", "a b c d e f g h i j"])
+def test_fan_out_matches_separate_requests_with_fewer_calls(text):
+    score = lambda region: 0.95 if len(region.split()) <= 3 else 0.6  # noqa: E731
+    separate = detect(FakeBackend(presence=score), text)
+    backend = FakeBackend(presence=score)
+    fanned = detect(backend, text, fan_out=True)
+    assert [(s.start, s.end, s.category, s.probability) for s in fanned.spans] == [
+        (s.start, s.end, s.category, s.probability) for s in separate.spans
+    ]
+    assert "category" not in [call[3] for call in backend.calls]
+    assert "both" in [r.question for r in fanned.requests]
+    assert fanned.calls < separate.calls
