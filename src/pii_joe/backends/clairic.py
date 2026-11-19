@@ -81,8 +81,9 @@ def normalize_response(
             answer = answers[category.name]
             if answer["type"] != "list":
                 raise ValueError
-            values = answer["value"]
-            # Perplexity omits spans and confidences when a list is empty.
+            # Perplexity sends a null list for "nothing found" and omits spans and
+            # confidences when a list is empty. A guess is never read.
+            values = [] if answer["value"] is None else answer["value"]
             missing: list[Any] | None = [] if values == [] else None
             offsets = answer.get("spans", missing)
             scores = answer.get("confidences", missing)

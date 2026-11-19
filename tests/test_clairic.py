@@ -49,7 +49,6 @@ def test_captured_responses_normalize_to_exact_grounded_spans_and_item_scores():
         lambda b: b.pop("truncated"),
         lambda b: b.update(truncated="false"),
         lambda b: b["answers"].pop("private_phone"),
-        lambda b: b["answers"]["private_email"].update(value=None, guess="invented"),
         lambda b: b["answers"]["private_email"].update(type="text"),
         lambda b: b["answers"]["private_email"].update(spans=[]),
         lambda b: b["answers"]["private_email"].update(spans=[[True, 33]]),
@@ -185,6 +184,13 @@ def test_repeated_value_without_a_unique_span_is_rejected():
     assert record["response"]["answers"]["private_email"]["spans"] == [None]
     with pytest.raises(BackendError):
         normalize_response(record["response"], record["request"]["state"], POLICY)
+
+
+def test_null_list_is_nothing_found_and_its_guess_is_ignored():
+    body = copy.deepcopy(SINGLE["response"])
+    body["answers"]["private_email"] = {"type": "list", "value": None, "guess": ["mira"]}
+    result = normalize_response(body, SINGLE["request"]["state"], POLICY)
+    assert not [span for span in result.spans if span.category == "private_email"]
 
 
 def test_empty_list_may_omit_spans_and_confidences():

@@ -14,6 +14,8 @@ Each extracted span takes its item's score from `confidences[i]`, with provenanc
 
 The per-item score is the provider's score for that item. It is not calibrated. Do not pool it with decision Category probabilities, and do not label curves built from it as calibrated without a held-out calibration study.
 
+A list answer whose `value` is null, as Perplexity's decider models send for a category with nothing in it, counts as nothing found. Its `guess` is never read. An empty list may omit `spans` and `confidences`.
+
 ## Consequences
 
 Results recorded before this date use field-level scores. Do not mix the two in one curve. The positional match drops the October 2026 shape, in which a value appeared once with several spans; no current snapshot returns it.
