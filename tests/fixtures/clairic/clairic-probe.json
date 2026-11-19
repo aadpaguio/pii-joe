@@ -1,13 +1,14 @@
 {
-  "checked_at": "2026-10-20T18:32:27.079340+00:00",
-  "endpoint_template": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/run/@cf/cloudflare/clairic",
+  "checked_at": "2026-11-19T17:00:37.843113+00:00",
+  "endpoint": "https://openrouter.ai/api/alpha/extractions",
+  "model": "cloudflare/clairic",
   "httpx": "0.28.1",
   "retries": 0,
   "records": [
     {
       "case": "negative",
       "request": {
-        "model": "clairic",
+        "model": "cloudflare/clairic",
         "state": "The kettle is warm. Please close the window.",
         "fields": {
           "account_number": {
@@ -54,85 +55,92 @@
       },
       "http_status": 200,
       "response": {
-        "result": {
-          "model": "clairic",
-          "answers": {
-            "account_number": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9998246662058006
-            },
-            "private_address": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9848603925044602
-            },
-            "private_email": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9993965002252
-            },
-            "private_person": {
-              "type": "list",
-              "value": [
-                "kettle"
-              ],
-              "spans": [
-                [
-                  4,
-                  10
-                ]
-              ],
-              "confidence": 0.5283966210260234
-            },
-            "private_phone": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9985784597698939
-            },
-            "private_url": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9952604872750037
-            },
-            "private_date": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9993852442525637
-            },
-            "secret": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9106018866415755
-            }
+        "model": "cloudflare/clairic-20261029",
+        "answers": {
+          "account_number": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.999911673717352,
+            "confidence": 0.999911673717352
           },
-          "truncated": false,
-          "usage": {
-            "state_tokens": 10,
-            "image_tokens": 0,
-            "schema_tokens": 556,
-            "input_tokens": 566,
-            "output_tokens": 0,
-            "passes": 1
+          "private_address": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.999737570044111,
+            "confidence": 0.999737570044111
+          },
+          "private_email": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9999644768920447,
+            "confidence": 0.9999644768920447
+          },
+          "private_person": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9989395670343078,
+            "confidence": 0.9989395670343078
+          },
+          "private_phone": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9999142958679805,
+            "confidence": 0.9999142958679805
+          },
+          "private_url": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9999557753101334,
+            "confidence": 0.9999557753101334
+          },
+          "private_date": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9998358757532201,
+            "confidence": 0.9998358757532201
+          },
+          "secret": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9995300594967972,
+            "confidence": 0.9995300594967972
           }
         },
-        "success": true,
-        "errors": [],
-        "messages": []
+        "truncated": false,
+        "usage": {
+          "input_tokens": 11992,
+          "output_tokens": 128,
+          "state_tokens": 10,
+          "image_tokens": 0,
+          "schema_tokens": 11352,
+          "passes": 2,
+          "cost": 0.0011992
+        },
+        "id": "gen-dec-1795107638-apZC0ktbIwQ8i8OFdRRS",
+        "provider": "Cloudflare"
       },
-      "latency_seconds": 0.34740679198876023
+      "latency_seconds": 1.903228749986738
     },
     {
       "case": "singleton",
       "request": {
-        "model": "clairic",
+        "model": "cloudflare/clairic",
         "state": "Customer email: mira@example.test.",
         "fields": {
           "account_number": {
@@ -179,85 +187,101 @@
       },
       "http_status": 200,
       "response": {
-        "result": {
-          "model": "clairic",
-          "answers": {
-            "account_number": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9819069324651415
-            },
-            "private_address": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9990867796077446
-            },
-            "private_email": {
-              "type": "list",
-              "value": [
-                "mira@example.test"
-              ],
-              "spans": [
-                [
-                  16,
-                  33
-                ]
-              ],
-              "confidence": 0.8301215652326002
-            },
-            "private_person": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.7822658876437107
-            },
-            "private_phone": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9998867610357463
-            },
-            "private_url": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.3964005446867205
-            },
-            "private_date": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9993820844775212
-            },
-            "secret": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9430730563451369
-            }
+        "model": "cloudflare/clairic-20261029",
+        "answers": {
+          "account_number": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9997671192939102,
+            "confidence": 0.9997671192939102
           },
-          "truncated": false,
-          "usage": {
-            "state_tokens": 7,
-            "image_tokens": 0,
-            "schema_tokens": 556,
-            "input_tokens": 563,
-            "output_tokens": 0,
-            "passes": 1
+          "private_address": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9999408756865238,
+            "confidence": 0.9999408756865238
+          },
+          "private_email": {
+            "type": "list",
+            "value": [
+              "mira@example.test"
+            ],
+            "spans": [
+              [
+                16,
+                33
+              ]
+            ],
+            "confidences": [
+              0.7951523506366204
+            ],
+            "p_null": 0.20171743090647395,
+            "confidence": 0.7949874510280035
+          },
+          "private_person": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.835299753941032,
+            "confidence": 0.835299753941032
+          },
+          "private_phone": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9999597088831099,
+            "confidence": 0.9999597088831099
+          },
+          "private_url": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9992768037955121,
+            "confidence": 0.9992768037955121
+          },
+          "private_date": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9997946445681429,
+            "confidence": 0.9997946445681429
+          },
+          "secret": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9997619957088622,
+            "confidence": 0.9997619957088622
           }
         },
-        "success": true,
-        "errors": [],
-        "messages": []
+        "truncated": false,
+        "usage": {
+          "input_tokens": 11800,
+          "output_tokens": 132,
+          "state_tokens": 7,
+          "image_tokens": 0,
+          "schema_tokens": 11352,
+          "passes": 6,
+          "cost": 0.00118
+        },
+        "id": "gen-dec-1795107639-nDUxUMjzQeeoGNLGqckR",
+        "provider": "Cloudflare"
       },
-      "latency_seconds": 0.3604766250355169
+      "latency_seconds": 1.7464438751339912
     },
     {
       "case": "unicode_multi",
       "request": {
-        "model": "clairic",
+        "model": "cloudflare/clairic",
         "state": "🙂 Áda Vale uses ada@example.test and backup@example.test.",
         "fields": {
           "account_number": {
@@ -304,104 +328,253 @@
       },
       "http_status": 200,
       "response": {
-        "result": {
-          "model": "clairic",
-          "answers": {
-            "account_number": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.3010754467420532
-            },
-            "private_address": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9130610116021881
-            },
-            "private_email": {
-              "type": "list",
-              "value": [
-                "ada@example.test",
-                "backup@example.test"
-              ],
-              "spans": [
-                [
-                  17,
-                  33
-                ],
-                [
-                  38,
-                  57
-                ]
-              ],
-              "confidence": 0.6623860018450164
-            },
-            "private_person": {
-              "type": "list",
-              "value": [
-                "Áda Vale"
-              ],
-              "spans": [
-                [
-                  2,
-                  11
-                ]
-              ],
-              "confidence": 0.7987846464859796
-            },
-            "private_phone": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9978873934522902
-            },
-            "private_url": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.0819035843262024
-            },
-            "private_date": {
-              "type": "list",
-              "value": [],
-              "spans": [],
-              "confidence": 0.9975043635941995
-            },
-            "secret": {
-              "type": "list",
-              "value": [
-                "backup@example.test"
-              ],
-              "spans": [
-                [
-                  38,
-                  57
-                ]
-              ],
-              "confidence": 0.12085988048741722
-            }
+        "model": "cloudflare/clairic-20261029",
+        "answers": {
+          "account_number": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9997369742997422,
+            "confidence": 0.9997369742997422
           },
-          "truncated": false,
-          "usage": {
-            "state_tokens": 13,
-            "image_tokens": 0,
-            "schema_tokens": 556,
-            "input_tokens": 569,
-            "output_tokens": 0,
-            "passes": 1
+          "private_address": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9998756801664166,
+            "confidence": 0.9998756801664166
+          },
+          "private_email": {
+            "type": "list",
+            "value": [
+              "ada@example.test",
+              "backup@example.test"
+            ],
+            "spans": [
+              [
+                17,
+                33
+              ],
+              [
+                38,
+                57
+              ]
+            ],
+            "confidences": [
+              0.9702919422018064,
+              0.9888932097628577
+            ],
+            "p_null": 0.0066927459488384826,
+            "confidence": 0.9594504910254344
+          },
+          "private_person": {
+            "type": "list",
+            "value": [
+              "ada@example.test"
+            ],
+            "spans": [
+              [
+                17,
+                33
+              ]
+            ],
+            "confidences": [
+              0.4373090394606729
+            ],
+            "p_null": 0.012430272523196848,
+            "confidence": 0.4271504889618323
+          },
+          "private_phone": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9999244270256572,
+            "confidence": 0.9999244270256572
+          },
+          "private_url": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9947546739370603,
+            "confidence": 0.9947546739370603
+          },
+          "private_date": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9997665235319328,
+            "confidence": 0.9997665235319328
+          },
+          "secret": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9980652880972999,
+            "confidence": 0.9980652880972999
           }
         },
-        "success": true,
-        "errors": [],
-        "messages": []
+        "truncated": false,
+        "usage": {
+          "input_tokens": 12184,
+          "output_tokens": 140,
+          "state_tokens": 13,
+          "image_tokens": 0,
+          "schema_tokens": 11352,
+          "passes": 6,
+          "cost": 0.0012184
+        },
+        "id": "gen-dec-1795107641-ayj4ZTfq0Ylt6gn5mrTy",
+        "provider": "Cloudflare"
       },
-      "latency_seconds": 0.2007377080153674
+      "latency_seconds": 1.672778292093426
+    },
+    {
+      "case": "repeated",
+      "request": {
+        "model": "cloudflare/clairic",
+        "state": "repeat@example.test was recorded twice: repeat@example.test.",
+        "fields": {
+          "account_number": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Account identifiers, including bank and credit card numbers."
+          },
+          "private_address": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private physical or mailing address."
+          },
+          "private_email": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private email address."
+          },
+          "private_person": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private person's name or identifying personal reference."
+          },
+          "private_phone": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private telephone number."
+          },
+          "private_url": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private or person-linked URL."
+          },
+          "private_date": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private date associated with an individual."
+          },
+          "secret": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Passwords, API keys, authentication tokens, and other secrets."
+          }
+        }
+      },
+      "http_status": 200,
+      "response": {
+        "model": "cloudflare/clairic-20261029",
+        "answers": {
+          "account_number": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9982972577779853,
+            "confidence": 0.9982972577779853
+          },
+          "private_address": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9997964319781567,
+            "confidence": 0.9997964319781567
+          },
+          "private_email": {
+            "type": "list",
+            "value": [
+              "repeat@example.test"
+            ],
+            "spans": [
+              null
+            ],
+            "confidences": [
+              0.9317633024052464
+            ],
+            "p_null": 0.06754451196010298,
+            "confidence": 0.6327944823217295
+          },
+          "private_person": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.8175350691665203,
+            "confidence": 0.8175350691665203
+          },
+          "private_phone": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9996185566208589,
+            "confidence": 0.9996185566208589
+          },
+          "private_url": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9953831002664874,
+            "confidence": 0.9953831002664874
+          },
+          "private_date": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9947684756352235,
+            "confidence": 0.9947684756352235
+          },
+          "secret": {
+            "type": "list",
+            "value": [],
+            "spans": [],
+            "confidences": [],
+            "p_null": 0.9968217616508311,
+            "confidence": 0.9968217616508311
+          }
+        },
+        "truncated": false,
+        "usage": {
+          "input_tokens": 12056,
+          "output_tokens": 132,
+          "state_tokens": 11,
+          "image_tokens": 0,
+          "schema_tokens": 11352,
+          "passes": 6,
+          "cost": 0.0012056
+        },
+        "id": "gen-dec-1795107643-GcPQV7k2pzfpdHyJURLm",
+        "provider": "Cloudflare"
+      },
+      "latency_seconds": 1.8163415410090238
     }
   ],
   "content_source": "authored synthetic text only",
-  "cost_status": "estimated from reported input tokens; free allocation not applied",
-  "price_usd_per_million_input_tokens": 0.1,
-  "attempts": 3,
-  "estimated_total_usd": 0.0001698
+  "cost_status": "provider-reported USD",
+  "attempts": 4,
+  "total_usd": 0.0048032000000000005
 }

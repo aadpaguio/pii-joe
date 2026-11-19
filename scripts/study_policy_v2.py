@@ -170,12 +170,12 @@ async def run(args):
         "threshold": 0.5,
         "decision_config": asdict(config_d),
         "extraction_config": asdict(config_e),
-        "models": {"decision": "typesafe/jev-1.13", "extraction": "@cf/cloudflare/clairic"},
+        "models": {"decision": "typesafe/jev-1.13", "extraction": "cloudflare/clairic"},
         "max_calls": 1200,
         "stop_after_usd": 0.04,
         "retries": 0,
         "scope": "Frozen v3 category requests; 20 new authored documents; reserved cases excluded",
-        "cost": "Jev reported USD; Clairic estimated USD; shared post-response stop",
+        "cost": "Jev and Clairic OpenRouter-reported USD; shared post-response stop",
     }
     out = Path(args.output)
     for folder in ("cells", "raw"):

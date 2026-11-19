@@ -35,7 +35,7 @@ A user-provided `CLOUDFLARE_API_KEY` authenticated successfully for `GET /client
 
 The [Cloudflare REST setup guide](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) requires an API token with Workers AI Read and Edit permissions. Listing accounts alone does not verify inference access. The token was then replaced using the dashboard's Workers AI → Use REST API → Create a Workers AI API Token flow (`CLOUDFLARE_API_KEY`; the probe also accepts `CLOUDFLARE_AUTH_TOKEN`). `scripts/probe_clairic.py --allow-offsite` loads ignored `.env`, makes at most three sequential synthetic requests, uses no retries, saves each attempt to ignored `results/`, and stops on the first error. Estimated cost uses reported input tokens at the documented $0.10/M rate; it is not an invoice measurement or provider-enforced spending cap.
 
-After the user replaced the credential, three requests succeeded on October 20 at 18:32 UTC. [Captured authored fixtures](../tests/fixtures/clairic/clairic-probe.json) retain the exact requests and response bodies without HTTP headers/account IDs. All eight Categories were submitted together per request, using HTTPX 0.28.1. Returned model: mutable `clairic`.
+After the user replaced the credential, three requests succeeded on October 20 at 18:32 UTC. [Captured authored fixtures](../tests/fixtures/clairic/cloudflare-2026-10-20-probe.json) retain the exact requests and response bodies without HTTP headers/account IDs. All eight Categories were submitted together per request, using HTTPX 0.28.1. Returned model: mutable `clairic`.
 
 | Case | Input tokens | Schema tokens | Internal passes | Wall time (s) | Estimated USD |
 | --- | --- | --- | --- | --- | --- |
