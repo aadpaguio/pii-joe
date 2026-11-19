@@ -289,6 +289,7 @@ async def main(sample_path, limit):
     methods = {
         "pii-joe": run_piijoe,
         "clairic": run_clairic,
+        "clef": run_clef, 
         "presidio": run_presidio,
         "llm": run_llm,
     }
