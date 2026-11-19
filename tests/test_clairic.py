@@ -187,6 +187,16 @@ def test_repeated_value_without_a_unique_span_is_rejected():
         normalize_response(record["response"], record["request"]["state"], POLICY)
 
 
+def test_empty_list_may_omit_spans_and_confidences():
+    body = copy.deepcopy(SINGLE["response"])
+    body["answers"]["secret"] = {"type": "list", "value": []}
+    result = normalize_response(body, SINGLE["request"]["state"], POLICY)
+    assert [span.category for span in result.spans] == ["private_email"]
+    body["answers"]["private_email"] = {"type": "list", "value": ["mira@example.test"]}
+    with pytest.raises(BackendError):
+        normalize_response(body, SINGLE["request"]["state"], POLICY)
+
+
 def test_field_confidence_is_optional_and_never_replaces_item_scores():
     # Liquid's d1.2 sends per-item confidences and p_null but no field confidence.
     body = copy.deepcopy(SINGLE["response"])

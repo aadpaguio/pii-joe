@@ -81,7 +81,11 @@ def normalize_response(
             answer = answers[category.name]
             if answer["type"] != "list":
                 raise ValueError
-            values, offsets, scores = answer["value"], answer["spans"], answer["confidences"]
+            values = answer["value"]
+            # Perplexity omits spans and confidences when a list is empty.
+            missing: list[Any] | None = [] if values == [] else None
+            offsets = answer.get("spans", missing)
+            scores = answer.get("confidences", missing)
             if not all(isinstance(items, list) for items in (values, offsets, scores)):
                 raise ValueError
             if not len(values) == len(offsets) == len(scores):
