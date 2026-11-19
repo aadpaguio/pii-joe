@@ -120,4 +120,4 @@ uv pip install -p .venv-compare -e ".[openrouter]" python-dotenv presidio-analyz
 .venv-compare/bin/python nemotron-comparison/compare.py data/nemotron_test_400.parquet 3
 ```
 
-The second argument is the number of documents. The pii-joe budget stops at 800 requests or $0.10. Three documents cost about $0.008 in total across all tools. Document text is synthetic. It is sent to OpenRouter and Cloudflare, and nothing is written to disk.
+The second argument is the number of documents. Each tool (Jev, Clairic, Clef) has its own budget of 200 requests and $0.02 per document, so one tool failing cannot stop the others. The script prints why each budget stopped. Three documents cost about $0.008 in total across all tools. Document text is synthetic. It is sent to OpenRouter and Cloudflare, and nothing is written to disk.

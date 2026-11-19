@@ -122,7 +122,11 @@ def span(a, b, category, p, source):
 
 
 # ---------------- pii-joe decision ----------------
+# One budget per tool, so one tool's failure cannot stop the others. main() sizes the caps.
+# A 3-document run used ~90 Jev calls and ~57 Clef calls (~$0.007) per document.
+PER_DOC_CALLS, PER_DOC_USD = 200, 0.02
 budget = Budget(max_calls=800, stop_after_usd=0.10)
+clairic_budget = Budget(max_calls=800, stop_after_usd=0.10)
 decision = DecisionDetector(
     BudgetedDecision(OpenRouterDecisionBackend(allow_offsite=True), budget),
     allow_offsite=True,
@@ -135,7 +139,7 @@ async def run_piijoe(doc):
 
 
 extraction = ExtractionDetector(
-    BudgetedExtraction(ClairicBackend(allow_offsite=True), budget),
+    BudgetedExtraction(ClairicBackend(allow_offsite=True), clairic_budget),
     allow_offsite=True,
     config=ExtractionConfig(max_calls=16),
 )
@@ -286,10 +290,14 @@ def load_rows(path, limit):
 
 async def main(sample_path, limit):
     docs = [to_document(r) for r in load_rows(sample_path, limit)]
+    budgets = {"pii-joe": budget, "clairic": clairic_budget, "clef": clef_budget}
+    for b in budgets.values():
+        b.max_calls, b.stop_after_usd = PER_DOC_CALLS * len(docs), PER_DOC_USD * len(docs)
+    print(f"Budget per tool: {PER_DOC_CALLS * len(docs)} requests, ${PER_DOC_USD * len(docs):.2f}")
     methods = {
         "pii-joe": run_piijoe,
         "clairic": run_clairic,
-        "clef": run_clef, 
+        "clef": run_clef,
         "presidio": run_presidio,
         "llm": run_llm,
     }
@@ -316,10 +324,9 @@ async def main(sample_path, limit):
                 )
                 traceback.print_exc()
     paired = [d.id for d in docs if all(results[m][d.id] for m in methods)]
-    print(
-        f"\npii-joe (Jev + Clairic) spend: ${budget.observed_usd:.5f} "
-        f"over {budget.attempts} requests"
-    )
+    print()
+    for name, b in budgets.items():
+        print(f"{name} spend: ${b.observed_usd:.5f} over {b.attempts} requests; stopped={b.stopped}")
     print(
         f"Paired documents (every tool succeeded): {len(paired)}/{len(docs)}; threshold "
         f"{THRESHOLD}, Clairic {THRESHOLDS['clairic']}"
