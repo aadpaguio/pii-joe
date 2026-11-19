@@ -123,9 +123,8 @@ uv run --all-extras python examples/decision_fake.py
 ## Extract spans with Clairic
 
 1. Install `pii-joe[clairic]`.
-2. Set `CLOUDFLARE_ACCOUNT_ID` in your application's environment.
-3. Set `CLOUDFLARE_AUTH_TOKEN` or `CLOUDFLARE_API_KEY` in the same environment.
-4. Create `ExtractionDetector(backend="clairic", allow_offsite=True)`.
+2. Set `OPENROUTER_API_KEY` in your application's environment. Clairic runs through OpenRouter's extraction endpoint, with the same key as Jev.
+3. Create `ExtractionDetector(backend="clairic", allow_offsite=True)`.
 
 The extraction detector has the same async and blocking interface as the decision detector. It sends one request for each input or window that fits, and it returns validated Exact spans.
 

@@ -4,9 +4,11 @@ Status: accepted for initial adapter development, October 20, 2026. This clarifi
 
 ## Evidence
 
-Three successful authored synthetic requests using all eight default Categories as list-of-text fields returned `value`/`spans` arrays (parallel in these initial examples) and a single `confidence` per field. They exposed neither `p_null` nor per-item probabilities. Empty lists also carried field confidence. Exact requests and responses are in [the probe fixture](../../tests/fixtures/clairic/clairic-probe.json). The [model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) shows the same shape.
+Three successful authored synthetic requests using all eight default Categories as list-of-text fields returned `value`/`spans` arrays (parallel in these initial examples) and a single `confidence` per field. They exposed neither `p_null` nor per-item probabilities. Empty lists also carried field confidence. Exact requests and responses are in [the probe fixture](../../tests/fixtures/clairic/cloudflare-2026-10-20-probe.json). The [model reference](https://developers.cloudflare.com/workers-ai/models/clairic/) shows the same shape.
 
 A subsequent paired-pilot diagnostic found that a repeated value can appear once in `value` with multiple occurrence spans in `spans`. See [the repeated-value fixture](../../tests/fixtures/clairic/repeated-value-probe.json). Equal lengths and positional alignment are not universal contracts. Ground every supplied span against returned values, and require each returned value to be represented by a supplied span; never search for or invent offsets.
+
+On November 19, 2026, pii-joe moved Clairic to OpenRouter Extractions, which returned the snapshot `cloudflare/clairic-20261029`. [The new probe fixture](../../tests/fixtures/clairic/clairic-probe.json) shows two changes. Each list answer now also carries per-item `confidences` and `p_null`. A value that occurs more than once now gets a null span; Cloudflare's output schema says a span is null "when the value has no unique match in the input". The adapter still uses the field-level `confidence` and still rejects a null span. Whether to use per-item confidences is a separate decision.
 
 ## Decision
 

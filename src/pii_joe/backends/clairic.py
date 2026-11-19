@@ -1,8 +1,7 @@
-"""Cloudflare Clairic lists, validated against captured live response contracts."""
+"""Clairic lists through OpenRouter Extractions, validated against captured live responses."""
 
 import math
 import os
-import re
 import time
 from typing import TYPE_CHECKING, Any
 
@@ -13,15 +12,15 @@ from .base import BackendCapabilities, BackendError, ExtractionResult, OffsiteNo
 if TYPE_CHECKING:
     import httpx
 
-MODEL = "@cf/cloudflare/clairic"
-PRICE_USD_PER_MILLION_INPUT_TOKENS = 0.10  # Dated estimate, not invoice/free-tier accounting.
+ENDPOINT = "https://openrouter.ai/api/alpha/extractions"
+DEFAULT_MODEL = "cloudflare/clairic"
 
 
-def build_request(text: str, policy: Policy) -> dict[str, Any]:
+def build_request(text: str, policy: Policy, *, model: str = DEFAULT_MODEL) -> dict[str, Any]:
     if not text:
         raise ValueError("Clairic requires nonempty source text")
     return {
-        "model": "clairic",
+        "model": model,
         "state": text,
         "fields": {
             category.name: {
@@ -36,32 +35,30 @@ def build_request(text: str, policy: Policy) -> dict[str, Any]:
 
 
 def normalize_response(
-    envelope: Any,
-    text: str,
-    policy: Policy,
-    *,
-    latency: float = 0.0,
-    request_id: str | None = None,
+    result: Any, text: str, policy: Policy, *, latency: float = 0.0
 ) -> ExtractionResult:
     try:
-        if not isinstance(envelope, dict) or envelope.get("success") is not True:
+        if not isinstance(result, dict) or result.get("error"):
             raise ValueError
-        if envelope.get("errors"):
-            raise ValueError
-        result = envelope["result"]
         if not isinstance(result["model"], str) or not result["model"]:
             raise ValueError
         if type(result["truncated"]) is not bool:
             raise ValueError
+        request_id = result.get("id")
+        if request_id is not None and not isinstance(request_id, str):
+            raise ValueError
         usage = result.get("usage", {})
         input_tokens = usage.get("input_tokens")
+        if input_tokens is not None and (type(input_tokens) is not int or input_tokens < 0):
+            raise ValueError
         cost = Cost()
-        if input_tokens is not None:
-            if type(input_tokens) is not int or input_tokens < 0:
+        if usage.get("cost") is not None:
+            amount = usage["cost"]
+            if isinstance(amount, bool) or not isinstance(amount, int | float):
                 raise ValueError
-            cost = Cost(
-                input_tokens * PRICE_USD_PER_MILLION_INPUT_TOKENS / 1_000_000, "USD", "estimated"
-            )
+            if not math.isfinite(amount) or amount < 0:
+                raise ValueError
+            cost = Cost(float(amount), "USD", "measured")
         metadata = dict(
             model=result["model"],
             request_id=request_id,
@@ -123,42 +120,32 @@ def normalize_response(
 
 
 class ClairicBackend:
-    """One hosted request, zero retries. Cost is a dated input-token estimate."""
+    """One OpenRouter request, zero retries. Cost is OpenRouter's reported USD."""
 
     capabilities = BackendCapabilities("clairic", True, "field_confidence")
 
     def __init__(
         self,
         *,
-        account_id: str | None = None,
+        model: str = DEFAULT_MODEL,
         api_key: str | None = None,
         allow_offsite: bool = False,
         timeout_seconds: float = 30.0,
         transport: "httpx.AsyncBaseTransport | None" = None,
     ) -> None:
-        if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
-            raise ValueError("Timeout must be positive and finite")
+        if not model or not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
+            raise ValueError("Model and positive finite timeout are required")
+        self.model = model
         self.allow_offsite = allow_offsite
         self.timeout_seconds = timeout_seconds
-        self._account_id = (
-            account_id if account_id is not None else os.getenv("CLOUDFLARE_ACCOUNT_ID")
-        )
-        self._api_key = (
-            api_key
-            if api_key is not None
-            else (os.getenv("CLOUDFLARE_AUTH_TOKEN") or os.getenv("CLOUDFLARE_API_KEY"))
-        )
+        self._api_key = api_key if api_key is not None else os.getenv("OPENROUTER_API_KEY")
         self._transport = transport
 
     async def extract(self, text: str, policy: Policy) -> ExtractionResult:
         if not self.allow_offsite:
             raise OffsiteNotAllowed("Clairic requires allow_offsite=True before sending text")
-        if not self._api_key or not self._account_id:
-            raise BackendError(
-                "Cloudflare token and account ID are required", request_started=False
-            )
-        if not re.fullmatch(r"[0-9a-fA-F]{32}", self._account_id):
-            raise BackendError("Invalid Cloudflare account ID format", request_started=False)
+        if not self._api_key:
+            raise BackendError("OPENROUTER_API_KEY is required", request_started=False)
         if not text:
             raise BackendError("Clairic requires nonempty source text", request_started=False)
         try:
@@ -167,10 +154,7 @@ class ClairicBackend:
             raise BackendError(
                 "Install pii-joe[clairic] to use Clairic", request_started=False
             ) from None
-        payload = build_request(text, policy)
-        endpoint = (
-            f"https://api.cloudflare.com/client/v4/accounts/{self._account_id}/ai/run/{MODEL}"
-        )
+        payload = build_request(text, policy, model=self.model)
         tick = time.perf_counter()
         async with httpx.AsyncClient(
             timeout=self.timeout_seconds,
@@ -179,7 +163,7 @@ class ClairicBackend:
         ) as client:
             try:
                 response = await client.post(
-                    endpoint,
+                    ENDPOINT,
                     json=payload,
                     headers={"Authorization": f"Bearer {self._api_key}"},
                 )
@@ -193,10 +177,4 @@ class ClairicBackend:
             body = response.json()
         except ValueError:
             raise BackendError("Clairic returned invalid JSON") from None
-        return normalize_response(
-            body,
-            text,
-            policy,
-            latency=time.perf_counter() - tick,
-            request_id=response.headers.get("cf-ray"),
-        )
+        return normalize_response(body, text, policy, latency=time.perf_counter() - tick)

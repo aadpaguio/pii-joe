@@ -105,7 +105,7 @@ def test_captured_unicode_fixture_through_detector_offline():
 
     detection = ExtractionDetector(Replay()).detect(record["request"]["state"], Policy.default())
     assert detection.calls == 1
-    assert len(detection.spans) == 4
+    assert len(detection.spans) == 3
     assert all(span.provenance.source == "field_confidence" for span in detection.spans)
     assert len(detection.requests[0].field_confidences) == 8
     assert restore(redact(detection).text, redact(detection)) == detection.text
@@ -229,8 +229,7 @@ def test_offsite_guard_and_missing_credentials_have_zero_exposure(monkeypatch):
     with pytest.raises(OffsiteNotAllowed):
         ExtractionDetector(backend).detect("Ada", POLICY)
     assert not backend.calls
-    for name in ("CLOUDFLARE_API_KEY", "CLOUDFLARE_AUTH_TOKEN", "CLOUDFLARE_ACCOUNT_ID"):
-        monkeypatch.delenv(name, raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     with pytest.raises(ExtractionFailure) as error:
         ExtractionDetector(allow_offsite=True).detect("Ada", POLICY)
     assert error.value.requests[0].status == "not_sent"
