@@ -15,7 +15,7 @@ text: str = _record["request"]["state"]
 
 
 class _RecordedClairic:
-    capabilities = BackendCapabilities("offline-example", False, "field_confidence")
+    capabilities = BackendCapabilities("offline-example", False, "item_confidence")
 
     def __init__(self) -> None:
         self.calls = 0

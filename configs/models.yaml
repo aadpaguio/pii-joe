@@ -40,14 +40,13 @@ models:
     offsite: true
   clairic:
     status: live_probed
-    returned_model_id: clairic
+    returned_model_id: cloudflare/clairic-20261029
     last_inference_http_status: 200
-    model_id: '@cf/cloudflare/clairic'
-    endpoint: null
+    model_id: cloudflare/clairic
+    endpoint: 'https://openrouter.ai/api/alpha/extractions'
     offsite: true
-    probability_source: field_confidence
+    probability_source: item_confidence
     offset_units: python_code_points_observed
     end_exclusive: true
     probe_fixture: tests/fixtures/clairic/clairic-probe.json
-    price_usd_per_million_input_tokens: 0.10
-    cost_status: estimated_not_invoice_verified
+    cost_status: provider_reported_usd

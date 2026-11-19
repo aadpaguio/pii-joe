@@ -1,0 +1,407 @@
+{
+  "checked_at": "2026-10-20T18:32:27.079340+00:00",
+  "endpoint_template": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/run/@cf/cloudflare/clairic",
+  "httpx": "0.28.1",
+  "retries": 0,
+  "records": [
+    {
+      "case": "negative",
+      "request": {
+        "model": "clairic",
+        "state": "The kettle is warm. Please close the window.",
+        "fields": {
+          "account_number": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Account identifiers, including bank and credit card numbers."
+          },
+          "private_address": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private physical or mailing address."
+          },
+          "private_email": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private email address."
+          },
+          "private_person": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private person's name or identifying personal reference."
+          },
+          "private_phone": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private telephone number."
+          },
+          "private_url": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private or person-linked URL."
+          },
+          "private_date": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private date associated with an individual."
+          },
+          "secret": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Passwords, API keys, authentication tokens, and other secrets."
+          }
+        }
+      },
+      "http_status": 200,
+      "response": {
+        "result": {
+          "model": "clairic",
+          "answers": {
+            "account_number": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9998246662058006
+            },
+            "private_address": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9848603925044602
+            },
+            "private_email": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9993965002252
+            },
+            "private_person": {
+              "type": "list",
+              "value": [
+                "kettle"
+              ],
+              "spans": [
+                [
+                  4,
+                  10
+                ]
+              ],
+              "confidence": 0.5283966210260234
+            },
+            "private_phone": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9985784597698939
+            },
+            "private_url": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9952604872750037
+            },
+            "private_date": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9993852442525637
+            },
+            "secret": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9106018866415755
+            }
+          },
+          "truncated": false,
+          "usage": {
+            "state_tokens": 10,
+            "image_tokens": 0,
+            "schema_tokens": 556,
+            "input_tokens": 566,
+            "output_tokens": 0,
+            "passes": 1
+          }
+        },
+        "success": true,
+        "errors": [],
+        "messages": []
+      },
+      "latency_seconds": 0.34740679198876023
+    },
+    {
+      "case": "singleton",
+      "request": {
+        "model": "clairic",
+        "state": "Customer email: mira@example.test.",
+        "fields": {
+          "account_number": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Account identifiers, including bank and credit card numbers."
+          },
+          "private_address": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private physical or mailing address."
+          },
+          "private_email": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private email address."
+          },
+          "private_person": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private person's name or identifying personal reference."
+          },
+          "private_phone": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private telephone number."
+          },
+          "private_url": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private or person-linked URL."
+          },
+          "private_date": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private date associated with an individual."
+          },
+          "secret": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Passwords, API keys, authentication tokens, and other secrets."
+          }
+        }
+      },
+      "http_status": 200,
+      "response": {
+        "result": {
+          "model": "clairic",
+          "answers": {
+            "account_number": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9819069324651415
+            },
+            "private_address": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9990867796077446
+            },
+            "private_email": {
+              "type": "list",
+              "value": [
+                "mira@example.test"
+              ],
+              "spans": [
+                [
+                  16,
+                  33
+                ]
+              ],
+              "confidence": 0.8301215652326002
+            },
+            "private_person": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.7822658876437107
+            },
+            "private_phone": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9998867610357463
+            },
+            "private_url": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.3964005446867205
+            },
+            "private_date": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9993820844775212
+            },
+            "secret": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9430730563451369
+            }
+          },
+          "truncated": false,
+          "usage": {
+            "state_tokens": 7,
+            "image_tokens": 0,
+            "schema_tokens": 556,
+            "input_tokens": 563,
+            "output_tokens": 0,
+            "passes": 1
+          }
+        },
+        "success": true,
+        "errors": [],
+        "messages": []
+      },
+      "latency_seconds": 0.3604766250355169
+    },
+    {
+      "case": "unicode_multi",
+      "request": {
+        "model": "clairic",
+        "state": "🙂 Áda Vale uses ada@example.test and backup@example.test.",
+        "fields": {
+          "account_number": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Account identifiers, including bank and credit card numbers."
+          },
+          "private_address": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private physical or mailing address."
+          },
+          "private_email": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private email address."
+          },
+          "private_person": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private person's name or identifying personal reference."
+          },
+          "private_phone": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A person's private telephone number."
+          },
+          "private_url": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private or person-linked URL."
+          },
+          "private_date": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. A private date associated with an individual."
+          },
+          "secret": {
+            "type": "list",
+            "items": "text",
+            "instructions": "Extract every matching value copied exactly from the source. Passwords, API keys, authentication tokens, and other secrets."
+          }
+        }
+      },
+      "http_status": 200,
+      "response": {
+        "result": {
+          "model": "clairic",
+          "answers": {
+            "account_number": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.3010754467420532
+            },
+            "private_address": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9130610116021881
+            },
+            "private_email": {
+              "type": "list",
+              "value": [
+                "ada@example.test",
+                "backup@example.test"
+              ],
+              "spans": [
+                [
+                  17,
+                  33
+                ],
+                [
+                  38,
+                  57
+                ]
+              ],
+              "confidence": 0.6623860018450164
+            },
+            "private_person": {
+              "type": "list",
+              "value": [
+                "Áda Vale"
+              ],
+              "spans": [
+                [
+                  2,
+                  11
+                ]
+              ],
+              "confidence": 0.7987846464859796
+            },
+            "private_phone": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9978873934522902
+            },
+            "private_url": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.0819035843262024
+            },
+            "private_date": {
+              "type": "list",
+              "value": [],
+              "spans": [],
+              "confidence": 0.9975043635941995
+            },
+            "secret": {
+              "type": "list",
+              "value": [
+                "backup@example.test"
+              ],
+              "spans": [
+                [
+                  38,
+                  57
+                ]
+              ],
+              "confidence": 0.12085988048741722
+            }
+          },
+          "truncated": false,
+          "usage": {
+            "state_tokens": 13,
+            "image_tokens": 0,
+            "schema_tokens": 556,
+            "input_tokens": 569,
+            "output_tokens": 0,
+            "passes": 1
+          }
+        },
+        "success": true,
+        "errors": [],
+        "messages": []
+      },
+      "latency_seconds": 0.2007377080153674
+    }
+  ],
+  "content_source": "authored synthetic text only",
+  "cost_status": "estimated from reported input tokens; free allocation not applied",
+  "price_usd_per_million_input_tokens": 0.1,
+  "attempts": 3,
+  "estimated_total_usd": 0.0001698
+}

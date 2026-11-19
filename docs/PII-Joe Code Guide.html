@@ -219,7 +219,7 @@ button:disabled { opacity: 0.45; cursor: default; }
     <tr><td><code>detectors/extraction.py</code></td><td>The Detector for Clairic. It cuts long text into windows.</td></tr>
     <tr><td><code>backends/base.py</code></td><td>The rules that every backend must obey, and the error types.</td></tr>
     <tr><td><code>backends/jev.py</code></td><td>Sends questions to Jev through the OpenRouter service.</td></tr>
-    <tr><td><code>backends/clairic.py</code></td><td>Sends text to Clairic through the Cloudflare service.</td></tr>
+    <tr><td><code>backends/clairic.py</code></td><td>Sends text to Clairic through OpenRouter.</td></tr>
     <tr><td><code>evaluation/</code></td><td>Loads the test documents, calculates the scores, and controls the cost of test runs.</td></tr>
   </tbody>
 </table></div>
@@ -286,7 +286,7 @@ class Span:
   <li><code>"exact"</code>: the span is the PII value and nothing more, for example <code>Ada</code>. Clairic gives exact spans.</li>
   <li><code>"enclosing"</code>: the span contains PII, but it can also contain other words, for example <code>Ada Lovelace about</code>. Jev gives enclosing spans.</li>
 </ul>
-<p>The <code>provenance</code> field records the source of the probability. This is important because the two models give different types of numbers. Jev gives one probability for each span. Clairic gives one confidence for a full category, and all items in that category get the same number. The code records this difference with <code>source="field_confidence"</code>, so a report cannot mix the two types of numbers.</p>
+<p>The <code>provenance</code> field records the source of the probability. This is important because the two models give different types of numbers. Jev gives one probability for each span. Clairic gives one confidence for each item it extracts. The code records this with <code>source="item_confidence"</code>, so a report cannot mix the two types of numbers.</p>
 <p>When Python makes a <code>Span</code>, the method <code>__post_init__</code> examines the values. If <code>start</code> is not less than <code>end</code>, or if the probability is not in the range 0 to 1, Python stops with an error. Thus, a bad span cannot go into the system.</p>
 <p>A <code>Detection</code> holds the original text, all spans, and the costs:</p>
 <pre><code>@dataclass(frozen=True)
@@ -337,22 +337,21 @@ class Detection:
   }
 }</code></pre>
 <h3>The answer</h3>
-<p>Clairic returns the values, their positions, and one confidence number for each field:</p>
+<p>Clairic returns the values, their positions, and one confidence number for each value:</p>
 <pre><code>"private_person": {
   "type": "list",
   "value": ["Ada"],
   "spans": [[8, 11]],
-  "confidence": 0.82
+  "confidences": [0.82]
 }</code></pre>
 <h3>How the code examines the answer</h3>
 <p>The function <code>normalize_response()</code> does not trust the answer. It examines each part:</p>
 <ol>
-  <li>The answer must say <code>success: true</code> and must have a <code>truncated</code> value. "Truncated" means that the server stopped before the end.</li>
+  <li>The answer must not have an <code>error</code> and must have a <code>truncated</code> value. "Truncated" means that the server stopped before the end.</li>
   <li>The answer must have one field for each category in the policy, and no other fields.</li>
-  <li>For each position <code>[start, end]</code>, the text <code>text[start:end]</code> must be equal to one of the returned values. If it is not equal, the code stops with an error.</li>
-  <li>Each returned value must have one or more positions. The code does not search the text for a value without a position.</li>
+  <li>The lists <code>value</code>, <code>spans</code> and <code>confidences</code> must have the same length. For each value, the text at its position, <code>text[start:end]</code>, must be equal to the value. If it is not equal, or the position is missing, the code stops with an error. The code does not search the text for a value without a position.</li>
 </ol>
-<p>Each item gets the field confidence as its probability, with the provenance <code>field_confidence</code>. The cost is an estimate: the number of input tokens multiplied by $0.10 for each million tokens. A token is a small piece of text, approximately one short word.</p>
+<p>Each item gets its own confidence as its probability, with the provenance <code>item_confidence</code>. The cost is the amount that OpenRouter reports for the request.</p>
 <h3>Windows for long text</h3>
 <p>A server cannot read a text of unlimited length. The Detector cuts long text into windows of 4000 characters. Each window overlaps the previous window by 512 characters. The overlap helps when a name is at the edge of a window.</p>
 <pre><code>def _windows(length, size, overlap):

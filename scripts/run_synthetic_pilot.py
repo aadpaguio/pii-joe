@@ -71,11 +71,10 @@ async def run(args):
         "decision_config": asdict(decision_config),
         "extraction_config": asdict(extraction_config),
         "decision_model": "typesafe/jev-1.13",
-        "extraction_model": "@cf/cloudflare/clairic",
+        "extraction_model": "cloudflare/clairic",
         "endpoints": {
             "decision": "https://openrouter.ai/api/alpha/decisions",
-            "extraction": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/run/"
-            "@cf/cloudflare/clairic",
+            "extraction": "https://openrouter.ai/api/alpha/extractions",
         },
         "thresholds": [i / 10 for i in range(11)],
         "propagate": True,
@@ -89,7 +88,7 @@ async def run(args):
         "run_order": "document order, decision then extraction; documents sequential",
         "seed": None,
         "retries": 0,
-        "cost_semantics": "OpenRouter reported USD; Clairic estimated at 0.10 USD/M input tokens; "
+        "cost_semantics": "OpenRouter reported USD for Jev and Clairic; "
         "combined observed-cost stop is not a provider-enforced cap",
         "latency_semantics": "original uncached end-to-end samples including client setup/network; "
         "resume replays stored accuracy without new latency measurements",

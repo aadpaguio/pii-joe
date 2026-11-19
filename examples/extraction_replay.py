@@ -12,7 +12,7 @@ record = json.loads(fixture.read_text())["records"][1]
 
 
 class ReplayBackend:
-    capabilities = BackendCapabilities("clairic-fixture-replay", False, "field_confidence")
+    capabilities = BackendCapabilities("clairic-fixture-replay", False, "item_confidence")
 
     async def extract(self, text: str, policy: Policy) -> ExtractionResult:
         if text != record["request"]["state"]:
