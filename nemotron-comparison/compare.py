@@ -1,8 +1,9 @@
-"""Small Nemotron-PII comparison: pii-joe (Jev, Clairic) vs Presidio vs a prompted LLM.
+"""Small PII comparison: decision models, extraction models, Presidio and a prompted LLM.
 
 All tools are scored by pii_joe.evaluation.metrics.character_counts on the same
 Documents, the same Nemotron->Category mapping, and the same custom policy.
 Usage: python nemotron-comparison/compare.py data/nemotron_test_400.parquet [limit=3]
+       python nemotron-comparison/compare.py data/lexsi_no_pii_400.parquet [limit=3]
 See nemotron-comparison/README.md.
 """
 
@@ -29,7 +30,7 @@ from pii_joe import (
     ExtractionDetector,
     Policy,
 )
-from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend, ClefDecisionBackend
+from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend
 
 from pii_joe.evaluation.datasets import Document, GoldSpan
 from pii_joe.evaluation.metrics import character_counts, intersection_size
@@ -73,9 +74,7 @@ POLICY = Policy(
 )
 CATEGORIES = [c.name for c in POLICY.categories]
 THRESHOLD = 0.5
-# Clairic's score is one shared field confidence, not a per-span probability (ADR 0004),
-# so a 0.5 cutoff drops correct spans. Count every span it returns.
-THRESHOLDS = {"clairic": 0.0}
+THRESHOLDS: dict[str, float] = {}
 
 
 def subtract(intervals, cut):
@@ -97,18 +96,19 @@ def subtract(intervals, cut):
 
 def to_document(row):
     text = row["text"]
+    uid = row.get("uid", row.get("id"))
     raw = ast.literal_eval(row["spans"]) if isinstance(row["spans"], str) else row["spans"]
     gold, excluded = [], []
     for s in raw:
         a, b = int(s["start"]), int(s["end"])
         if not (0 <= a < b <= len(text)) or text[a:b].lower() != str(s["text"]).lower():
-            raise ValueError(f"bad gold span in {row['uid']}")
+            raise ValueError(f"bad gold span in {uid}")
         category = MAPPING.get(s["label"])
         (gold if category else excluded).append((a, b, category))
     gold_iv = [(a, b) for a, b, _ in gold]
     excl = subtract([(a, b) for a, b, _ in excluded], gold_iv)
     return Document(
-        row["uid"],
+        str(uid),
         text,
         tuple(GoldSpan(a, b, c) for a, b, c in gold),
         tuple(excl),
@@ -153,13 +153,38 @@ async def run_clairic(doc):
 
 clef_budget = Budget(max_calls=800, stop_after_usd=0.10)
 clef = DecisionDetector(
-    BudgetedDecision(ClefDecisionBackend(allow_offsite=True), clef_budget),
+    BudgetedDecision(
+        OpenRouterDecisionBackend(model="cloudflare/clef", allow_offsite=True), clef_budget
+    ),
     allow_offsite=True,
     config=DecisionConfig(concurrency=4, max_calls=400),
 )
 
 async def run_clef(doc):
     return await clef.adetect(doc.text, POLICY, propagate=True)
+
+
+# Other OpenRouter extraction models, through the same backend as Clairic.
+EXTRA_EXTRACTORS = {
+    "liquid": "liquid/d1.2",
+    "liquid-ultra": "liquid/d1.2-ultra",
+    "pplx": "perplexity/pplx-decider-v1.3:free",
+    "pplx-flash": "perplexity/pplx-decider-flash-v1.3:free",
+}
+extra_budgets = {name: Budget(max_calls=800, stop_after_usd=0.10) for name in EXTRA_EXTRACTORS}
+
+
+def make_extractor(name, model):
+    detector = ExtractionDetector(
+        BudgetedExtraction(ClairicBackend(model=model, allow_offsite=True), extra_budgets[name]),
+        allow_offsite=True,
+        config=ExtractionConfig(max_calls=16),
+    )
+
+    async def run(doc):
+        return await detector.adetect(doc.text, POLICY, propagate=True)
+
+    return run
 
 
 # ---------------- Presidio ----------------
@@ -290,7 +315,7 @@ def load_rows(path, limit):
 
 async def main(sample_path, limit):
     docs = [to_document(r) for r in load_rows(sample_path, limit)]
-    budgets = {"pii-joe": budget, "clairic": clairic_budget, "clef": clef_budget}
+    budgets = {"pii-joe": budget, "clairic": clairic_budget, "clef": clef_budget, **extra_budgets}
     for b in budgets.values():
         b.max_calls, b.stop_after_usd = PER_DOC_CALLS * len(docs), PER_DOC_USD * len(docs)
     print(f"Budget per tool: {PER_DOC_CALLS * len(docs)} requests, ${PER_DOC_USD * len(docs):.2f}")
@@ -298,6 +323,7 @@ async def main(sample_path, limit):
         "pii-joe": run_piijoe,
         "clairic": run_clairic,
         "clef": run_clef,
+        **{name: make_extractor(name, model) for name, model in EXTRA_EXTRACTORS.items()},
         "presidio": run_presidio,
         "llm": run_llm,
     }
@@ -309,8 +335,10 @@ async def main(sample_path, limit):
                 det = await fn(doc) if asyncio.iscoroutinefunction(fn) else fn(doc)
                 c = character_counts(doc, det, THRESHOLDS.get(name, THRESHOLD))
                 results[name][doc.id] = c
+                recall = c.metrics()["character_recall"]
+                recall = "n/a" if recall is None else f"{recall:.2f}"  # no gold PII
                 print(
-                    f"{doc.id[:8]} {name:9s} recall={c.metrics()['character_recall']:.2f} "
+                    f"{doc.id[:8]} {name:12s} recall={recall} "
                     f"over={c.metrics()['over_redaction']:.3f} spans={len(det.spans)} "
                     f"calls={det.calls} {det.latency_seconds:.1f}s",
                     flush=True,
@@ -318,7 +346,7 @@ async def main(sample_path, limit):
             except Exception as e:
                 results[name][doc.id] = None
                 print(
-                    f"{doc.id[:8]} {name:9s} FAILED after "
+                    f"{doc.id[:8]} {name:12s} FAILED after "
                     f"{time.perf_counter() - tick:.1f}s: {type(e).__name__}: {str(e)[:150]}",
                     flush=True,
                 )
@@ -328,20 +356,27 @@ async def main(sample_path, limit):
     for name, b in budgets.items():
         print(f"{name} spend: ${b.observed_usd:.5f} over {b.attempts} requests; stopped={b.stopped}")
     print(
-        f"Paired documents (every tool succeeded): {len(paired)}/{len(docs)}; threshold "
-        f"{THRESHOLD}, Clairic {THRESHOLDS['clairic']}"
+        f"Paired documents (every tool succeeded): {len(paired)}/{len(docs)}; threshold {THRESHOLD}"
     )
-    for name in methods:
-        counts = [results[name][i] for i in paired]
-        gold = sum(c.gold for c in counts)
-        tp = sum(c.true_redacted for c in counts)
-        non = sum(c.non_pii for c in counts)
-        fp = sum(c.excess_redacted for c in counts)
-        fails = sum(v is None for v in results[name].values())
-        print(
-            f"  {name:9s} char recall={tp / gold if gold else float('nan'):.3f} "
-            f"over-redaction={fp / non if non else float('nan'):.4f} failures={fails}"
-        )
+    for title, ids in (("paired documents", paired), ("documents each tool finished", None)):
+        print(f"Over the {title}:")
+        for name in methods:
+            chosen = ids if ids is not None else results[name]
+            report(name, [results[name][i] for i in chosen if results[name][i]], results)
+
+
+def report(name, counts, results):
+    gold = sum(c.gold for c in counts)
+    tp = sum(c.true_redacted for c in counts)
+    non = sum(c.non_pii for c in counts)
+    fp = sum(c.excess_redacted for c in counts)
+    flagged = sum(c.excess_redacted > 0 for c in counts)
+    fails = sum(v is None for v in results[name].values())
+    print(
+        f"  {name:12s} docs={len(counts)} char recall={tp / gold if gold else float('nan'):.3f} "
+        f"over-redaction={fp / non if non else float('nan'):.4f} "
+        f"docs with false positives={flagged} failures={fails}"
+    )
 
 
 def _self_check():
