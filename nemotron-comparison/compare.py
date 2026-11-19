@@ -124,7 +124,7 @@ def span(a, b, category, p, source):
 # ---------------- pii-joe decision ----------------
 # One budget per tool, so one tool's failure cannot stop the others. main() sizes the caps.
 # A 3-document run used ~90 Jev calls and ~57 Clef calls (~$0.007) per document.
-PER_DOC_CALLS, PER_DOC_USD = 200, 0.02
+PER_DOC_CALLS, PER_DOC_USD = 400, 0.05
 budget = Budget(max_calls=800, stop_after_usd=0.10)
 clairic_budget = Budget(max_calls=800, stop_after_usd=0.10)
 decision = DecisionDetector(
@@ -331,6 +331,10 @@ async def main(sample_path, limit):
     for doc in docs:
         for name, fn in methods.items():
             tick = time.perf_counter()
+            tool_budget = budgets.get(name)
+            if tool_budget:
+                # A failure stops a tool for its document only; reserve() still enforces caps.
+                tool_budget.stopped = None
             try:
                 det = await fn(doc) if asyncio.iscoroutinefunction(fn) else fn(doc)
                 c = character_counts(doc, det, THRESHOLDS.get(name, THRESHOLD))
@@ -347,7 +351,9 @@ async def main(sample_path, limit):
                 results[name][doc.id] = None
                 print(
                     f"{doc.id[:8]} {name:12s} FAILED after "
-                    f"{time.perf_counter() - tick:.1f}s: {type(e).__name__}: {str(e)[:150]}",
+                    f"{time.perf_counter() - tick:.1f}s: {type(e).__name__}: {str(e)[:150]}"
+                    + (f" [budget: {tool_budget.stopped}]" if tool_budget and tool_budget.stopped
+                       else ""),
                     flush=True,
                 )
                 traceback.print_exc()
