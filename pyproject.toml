@@ -19,11 +19,14 @@ dependencies = [
 [project.optional-dependencies]
 openrouter = [
     "httpx==0.28.1",
+    "certifi>=2026.10.19",
 ]
 clairic = [
     "httpx==0.28.1",
+    "certifi>=2026.10.19",
 ]
 notebook = [
+    "certifi>=2026.10.19",
     "ipykernel==6.29.5",
     "ipywidgets==8.1.7",
     "jupyterlab==4.4.3",
@@ -55,3 +58,6 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.12"
 strict = true
 files = ["src"]
+
+[tool.uv]
+required-version = ">=0.13.4"

@@ -13,6 +13,26 @@ models:
     timeout_seconds: 30
     retries: 0
     probe_fixture: tests/fixtures/openrouter/jev-1.13-probe.json
+  # Lineup chosen in docs/adr/0005-decision-model-lineup.md; same endpoint and backend as Jev.
+  # Each saw one authored synthetic request on 2026-10-31; no fixtures saved.
+  decision_lineup:
+    checked_on: '2026-10-31'
+    status: live_probed_single_request
+    endpoint: 'https://openrouter.ai/api/alpha/decisions'
+    probability_source: noul_and_choice_probabilities
+    baseline: 'typesafe/jev-1.13'
+    alternatives:
+      - model_id: 'liquid/d1.1'
+        returned_model_id: 'liquid/d1.1-20261027'
+      - model_id: 'liquid/d1-ultra'
+        returned_model_id: 'liquid/d1-ultra-20261015'
+      - model_id: 'perplexity/pplx-decider-flash-v1.2'
+        returned_model_id: 'perplexity/pplx-decider-flash-v1.2-20261016'
+      - model_id: 'openai/gpt-6-luna-decisions'
+        returned_model_id: 'openai/gpt-6-luna-decisions-20261006'
+    optional:
+      - model_id: 'typesafe/jev-1.14'
+        returned_model_id: 'typesafe/jev-1.14-20261014'
   jev_direct:
     status: source_inspected_only
     inspected_sdk: 'typesafe-sdk==0.7.5'

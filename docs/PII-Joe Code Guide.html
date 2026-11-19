@@ -1,0 +1,777 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PII-Joe Code Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a sticky contents rail beside one reading column; the column follows the path of one text through the library. */
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #18212b;
+  --muted: #56636f;
+  --line: #d7dee5;
+  --code-bg: #eef2f6;
+  --accent: #1f4fd1;
+  --pii: #c8322b;
+  --pii-soft: rgba(200, 50, 43, 0.14);
+  --ok: #1d7a4a;
+  --ok-soft: rgba(29, 122, 74, 0.13);
+  --warn: #9a6400;
+  --warn-soft: rgba(154, 100, 0, 0.13);
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161c; --surface: #18202a; --ink: #e5eaef; --muted: #9aa7b3; --line: #2b3643;
+    --code-bg: #1d2733; --accent: #7fa2ff; --pii: #ff7a6e; --pii-soft: rgba(255, 122, 110, 0.18);
+    --ok: #5fd39a; --ok-soft: rgba(95, 211, 154, 0.15); --warn: #f0b54a; --warn-soft: rgba(240, 181, 74, 0.15);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161c; --surface: #18202a; --ink: #e5eaef; --muted: #9aa7b3; --line: #2b3643;
+  --code-bg: #1d2733; --accent: #7fa2ff; --pii: #ff7a6e; --pii-soft: rgba(255, 122, 110, 0.18);
+  --ok: #5fd39a; --ok-soft: rgba(95, 211, 154, 0.15); --warn: #f0b54a; --warn-soft: rgba(240, 181, 74, 0.15);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; padding-top: 40px; font-size: 14px; }
+nav.toc p { font-family: var(--font-display); font-weight: 600; margin: 0 0 8px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+nav.toc li { counter-increment: toc; }
+nav.toc a { display: block; padding: 4px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+nav.toc a::before { content: counter(toc) ". "; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--code-bg); outline: none; }
+main { min-width: 0; padding-top: 40px; }
+header.hero { padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--accent); margin: 0 0 8px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 6vw, 54px); line-height: 1.05; margin: 0 0 16px; text-wrap: balance; letter-spacing: -0.01em; }
+h1 .bar { background: var(--ink); color: var(--bg); padding: 0 0.15em; border-radius: 3px; }
+h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(25px, 3.6vw, 32px); line-height: 1.15; margin: 56px 0 12px; text-wrap: balance; scroll-margin-top: 24px; }
+h2 .n { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 10px; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin: 32px 0 8px; }
+p, ul, ol { max-width: 68ch; }
+p { margin: 0 0 14px; }
+ul, ol { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+.lede { font-size: 19px; color: var(--muted); max-width: 62ch; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { font-family: var(--font-mono); font-size: 13.5px; line-height: 1.55; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 16px; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.file { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 0 0 4px; }
+.c { color: var(--muted); }
+.note { border-left: 3px solid var(--accent); padding: 8px 0 8px 14px; margin: 0 0 16px; max-width: 68ch; }
+.note.warn { border-color: var(--warn); }
+.note strong { font-family: var(--font-display); }
+dl.terms { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; max-width: 76ch; margin: 0 0 16px; }
+dl.terms dt { font-weight: 700; }
+dl.terms dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.tablebox { overflow-x: auto; margin: 0 0 16px; max-width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--muted); }
+td code { white-space: nowrap; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 0 0 20px; }
+.panel h4 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.panel .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+/* Flow diagram */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 16px; }
+.flow .box { flex: 1 1 140px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.flow .box b { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); font-family: var(--font-mono); }
+/* Ruler */
+.ruler { display: flex; flex-wrap: wrap; gap: 2px; font-family: var(--font-mono); margin-bottom: 12px; }
+.ruler .cell { display: grid; grid-template-rows: auto auto; text-align: center; min-width: 26px; border-radius: 4px; padding: 4px 2px; background: var(--code-bg); }
+.ruler .cell .ch { font-size: 16px; white-space: pre; }
+.ruler .cell .ix { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ruler .cell.on { background: var(--pii-soft); outline: 1px solid var(--pii); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 12px; font-size: 15px; }
+.controls label { display: flex; gap: 8px; align-items: center; }
+input[type="number"] { width: 64px; font: inherit; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+input[type="range"] { accent-color: var(--accent); width: 200px; max-width: 100%; }
+button { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: default; }
+.out { font-family: var(--font-mono); font-size: 14px; background: var(--code-bg); border-radius: 6px; padding: 10px 12px; overflow-wrap: anywhere; }
+/* Bisection */
+.wave { border-top: 1px dashed var(--line); padding: 10px 0; }
+.wave:first-child { border-top: 0; }
+.wave .label { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.chunks { display: flex; flex-wrap: wrap; gap: 8px; }
+.chunk { border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; font-size: 14px; min-width: 0; max-width: 100%; background: var(--surface); }
+.chunk .t { font-family: var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chunk .m { font-size: 12.5px; margin-top: 3px; }
+.chunk.split { border-color: var(--warn); background: var(--warn-soft); }
+.chunk.prune { color: var(--muted); }
+.chunk.leaf { border-color: var(--pii); background: var(--pii-soft); }
+.chunk.none { border-color: var(--line); }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; padding: 0 6px; border-radius: 10px; border: 1px solid currentColor; }
+.tag.split { color: var(--warn); } .tag.prune { color: var(--muted); } .tag.leaf { color: var(--pii); } .tag.ok { color: var(--ok); }
+/* Redaction demo */
+.marked { font-family: var(--font-mono); font-size: 15px; line-height: 1.9; background: var(--code-bg); border-radius: 6px; padding: 10px 12px; overflow-wrap: anywhere; }
+.marked mark { background: var(--pii-soft); color: inherit; border-bottom: 2px solid var(--pii); border-radius: 2px; padding: 1px 0; }
+.marked mark.off { background: transparent; border-bottom: 2px dotted var(--muted); }
+.spanlist { display: grid; gap: 4px; font-size: 14px; margin: 10px 0; }
+.spanlist div { display: flex; flex-wrap: wrap; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+.spanlist .in { color: var(--pii); font-weight: 700; } .spanlist .outv { color: var(--muted); }
+.lookup { font-family: var(--font-mono); font-size: 13.5px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.grid2 > div { min-width: 0; }
+.small { font-size: 14px; color: var(--muted); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav.toc { position: static; padding-top: 24px; }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  dl.terms dd { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#what">What PII-Joe does</a></li>
+    <li><a href="#words">Words you need</a></li>
+    <li><a href="#map">The map of the code</a></li>
+    <li><a href="#policy">The policy</a></li>
+    <li><a href="#span">Spans and positions</a></li>
+    <li><a href="#detector">The Detector contract</a></li>
+    <li><a href="#extraction">Clairic: one pass</a></li>
+    <li><a href="#decision">Jev: bisection</a></li>
+    <li><a href="#propagate">Propagation</a></li>
+    <li><a href="#redact">Redact and restore</a></li>
+    <li><a href="#safety">Safety rules</a></li>
+    <li><a href="#eval">Evaluation</a></li>
+    <li><a href="#run">Run the code</a></li>
+    <li><a href="#order">Where to start</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">pii-joe / src/pii_joe</p>
+  <h1>How PII-Joe finds and hides <span class="bar">personal data</span></h1>
+  <p class="lede">This guide follows one text through the library, file by file. It does not assume that you know Python async code, these models, or this project. Each new word has a definition before we use it.</p>
+</header>
+
+<h2 id="what"><span class="n">1</span>What PII-Joe does</h2>
+<p>PII-Joe is a Python library. A developer adds the library to an application. The application gives text to PII-Joe. PII-Joe finds the personal data in the text and replaces it.</p>
+<p>Here is an example. The input text is this:</p>
+<pre><code>Contact Ada at ada@example.test.</code></pre>
+<p>PII-Joe finds two items: the name <code>Ada</code> and the email address. Then it replaces them:</p>
+<pre><code>Contact &lt;PRIVATE_PERSON_1&gt; at &lt;PRIVATE_EMAIL_2&gt;.</code></pre>
+<p>The application can send this new text to a chatbot, for example GPT or Claude. The chatbot does not see the real name. When the chatbot replies with <code>&lt;PRIVATE_PERSON_1&gt;</code>, PII-Joe puts <code>Ada</code> back in the reply.</p>
+<p>The work has three steps. The rest of this guide explains each step in the code.</p>
+<ol>
+  <li><strong>Detect.</strong> Find the personal data and record its position.</li>
+  <li><strong>Redact.</strong> Replace the data above a confidence limit.</li>
+  <li><strong>Restore.</strong> Put the real values back into a reply.</li>
+</ol>
+
+<h2 id="words"><span class="n">2</span>Words you need</h2>
+<p>The code and this guide use these words. The project file <code>GLOSSARY.md</code> has the official definitions.</p>
+<dl class="terms">
+  <dt>PII</dt><dd>Personally identifiable information. Data that can identify a person, for example a name, an email address, or a phone number.</dd>
+  <dt>Model</dt><dd>A program on a server that reads text and answers a question about it. PII-Joe uses two models: Jev and Clairic.</dd>
+  <dt>Decision model</dt><dd>A model that answers a question with a probability, but cannot point to a position in the text. Jev is a decision model.</dd>
+  <dt>Extraction model</dt><dd>A model that returns values from the text and their positions. Clairic is an extraction model.</dd>
+  <dt>Probability</dt><dd>A number from 0 to 1. The number 0.82 means that the model is 82% sure.</dd>
+  <dt>Category</dt><dd>One type of PII, for example <code>private_person</code> or <code>private_email</code>. Each category has a name and a description in plain English.</dd>
+  <dt>Policy</dt><dd>The list of categories that PII-Joe must find.</dd>
+  <dt>Offset</dt><dd>The position of one character in the text. The first character has offset 0.</dd>
+  <dt>Span</dt><dd>One found item: a start offset, an end offset, a category, and a probability.</dd>
+  <dt>Detection</dt><dd>The full result of the detect step: all spans plus the time, the cost, and the number of model requests.</dd>
+  <dt>Request</dt><dd>One message that PII-Joe sends to a model server over the internet, and the answer that comes back.</dd>
+  <dt>Placeholder</dt><dd>A word that replaces one PII value, for example <code>&lt;PRIVATE_PERSON_1&gt;</code>.</dd>
+  <dt>Offsite</dt><dd>The text leaves your computer and goes to a server of a different company.</dd>
+  <dt>Backend</dt><dd>The part of the code that talks to one model server. It builds the request and reads the answer.</dd>
+  <dt>Detector</dt><dd>The part of the code that finds PII with one type of model. It uses a backend.</dd>
+</dl>
+
+<h2 id="map"><span class="n">3</span>The map of the code</h2>
+<p>All library code is in the folder <code>src/pii_joe/</code>. Each file has one job.</p>
+<div class="tablebox"><table>
+  <thead><tr><th>File</th><th>Job</th></tr></thead>
+  <tbody>
+    <tr><td><code>__init__.py</code></td><td>Lists the names that a user can import, for example <code>redact</code> and <code>DecisionDetector</code>.</td></tr>
+    <tr><td><code>policy.py</code></td><td>Defines <code>Category</code> and <code>Policy</code>, and the default list of eight categories.</td></tr>
+    <tr><td><code>types.py</code></td><td>Defines the data records: <code>Span</code>, <code>Detection</code>, <code>Cost</code>, <code>RequestRecord</code>.</td></tr>
+    <tr><td><code>offsets.py</code></td><td>Hides found PII before PII-Joe sends text again, and converts positions between the two texts.</td></tr>
+    <tr><td><code>propagation.py</code></td><td>Marks other copies of a found value in the same text.</td></tr>
+    <tr><td><code>redaction.py</code></td><td>The <code>redact()</code> and <code>restore()</code> functions.</td></tr>
+    <tr><td><code>detectors/base.py</code></td><td>The rules that every Detector must obey.</td></tr>
+    <tr><td><code>detectors/decision.py</code></td><td>The Detector for Jev. It does the bisection search.</td></tr>
+    <tr><td><code>detectors/extraction.py</code></td><td>The Detector for Clairic. It cuts long text into windows.</td></tr>
+    <tr><td><code>backends/base.py</code></td><td>The rules that every backend must obey, and the error types.</td></tr>
+    <tr><td><code>backends/jev.py</code></td><td>Sends questions to Jev through the OpenRouter service.</td></tr>
+    <tr><td><code>backends/clairic.py</code></td><td>Sends text to Clairic through the Cloudflare service.</td></tr>
+    <tr><td><code>evaluation/</code></td><td>Loads the test documents, calculates the scores, and controls the cost of test runs.</td></tr>
+  </tbody>
+</table></div>
+<p>The data moves through the files in this sequence:</p>
+<div class="flow" role="img" aria-label="Text and Policy go to a Detector. The Detector uses a backend and returns a Detection. redact turns the Detection into a Redaction. restore uses the Redaction on a reply.">
+  <div class="box"><b>text + Policy</b>Your input.</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="box"><b>Detector</b>Asks the model with a backend.</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="box"><b>Detection</b>All spans and costs.</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="box"><b>redact()</b>Gives a <code>Redaction</code>.</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="box"><b>restore()</b>Real values go back.</div>
+</div>
+<p>This is the full use of the library in a program:</p>
+<pre><code>from pii_joe import DecisionDetector, ExtractionDetector, Policy, redact, restore
+
+detector = ExtractionDetector(backend="clairic", allow_offsite=True)
+detection = detector.detect(text, Policy.default())
+redaction = redact(detection, threshold=0.5, mode="placeholder")
+
+# Send redaction.text to the chatbot. Then:
+original_reply = restore(chatbot_reply, redaction)</code></pre>
+
+<h2 id="policy"><span class="n">4</span>The policy</h2>
+<p class="file">src/pii_joe/policy.py</p>
+<p>A <code>Category</code> has two fields: a <code>name</code> and a <code>description</code>. The name must start with a lowercase letter and have only lowercase letters, digits, and underscores. The description is plain English. The models read the description, so the words in the description change the results.</p>
+<pre><code>@dataclass(frozen=True)
+class Category:
+    name: str
+    description: str</code></pre>
+<p>The word <code>@dataclass</code> tells Python to make a simple record type. The words <code>frozen=True</code> mean that nobody can change the record after Python makes it. Most records in PII-Joe are frozen. Thus, one part of the code cannot change data that a different part uses.</p>
+<p>A <code>Policy</code> is a list of categories. Two categories cannot have the same name. <code>Policy.default()</code> gives eight categories. The names come from the OpenAI Privacy Filter model, so the comparison between models is fair:</p>
+<p><code>account_number</code>, <code>private_address</code>, <code>private_email</code>, <code>private_person</code>, <code>private_phone</code>, <code>private_url</code>, <code>private_date</code>, <code>secret</code>.</p>
+<p>The default policy has two versions. Version <code>v1</code> has one short line for each category. Version <code>v2</code> also says that a part of a value counts, for example only the city of an address, and gives an example. The code uses <code>v1</code> when you do not give a version. A test showed that <code>v2</code> helps Jev but lowers the scores of Clairic, so the shared default stays <code>v1</code>.</p>
+<pre><code>Policy.default()               <span class="c"># version v1, the shared default</span>
+Policy.default(version="v2")   <span class="c"># the longer wording</span></code></pre>
+
+<h2 id="span"><span class="n">5</span>Spans and positions</h2>
+<p class="file">src/pii_joe/types.py</p>
+<p>A span records where one PII item is in the text. It uses two offsets: <code>start</code> and <code>end</code>. The <code>start</code> offset is the first character of the item. The <code>end</code> offset is one position after the last character. Python uses this rule in all text slices: <code>text[start:end]</code>.</p>
+<div class="panel">
+  <h4>Try the offsets</h4>
+  <p class="sub">Change the start and end values. The highlighted characters are <code>text[start:end]</code>.</p>
+  <div class="controls">
+    <label for="r-start">start <input id="r-start" type="number" min="0" max="11" value="8"></label>
+    <label for="r-end">end <input id="r-end" type="number" min="1" max="12" value="11"></label>
+  </div>
+  <div class="ruler" id="ruler" aria-live="polite"></div>
+  <div class="out" id="ruler-out"></div>
+</div>
+<p>Each span has six fields:</p>
+<pre><code>@dataclass(frozen=True)
+class Span:
+    start: int                 <span class="c"># first character</span>
+    end: int                   <span class="c"># one after the last character</span>
+    category: str              <span class="c"># for example "private_person"</span>
+    probability: float         <span class="c"># from 0 to 1</span>
+    precision: Precision       <span class="c"># "exact" or "enclosing"</span>
+    provenance: ScoreProvenance  <span class="c"># where the probability came from</span></code></pre>
+<p>The <code>precision</code> field has two values:</p>
+<ul>
+  <li><code>"exact"</code>: the span is the PII value and nothing more, for example <code>Ada</code>. Clairic gives exact spans.</li>
+  <li><code>"enclosing"</code>: the span contains PII, but it can also contain other words, for example <code>Ada Lovelace about</code>. Jev gives enclosing spans.</li>
+</ul>
+<p>The <code>provenance</code> field records the source of the probability. This is important because the two models give different types of numbers. Jev gives one probability for each span. Clairic gives one confidence for a full category, and all items in that category get the same number. The code records this difference with <code>source="field_confidence"</code>, so a report cannot mix the two types of numbers.</p>
+<p>When Python makes a <code>Span</code>, the method <code>__post_init__</code> examines the values. If <code>start</code> is not less than <code>end</code>, or if the probability is not in the range 0 to 1, Python stops with an error. Thus, a bad span cannot go into the system.</p>
+<p>A <code>Detection</code> holds the original text, all spans, and the costs:</p>
+<pre><code>@dataclass(frozen=True)
+class Detection:
+    text: str                  <span class="c"># the original text</span>
+    spans: tuple[Span, ...]    <span class="c"># all found spans</span>
+    latency_seconds: float     <span class="c"># total time</span>
+    cost: Cost                 <span class="c"># money, if known</span>
+    calls: int                 <span class="c"># number of model requests</span>
+    offsite: bool              <span class="c"># True if text left the computer</span>
+    requests: tuple[RequestRecord, ...]  <span class="c"># one record for each request</span>
+    ...</code></pre>
+<p>A <code>RequestRecord</code> describes one request, but it does not contain the text. It records which parts of the original text the request sent, the answer, the time, and the cost. The evaluation code uses these records to count how many times each PII character left the computer.</p>
+
+<h2 id="detector"><span class="n">6</span>The Detector contract</h2>
+<p class="file">src/pii_joe/detectors/base.py</p>
+<p>A contract is a set of rules that a class must obey. Every Detector must have a method <code>adetect(text, policy)</code> that returns a <code>Detection</code>. Thus, the evaluation code can use Jev, Clairic, and future models in the same way.</p>
+<pre><code>class Detector(ABC):
+    @abstractmethod
+    async def adetect(self, text, policy, *, propagate=True) -&gt; Detection: ...
+
+    def detect(self, text, policy, *, propagate=True) -&gt; Detection:
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return asyncio.run(self.adetect(text, policy, propagate=propagate))
+        raise RuntimeError("detect() cannot run inside an event loop; await adetect() instead")</code></pre>
+<h3>What "async" means</h3>
+<p>A model request takes approximately 0.3 to 1 second. Most of that time, the program only waits for the server. The word <code>async</code> lets Python send many requests and wait for all of them at the same time. Bisection needs this, because it asks about many parts of the text in each round.</p>
+<p>An async function must start with <code>await</code> inside other async code. Many developers do not write async code. For them, <code>detect()</code> is a normal function. It starts an "event loop" (the Python part that controls async work), runs <code>adetect()</code>, and gives the result.</p>
+<p>If your code is already inside an event loop, for example in a Jupyter notebook, <code>detect()</code> stops with an error message. Use <code>await detector.adetect(...)</code> there.</p>
+
+<h2 id="extraction"><span class="n">7</span>Clairic: one pass</h2>
+<p class="file">src/pii_joe/detectors/extraction.py and src/pii_joe/backends/clairic.py</p>
+<p>Clairic is the easier path, so we start with it. PII-Joe sends the text one time and asks for all categories in the same request.</p>
+<h3>The request</h3>
+<p>The function <code>build_request()</code> makes one "field" for each category. A field is one question for Clairic. The type <code>"list"</code> with items <code>"text"</code> asks Clairic for all matching values, not only one:</p>
+<pre><code>{
+  "model": "clairic",
+  "state": "Contact Ada at ada@example.test.",
+  "fields": {
+    "private_person": {
+      "type": "list", "items": "text",
+      "instructions": "Extract every matching value copied exactly from the source. A private person's name, whole or partial: ..."
+    },
+    "private_email": { ... },
+    ...
+  }
+}</code></pre>
+<h3>The answer</h3>
+<p>Clairic returns the values, their positions, and one confidence number for each field:</p>
+<pre><code>"private_person": {
+  "type": "list",
+  "value": ["Ada"],
+  "spans": [[8, 11]],
+  "confidence": 0.82
+}</code></pre>
+<h3>How the code examines the answer</h3>
+<p>The function <code>normalize_response()</code> does not trust the answer. It examines each part:</p>
+<ol>
+  <li>The answer must say <code>success: true</code> and must have a <code>truncated</code> value. "Truncated" means that the server stopped before the end.</li>
+  <li>The answer must have one field for each category in the policy, and no other fields.</li>
+  <li>For each position <code>[start, end]</code>, the text <code>text[start:end]</code> must be equal to one of the returned values. If it is not equal, the code stops with an error.</li>
+  <li>Each returned value must have one or more positions. The code does not search the text for a value without a position.</li>
+</ol>
+<p>Each item gets the field confidence as its probability, with the provenance <code>field_confidence</code>. The cost is an estimate: the number of input tokens multiplied by $0.10 for each million tokens. A token is a small piece of text, approximately one short word.</p>
+<h3>Windows for long text</h3>
+<p>A server cannot read a text of unlimited length. The Detector cuts long text into windows of 4000 characters. Each window overlaps the previous window by 512 characters. The overlap helps when a name is at the edge of a window.</p>
+<pre><code>def _windows(length, size, overlap):
+    intervals = []
+    start = 0
+    while start &lt; length:
+        end = min(length, start + size)
+        intervals.append((start, end))
+        if end == length:
+            break
+        start = end - overlap
+    return tuple(intervals)</code></pre>
+<p>The Detector sends the windows one after the other, not at the same time. After each window, it hides all found values in the remaining windows. It writes <code>[PII]</code> in place of each found value. Thus, the same name does not leave the computer two times. The file <code>offsets.py</code> keeps a map from the new text back to the original positions, so the final spans still point into the original text.</p>
+<p>If the same span comes from two windows, the function <code>_deduplicate()</code> keeps only one copy, the copy with the higher score.</p>
+
+<h2 id="decision"><span class="n">8</span>Jev: bisection</h2>
+<p class="file">src/pii_joe/detectors/decision.py and src/pii_joe/backends/jev.py</p>
+<p>Jev cannot point to a position. It can only answer a question like "Does this part of the text contain PII?" with a probability. To find the position, PII-Joe asks about a sentence, cuts it in two halves, and asks again about each half. It continues until the part is small. This search is "bisection".</p>
+<h3>The two questions</h3>
+<p>The backend can ask Jev two types of question about one marked part of the text, the "region":</p>
+<ul>
+  <li><strong>Presence</strong> (type <code>noul</code>): "Does the region contain any of these categories?" Jev returns one probability in the field <code>noul</code>. The backend stores it as <code>p_yes</code>.</li>
+  <li><strong>Category</strong> (type <code>choice</code>): "Which category matches best, or none?" Jev returns one probability for each category, and the word <code>none</code> is one of the options.</li>
+</ul>
+<p>Each request sends the full sentence as context. The function <code>build_request()</code> puts the sentence in three parts, so Jev knows which part to judge:</p>
+<pre><code>state = json.dumps({
+    "before": context[:start],
+    "region": context[start:end],
+    "after":  context[end:],
+})</code></pre>
+<p>JSON is a standard text format for data. The code uses JSON here for a safety reason. If the user text contains words that look like an instruction, JSON keeps those words inside a string. The instructions to Jev also say that the state is source text, not instructions.</p>
+<h3>The rules of the search</h3>
+<p>The class <code>DecisionConfig</code> holds the numbers that control the search. These are the default values:</p>
+<div class="tablebox"><table>
+  <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>pruning_threshold</code></td><td>0.05</td><td>If <code>p_yes</code> is less than 0.05, the search stops on that part. Equal to 0.05 continues.</td></tr>
+    <tr><td><code>leaf_words</code></td><td>3</td><td>A part with 3 words or fewer is a "leaf". The search does not cut it again. Jev gets the category question.</td></tr>
+    <tr><td><code>dense_max_words</code></td><td>8</td><td>See the next row.</td></tr>
+    <tr><td><code>dense_threshold</code></td><td>0.9</td><td>If a part has 8 words or fewer, and both halves have <code>p_yes</code> more than 0.9, the part is full of PII. The search stops and classifies the full part.</td></tr>
+    <tr><td><code>concurrency</code></td><td>4</td><td>The maximum number of requests at the same time.</td></tr>
+    <tr><td><code>max_calls</code></td><td>1000</td><td>The maximum number of requests for one text. More requests cause an error.</td></tr>
+    <tr><td><code>timeout_seconds</code></td><td>30</td><td>The maximum wait for one answer.</td></tr>
+  </tbody>
+</table></div>
+<h3>The steps in the code</h3>
+<ol>
+  <li><code>sentence_intervals()</code> cuts the text into sentences. A sentence ends at <code>.</code>, <code>!</code>, or <code>?</code> at the end of a word, or at a new line. Titles like <code>Dr.</code> do not end a sentence. The code cuts only at spaces, so an email address or a URL stays in one piece.</li>
+  <li>Each sentence goes into the "frontier", the list of parts that the search must ask about next.</li>
+  <li>The function <code>wave()</code> sends one presence question for each part in the frontier, at the same time.</li>
+  <li>For each answer: if <code>p_yes</code> is less than 0.05, the code drops the part. If the part is a leaf, it goes to the category list. Else, <code>_split()</code> cuts it at the space nearest to the middle, and the two halves go into the next frontier.</li>
+  <li>The code sends one category question for each part in the category list. If the answer is <code>none</code>, the code drops the part. Else, it makes an enclosing span with the probability of the winning category.</li>
+  <li>The function <code>_trim()</code> removes spaces from the two ends of each span. Without this, a placeholder takes the space after a word, and the next word touches the placeholder.</li>
+  <li>The loop repeats until the frontier is empty.</li>
+</ol>
+<div class="panel">
+  <h4>Watch one bisection</h4>
+  <p class="sub">This demo runs the real rules from <code>decision.py</code> in your browser. The model answers are invented: a part gets <code>p_yes</code> 0.88 if it contains "Ada" or "Lovelace", else 0.02. No request leaves this page.</p>
+  <div class="controls">
+    <button id="b-next" type="button">Next round</button>
+    <button id="b-reset" type="button" class="ghost">Start again</button>
+    <span class="small" id="b-count"></span>
+  </div>
+  <div id="bisect"></div>
+  <div class="out" id="b-out" aria-live="polite"></div>
+</div>
+<h3>Hide what the search found</h3>
+<p>Each request sends the full sentence again. Before a round starts, the code takes all spans that the search found in earlier rounds. The function <code>protect_context()</code> in <code>offsets.py</code> replaces them with <code>[PII]</code> in the context. Thus, a found name does not leave the computer again in the next round.</p>
+<p>A request that already started cannot change. If two requests in the same round contain the same name, both requests send the name. The code records this limit.</p>
+<h3>Errors stop the search</h3>
+<p>If one request fails, the code cancels the other requests of that round. Then it stops with a <code>DecisionFailure</code> error. The error contains the request records, but not the text. The code never returns a part of the result as a complete result. A missing answer must not look like "no PII here".</p>
+
+<h2 id="propagate"><span class="n">9</span>Propagation</h2>
+<p class="file">src/pii_joe/propagation.py</p>
+<p>A model can find a name at one position and miss the same name at a different position. The function <code>propagate()</code> corrects this. For each exact span, it searches the text for other copies of the same value. It adds a span for each copy, with the same category and probability. The provenance gets <code>propagated=True</code>.</p>
+<p>Three rules apply:</p>
+<ul>
+  <li>Only exact spans propagate. An enclosing span like <code>Ada Lovelace about</code> contains words that are not PII, so the code does not search for it.</li>
+  <li>The search is case-sensitive. <code>Ada</code> does not match <code>ADA</code>.</li>
+  <li>A copy must start and end at a word edge. The function <code>_bounded()</code> does this check. Thus, <code>Ann</code> does not match the start of <code>Annual</code>. But <code>Ann.</code>, <code>(Ann)</code>, and <code>Ann's</code> all match, because <code>.</code>, <code>(</code>, and <code>'</code> are not letters.</li>
+</ul>
+<pre><code>def _bounded(text, start, end):
+    if _isword(text[start]) and start &gt; 0 and _isword(text[start - 1]):
+        return False      <span class="c"># a letter touches the start</span>
+    if _isword(text[end - 1]) and end &lt; len(text) and _isword(text[end]):
+        return False      <span class="c"># a letter touches the end</span>
+    return True</code></pre>
+<p>Both Detectors call <code>propagate()</code> at the end. You can stop it with <code>propagate=False</code>. The tests use this to measure the effect of propagation.</p>
+
+<h2 id="redact"><span class="n">10</span>Redact and restore</h2>
+<p class="file">src/pii_joe/redaction.py</p>
+<p>The function <code>redact(detection, threshold, mode)</code> makes the new text. It does not send a request to a model. Thus, you can change the threshold many times at no cost.</p>
+<ol>
+  <li>It keeps the spans with a probability equal to or more than the threshold.</li>
+  <li>It sorts the spans by position.</li>
+  <li>It joins spans that overlap into one group. Spans that only touch at an edge stay separate.</li>
+  <li>For each group, it chooses one category: the span with the highest probability wins.</li>
+  <li>In placeholder mode, each different value gets one placeholder, for example <code>&lt;PRIVATE_PERSON_1&gt;</code>. The same value always gets the same placeholder. If the text already contains a word like that placeholder, the code uses the next number.</li>
+  <li>In mask mode, each value becomes <code>[REDACTED]</code>. The code keeps no table, so nobody can restore the values.</li>
+</ol>
+<p>The result is a <code>Redaction</code>. It holds the new text and a private table from placeholders to real values. The table stays in the memory of your program. PII-Joe does not write it to a file.</p>
+<div class="panel">
+  <h4>Move the threshold</h4>
+  <p class="sub">This demo runs the same steps as <code>redact()</code> on an example Detection with four spans. The red marks pass the threshold. The dotted marks do not pass.</p>
+  <div class="controls">
+    <label for="t-range">threshold <input id="t-range" type="range" min="0" max="1" step="0.01" value="0.5"> <b id="t-val">0.50</b></label>
+    <label for="t-mask"><input id="t-mask" type="checkbox"> mask mode</label>
+  </div>
+  <div class="marked" id="t-marked"></div>
+  <div class="spanlist" id="t-spans"></div>
+  <div class="grid2">
+    <div><p class="small">Redacted text (this goes to the chatbot)</p><div class="out" id="t-out" aria-live="polite"></div></div>
+    <div><p class="small">Private table (this stays on your computer)</p><div class="out lookup" id="t-lookup"></div></div>
+  </div>
+  <p class="small" style="margin-top:12px">An invented chatbot reply, before and after <code>restore()</code>:</p>
+  <div class="grid2">
+    <div class="out" id="t-reply"></div>
+    <div class="out" id="t-restored"></div>
+  </div>
+</div>
+<p>The function <code>restore(text, redaction)</code> does one pass over the reply. It replaces each placeholder from the table with its real value. It does not change a placeholder that is not in the table, or a placeholder that the chatbot changed, for example <code>&lt;PERSON 1&gt;</code>.</p>
+<pre><code>def restore(text, redaction):
+    if not redaction._lookup:
+        return text
+    pattern = "|".join(re.escape(key) for key in sorted(redaction._lookup, key=len, reverse=True))
+    return re.sub(pattern, lambda match: redaction._lookup[match.group()], text)</code></pre>
+<p>The code sorts the placeholders from longest to shortest. Thus, <code>&lt;PRIVATE_PERSON_12&gt;</code> matches before <code>&lt;PRIVATE_PERSON_1&gt;</code> can match a part of it.</p>
+
+<h2 id="safety"><span class="n">11</span>Safety rules</h2>
+<p>PII-Joe is a privacy library, so the code has strict rules for data that leaves the computer.</p>
+<ul>
+  <li><strong>Permission before text leaves.</strong> Jev and Clairic run on servers of other companies. Each backend and each Detector stops with <code>OffsiteNotAllowed</code> before the first request, unless you write <code>allow_offsite=True</code>.</li>
+  <li><strong>No automatic repeat.</strong> A failed request does not repeat. Each request is one attempt. Thus, the cost and the exposure counts are correct.</li>
+  <li><strong>No partial result.</strong> If a request fails or Clairic truncates its answer, the Detector stops with an error. It does not return the spans that it found before the error.</li>
+  <li><strong>No text in the records.</strong> A <code>RequestRecord</code> contains positions, not text. <code>Detection</code> and <code>Redaction</code> do not show the text when Python prints them.</li>
+  <li><strong>Secret keys stay in the environment.</strong> The backends read the API keys from environment variables, for example <code>OPENROUTER_API_KEY</code>. The library does not read the <code>.env</code> file. Only the scripts in <code>scripts/</code> read it.</li>
+  <li><strong>Unknown cost stays unknown.</strong> A <code>Cost</code> has the status <code>measured</code>, <code>estimated</code>, or <code>unknown</code>. If one request has an unknown cost, the total is unknown. The code does not show zero in place of an unknown value.</li>
+</ul>
+
+<h2 id="eval"><span class="n">12</span>Evaluation</h2>
+<p class="file">src/pii_joe/evaluation/</p>
+<p>The evaluation code compares the two Detectors on the same test documents.</p>
+<h3>The test documents</h3>
+<p><code>datasets.py</code> loads the file <code>tests/fixtures/synthetic-probes.jsonl</code>. The project team wrote these 30 documents. They contain invented PII, so the documents are safe to send to a server. Each document has "gold spans": the correct answers that a person marked by hand. The loader makes sure that each gold span is equal to the text at its position. Five more hard documents are kept for the final report. The loader does not load them.</p>
+<h3>The scores</h3>
+<p><code>metrics.py</code> counts characters, not items. Here is an example. A text has 100 characters. The gold spans cover 20 characters. A Detector redacts 30 characters, and 18 of them are in the gold spans.</p>
+<div class="tablebox"><table>
+  <thead><tr><th>Score</th><th>Calculation</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td>Character recall</td><td>PII characters redacted ÷ all PII characters</td><td>18 ÷ 20 = 90%</td></tr>
+    <tr><td>Over-redaction</td><td>normal characters redacted ÷ all normal characters</td><td>12 ÷ 80 = 15%</td></tr>
+  </tbody>
+</table></div>
+<p>A high recall means that little PII stays visible. A low over-redaction means that little normal text disappears. The scores use characters because Jev gives enclosing spans. An item score counts an enclosing span as wrong, but the span did hide the PII.</p>
+<p>The function <code>exposure()</code> counts how many times each PII character left the computer. It adds the visible characters of each offsite request. In the pilot run, Jev sent each PII character approximately 6.9 times, and Clairic sent it 1 time.</p>
+<h3>The cost limit</h3>
+<p><code>run.py</code> has a <code>Budget</code> class. Before each request, <code>reserve()</code> examines the count and the cost. The default limits are 400 requests and $0.05. When the run gets to a limit, the next request stops before it leaves the computer. The run saves each finished document, so you can continue a stopped run later.</p>
+
+<h2 id="run"><span class="n">13</span>Run the code</h2>
+<p>You need Python 3.12 and the tool <code>uv</code>. The tool <code>uv</code> installs the correct versions of all packages from the file <code>uv.lock</code>.</p>
+<ol>
+  <li>Open a terminal in the <code>pii-joe</code> folder.</li>
+  <li>Install the packages: <code>uv sync --locked --all-extras</code></li>
+  <li>Run the tests: <code>uv run --all-extras pytest</code></li>
+  <li>Run the bisection example. It uses invented answers and sends no request: <code>uv run --all-extras python examples/decision_fake.py</code></li>
+  <li>Run the Clairic example. It uses a saved answer and sends no request: <code>uv run --all-extras python examples/extraction_replay.py</code></li>
+  <li>Open the notebook demo: <code>uv run --all-extras jupyter lab notebooks/pii_joe_demo.ipynb</code></li>
+</ol>
+<div class="note warn"><strong>CAUTION:</strong> Do not run <code>scripts/run_synthetic_pilot.py --allow-offsite</code> to learn the code. This script sends real requests and costs money. The tests and the examples are sufficient.</div>
+<p>The tests do not send requests. They use "fake backends": small classes that give invented answers. The file <code>examples/decision_fake.py</code> shows one. A fake backend lets the tests examine each rule, for example the 0.05 limit, with known answers.</p>
+
+<h2 id="order"><span class="n">14</span>Where to start</h2>
+<p>Read the files in this sequence. Each file uses only the files before it.</p>
+<ol>
+  <li><code>policy.py</code>: approximately 120 lines, no difficult parts.</li>
+  <li><code>types.py</code>: the records. Read <code>Span</code> and <code>Detection</code> first.</li>
+  <li><code>redaction.py</code>: 100 lines. Compare it with the threshold demo above.</li>
+  <li><code>propagation.py</code>: approximately 45 lines.</li>
+  <li><code>detectors/base.py</code>: 20 lines.</li>
+  <li><code>backends/base.py</code>: the backend rules and the error types.</li>
+  <li><code>offsets.py</code>: both Detectors use it to hide found PII.</li>
+  <li><code>backends/clairic.py</code>, then <code>detectors/extraction.py</code>.</li>
+  <li><code>backends/jev.py</code>, then <code>detectors/decision.py</code>. This is the most difficult file. Compare it with the bisection demo above.</li>
+  <li><code>evaluation/metrics.py</code>, then <code>evaluation/run.py</code>.</li>
+</ol>
+<p>For each file, open the test file with the same topic in <code>tests/</code>. The tests show the expected behavior with small examples. For example, <code>tests/test_decision.py</code> shows the 0.05 limit and the 8-word rule.</p>
+</main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* ---------- Offset ruler ---------- */
+  var rText = "Contact Ada.";
+  var startInput = document.getElementById("r-start"), endInput = document.getElementById("r-end");
+  function drawRuler() {
+    var s = parseInt(startInput.value, 10), e = parseInt(endInput.value, 10);
+    var html = "";
+    for (var i = 0; i < rText.length; i++) {
+      var on = !isNaN(s) && !isNaN(e) && i >= s && i < e;
+      html += '<div class="cell' + (on ? " on" : "") + '"><span class="ch">' + (rText[i] === " " ? "␣" : esc(rText[i])) + '</span><span class="ix">' + i + "</span></div>";
+    }
+    document.getElementById("ruler").innerHTML = html;
+    var out = document.getElementById("ruler-out");
+    if (isNaN(s) || isNaN(e) || s < 0 || e > rText.length || s >= e) {
+      out.textContent = "Not a valid span: the code needs 0 ≤ start < end ≤ " + rText.length + ".";
+    } else {
+      out.textContent = 'text[' + s + ':' + e + '] = "' + rText.slice(s, e) + '"  (' + (e - s) + " characters)";
+    }
+  }
+  startInput.addEventListener("input", drawRuler);
+  endInput.addEventListener("input", drawRuler);
+  drawRuler();
+
+  /* ---------- Bisection demo (same rules as decision.py) ---------- */
+  var bText = "Please email Ada Lovelace about the meeting on Friday.";
+  var CFG = { prune: 0.05, leaf: 3, dense: 8, denseP: 0.9 };
+  // Returns [start, end] of each word in s[a:b], as offsets into s.
+  function words(s, a, b) {
+    var out = [], rx = /\S+/g, m, sub = s.slice(a, b);
+    while ((m = rx.exec(sub))) out.push([a + m.index, a + m.index + m[0].length]);
+    return out;
+  }
+  function wordCount(r) { return words(bText, r[0], r[1]).length; }
+  function split(r) {
+    var w = words(bText, r[0], r[1]); if (w.length < 2) return null;
+    var best = null;
+    for (var i = 1; i < w.length; i++) {
+      var p = w[i][0], key = Math.abs(2 * p - r[0] - r[1]);
+      if (best === null || key < best[0] || (key === best[0] && p < best[1])) best = [key, p];
+    }
+    return [[r[0], best[1]], [best[1], r[1]]];
+  }
+  function trim(r) { var a = r[0], b = r[1]; while (a < b && /\s/.test(bText[a])) a++; while (b > a && /\s/.test(bText[b - 1])) b--; return a < b ? [a, b] : null; }
+  function pYes(r) { var t = bText.slice(r[0], r[1]); return /Ada|Lovelace/.test(t) ? 0.88 : 0.02; }
+  function choice(r) { var t = bText.slice(r[0], r[1]); return /Ada|Lovelace/.test(t) ? ["private_person", 0.82] : ["none", 0.9]; }
+
+  var bState;
+  function bReset() {
+    bState = { frontier: [{ region: [0, bText.length], denseParent: null }], rounds: [], spans: [], requests: 0, done: false };
+    bRender();
+  }
+  function bStep() {
+    if (bState.done) return;
+    var frontier = bState.frontier, results = frontier.map(function (n) { return pYes(n.region); });
+    bState.requests += frontier.length;
+    // Pair up the two halves of each short part, for the dense rule.
+    var groups = {}, stopped = {}, classify = [], next = [], rows = [];
+    frontier.forEach(function (n, i) {
+      if (!n.denseParent) return;
+      var k = n.denseParent.join(",");
+      (groups[k] = groups[k] || []).push(i);
+    });
+    Object.keys(groups).forEach(function (k) {
+      var idx = groups[k];
+      if (idx.length === 2 && idx.every(function (i) { return results[i] > CFG.denseP; })) {
+        idx.forEach(function (i) { stopped[i] = true; });
+        classify.push(k.split(",").map(Number));
+      }
+    });
+    frontier.forEach(function (n, i) {
+      var p = results[i], row = { region: n.region, p: p };
+      if (stopped[i]) { row.kind = "split"; row.msg = "both halves > 0.9: classify the full part"; }
+      else if (p < CFG.prune) { row.kind = "prune"; row.msg = "less than 0.05: drop"; }
+      else {
+        var c = wordCount(n.region), kids = split(n.region);
+        if (c <= CFG.leaf || !kids) { row.kind = "leaf"; row.msg = c + " words: leaf, ask the category"; classify.push(n.region); }
+        else {
+          row.kind = "split"; row.msg = c + " words: cut in two";
+          var dp = c <= CFG.dense ? n.region : null;
+          kids.forEach(function (k) { next.push({ region: k, denseParent: dp }); });
+        }
+      }
+      rows.push(row);
+    });
+    var cat = classify.map(function (r) {
+      var ch = choice(r), t = trim(r);
+      if (ch[0] !== "none" && t) bState.spans.push({ region: t, cat: ch[0], p: ch[1] });
+      return { region: r, choice: ch, trimmed: t };
+    });
+    bState.requests += classify.length;
+    bState.rounds.push({ rows: rows, cat: cat });
+    bState.frontier = next;
+    if (!next.length) bState.done = true;
+    bRender();
+  }
+  function show(r) { return esc(bText.slice(r[0], r[1])).replace(/ $/, "␣"); }
+  function bRender() {
+    var html = "";
+    bState.rounds.forEach(function (round, k) {
+      html += '<div class="wave"><div class="label">Round ' + (k + 1) + ": presence questions (" + round.rows.length + " at the same time)</div><div class=\"chunks\">";
+      round.rows.forEach(function (row) {
+        html += '<div class="chunk ' + row.kind + '"><div class="t">' + show(row.region) + '</div><div class="m">p_yes ' + row.p.toFixed(2) + ' · <span class="tag ' + row.kind + '">' + row.msg + "</span></div></div>";
+      });
+      html += "</div>";
+      if (round.cat.length) {
+        html += '<div class="label" style="margin-top:8px">Category questions (' + round.cat.length + ")</div><div class=\"chunks\">";
+        round.cat.forEach(function (c) {
+          var hit = c.choice[0] !== "none";
+          html += '<div class="chunk ' + (hit ? "leaf" : "none") + '"><div class="t">' + show(c.region) + '</div><div class="m">' + c.choice[0] + " " + c.choice[1].toFixed(2) +
+            (hit && c.trimmed ? ' · <span class="tag ok">span ' + c.trimmed[0] + "–" + c.trimmed[1] + ' after _trim()</span>' : ' · <span class="tag prune">none: drop</span>') + "</div></div>";
+        });
+        html += "</div>";
+      }
+      html += "</div>";
+    });
+    if (!bState.rounds.length) html = '<div class="wave"><div class="label">Before round 1: the frontier holds one sentence.</div><div class="chunks"><div class="chunk"><div class="t">' + esc(bText) + "</div></div></div></div>";
+    document.getElementById("bisect").innerHTML = html;
+    document.getElementById("b-next").disabled = bState.done;
+    document.getElementById("b-count").textContent = "Requests so far: " + bState.requests;
+    var out = document.getElementById("b-out");
+    if (bState.done) {
+      var s = bState.spans.map(function (sp) { return '"' + bText.slice(sp.region[0], sp.region[1]) + '" ' + sp.region[0] + "–" + sp.region[1] + ", " + sp.cat + " " + sp.p.toFixed(2) + ", enclosing"; }).join("; ");
+      out.textContent = "Finished after " + bState.requests + " requests. Spans: " + (s || "none");
+    } else {
+      out.textContent = bState.rounds.length ? "Next frontier: " + bState.frontier.length + " parts." : "Press Next round to send the first presence question.";
+    }
+  }
+  document.getElementById("b-next").addEventListener("click", bStep);
+  document.getElementById("b-reset").addEventListener("click", bReset);
+  bReset();
+
+  /* ---------- Redaction demo (same steps as redaction.py) ---------- */
+  var tText = "Contact Ada at ada@example.test. Ada's desk is in room 4.";
+  function at(v, from) { return tText.indexOf(v, from || 0); }
+  var a1 = at("Ada"), em = at("ada@example.test"), a2 = at("Ada's"), desk = at("desk is in");
+  var tSpans = [
+    { start: a1, end: a1 + 3, category: "private_person", probability: 0.82, precision: "exact", note: "found by the model" },
+    { start: em, end: em + 16, category: "private_email", probability: 0.64, precision: "exact", note: "found by the model" },
+    { start: a2, end: a2 + 3, category: "private_person", probability: 0.82, precision: "exact", note: "added by propagate()" },
+    { start: desk, end: desk + 10, category: "private_address", probability: 0.31, precision: "enclosing", note: "a wrong guess with a low score" }
+  ];
+  function winner(list) {
+    return list.slice().sort(function (x, y) {
+      return (y.probability - x.probability) || (x.category < y.category ? -1 : x.category > y.category ? 1 : 0) || (x.start - y.start) || (x.end - y.end);
+    })[0];
+  }
+  function redactJS(threshold, mode) {
+    var sel = tSpans.filter(function (s) { return s.probability >= threshold; })
+      .sort(function (x, y) { return (x.start - y.start) || (x.end - y.end) || (x.category < y.category ? -1 : 1); });
+    // Overlapping spans join one group; spans that only touch stay apart.
+    var groups = [], gEnd = -1;
+    sel.forEach(function (s) {
+      if (groups.length && s.start < gEnd) {
+        groups[groups.length - 1].push(s);
+        gEnd = Math.max(gEnd, s.end);
+      } else {
+        groups.push([s]);
+        gEnd = s.end;
+      }
+    });
+    // Each group covers [start, end, value]; spans are collected per value.
+    var labels = {}, unions = [];
+    groups.forEach(function (g) {
+      var start = g[0].start;
+      var end = Math.max.apply(null, g.map(function (s) { return s.end; }));
+      var value = tText.slice(start, end);
+      labels[value] = (labels[value] || []).concat(g);
+      unions.push([start, end, value]);
+    });
+    // One replacement per distinct value; skip numbers already in the text.
+    var lookup = {}, repl = {}, counter = 0;
+    unions.forEach(function (u) {
+      var value = u[2];
+      if (repl[value]) return;
+      var label = winner(labels[value]).category.toUpperCase(), r = "[REDACTED]";
+      if (mode === "placeholder") {
+        do {
+          counter++;
+          r = "<" + label + "_" + counter + ">";
+        } while (tText.indexOf(r) !== -1 || lookup[r]);
+        lookup[r] = value;
+      }
+      repl[value] = r;
+    });
+    var parts = [], cur = 0;
+    unions.forEach(function (u) {
+      parts.push(tText.slice(cur, u[0]), repl[u[2]]);
+      cur = u[1];
+    });
+    parts.push(tText.slice(cur));
+    return { text: parts.join(""), lookup: lookup, repl: repl };
+  }
+  function restoreJS(text, lookup) {
+    var keys = Object.keys(lookup); if (!keys.length) return text;
+    keys.sort(function (a, b) { return b.length - a.length; });
+    var rx = new RegExp(keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|"), "g");
+    return text.replace(rx, function (m) { return lookup[m]; });
+  }
+  var tr = document.getElementById("t-range"), tm = document.getElementById("t-mask");
+  function drawT() {
+    var th = parseFloat(tr.value), mode = tm.checked ? "mask" : "placeholder";
+    document.getElementById("t-val").textContent = th.toFixed(2);
+    var sorted = tSpans.slice().sort(function (x, y) { return x.start - y.start; }), html = "", cur = 0;
+    sorted.forEach(function (s) {
+      html += esc(tText.slice(cur, s.start)) + '<mark class="' + (s.probability >= th ? "" : "off") + '" title="' + s.category + " " + s.probability + '">' + esc(tText.slice(s.start, s.end)) + "</mark>";
+      cur = s.end;
+    });
+    html += esc(tText.slice(cur));
+    document.getElementById("t-marked").innerHTML = html;
+    document.getElementById("t-spans").innerHTML = tSpans.map(function (s) {
+      var pass = s.probability >= th;
+      return '<div><span class="' + (pass ? "in" : "outv") + '">' + (pass ? "kept" : "below") + "</span><code>" + s.start + "–" + s.end + "</code><span>" + s.category + "</span><span>" + s.probability.toFixed(2) + "</span><span>" + s.precision + '</span><span class="small">' + s.note + "</span></div>";
+    }).join("");
+    var r = redactJS(th, mode);
+    document.getElementById("t-out").textContent = r.text;
+    var keys = Object.keys(r.lookup);
+    document.getElementById("t-lookup").innerHTML = mode === "mask" ? "Mask mode keeps no table. Nobody can restore the values." :
+      (keys.length ? keys.map(function (k) { return esc(k) + " → " + esc(r.lookup[k]); }).join("<br>") : "Empty. No span passes the threshold.");
+    var person = r.repl["Ada"], email = r.repl["ada@example.test"];
+    var reply = "I will write to " + (person || "Ada") + " at " + (email || "ada@example.test") + " today.";
+    document.getElementById("t-reply").textContent = "Reply: " + reply;
+    document.getElementById("t-restored").textContent = "After restore(): " + (mode === "mask" ? reply + "  (no change in mask mode)" : restoreJS(reply, r.lookup));
+  }
+  tr.addEventListener("input", drawT); tm.addEventListener("change", drawT);
+  drawT();
+})();
+</script>
+
+</body></html>

@@ -184,7 +184,14 @@ def test_pilot_resume_reuses_cells_without_backend_calls_and_rejects_changed_con
 
         async def decide(self, context, start, end, policy, *, question):
             calls.append("decision")
-            return DecisionResult("fake", p_yes=0.01, cost=Cost(0, "USD", "measured"))
+            names = [category.name for category in policy.categories] + ["none"]
+            return DecisionResult(
+                "fake",
+                p_yes=0.01,
+                choice="none",
+                probabilities={name: float(name == "none") for name in names},
+                cost=Cost(0, "USD", "measured"),
+            )
 
     class Extraction:
         capabilities = BackendCapabilities("fake", False, "synthetic")
