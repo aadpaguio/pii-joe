@@ -16,7 +16,7 @@ SINGLE = RECORDS["singleton"]
 POLICY = Policy.default(version="v1")
 
 
-def test_captured_responses_normalize_to_exact_grounded_spans_and_field_scores():
+def test_captured_responses_normalize_to_exact_grounded_spans_and_item_scores():
     counts = []
     for case in ("negative", "singleton", "unicode_multi"):
         record = RECORDS[case]
@@ -26,11 +26,18 @@ def test_captured_responses_normalize_to_exact_grounded_spans_and_field_scores()
         assert result.cost.status == "measured"
         assert result.cost.amount == record["response"]["usage"]["cost"]
         assert result.request_id == record["response"]["id"]
+        answers = record["response"]["answers"]
+        expected = sorted(
+            (start, end, name, score)
+            for name, answer in answers.items()
+            for (start, end), score in zip(answer["spans"], answer["confidences"], strict=True)
+        )
+        assert sorted((s.start, s.end, s.category, s.probability) for s in result.spans) == expected
         for span in result.spans:
             assert span.precision == "exact"
-            assert span.provenance.source == "field_confidence"
-            assert span.provenance.event == "provider_list_answer_confidence"
-            assert span.probability == dict(result.field_confidences)[span.category]
+            assert span.provenance.source == "item_confidence"
+            assert span.provenance.event == "provider_list_item_confidence"
+        assert len(result.field_confidences) == 8
     assert counts == [0, 1, 3]  # unicode_multi includes a person false positive.
 
 
@@ -49,7 +56,10 @@ def test_captured_responses_normalize_to_exact_grounded_spans_and_field_scores()
         lambda b: b["answers"]["private_email"].update(spans=[[16, 99]]),
         lambda b: b["answers"]["private_email"].update(spans=[[16, 32]]),
         lambda b: b["answers"]["private_email"].update(value=["invented@example.test"]),
-        lambda b: b["answers"]["private_email"].pop("confidence"),
+        lambda b: b["answers"]["private_email"].pop("confidences"),
+        lambda b: b["answers"]["private_email"].update(confidences=[]),
+        lambda b: b["answers"]["private_email"].update(confidences=[True]),
+        lambda b: b["answers"]["private_email"].update(confidences=[1.1]),
         lambda b: b["answers"]["private_email"].update(confidence=True),
         lambda b: b["answers"]["private_email"].update(confidence=float("nan")),
         lambda b: b["answers"]["private_email"].update(confidence=1.1),
@@ -177,15 +187,26 @@ def test_repeated_value_without_a_unique_span_is_rejected():
         normalize_response(record["response"], record["request"]["state"], POLICY)
 
 
-def test_unique_value_with_multiple_supplied_occurrence_spans_is_grounded():
-    # The October 2026 shape: one value, one span per occurrence.
+def test_field_confidence_is_optional_and_never_replaces_item_scores():
+    # Liquid's d1.2 sends per-item confidences and p_null but no field confidence.
+    body = copy.deepcopy(SINGLE["response"])
+    body["answers"]["private_email"].pop("confidence")
+    body["answers"]["private_email"]["confidences"] = [0.25]
+    result = normalize_response(body, SINGLE["request"]["state"], POLICY)
+    assert [span.probability for span in result.spans] == [0.25]
+    assert "private_email" not in dict(result.field_confidences)
+
+
+def test_repeated_value_listed_once_per_occurrence_is_grounded_in_order():
     record = RECORDS["repeated"]
     text = record["request"]["state"]
     body = copy.deepcopy(record["response"])
-    body["answers"]["private_email"]["spans"] = [[0, 19], [40, 59]]
+    body["answers"]["private_email"].update(
+        value=["repeat@example.test"] * 2, spans=[[0, 19], [40, 59]], confidences=[0.9, 0.6]
+    )
     result = normalize_response(body, text, POLICY)
-    email = [span for span in result.spans if span.category == "private_email"]
-    assert [(s.start, s.end) for s in email] == [(0, 19), (40, 59)]
+    email = [(s.start, s.end, s.probability) for s in result.spans if s.category == "private_email"]
+    assert email == [(0, 19, 0.9), (40, 59, 0.6)]
     body["answers"]["private_email"]["spans"] = [[0, 19], [39, 59]]
     with pytest.raises(BackendError):
         normalize_response(body, text, POLICY)

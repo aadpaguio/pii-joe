@@ -97,7 +97,7 @@ def test_captured_unicode_fixture_through_detector_offline():
     record = fixture["records"][2]
 
     class Replay:
-        capabilities = BackendCapabilities("clairic-replay", False, "field_confidence")
+        capabilities = BackendCapabilities("clairic-replay", False, "item_confidence")
 
         async def extract(self, text, policy):
             assert text == record["request"]["state"]
@@ -106,7 +106,7 @@ def test_captured_unicode_fixture_through_detector_offline():
     detection = ExtractionDetector(Replay()).detect(record["request"]["state"], Policy.default())
     assert detection.calls == 1
     assert len(detection.spans) == 3
-    assert all(span.provenance.source == "field_confidence" for span in detection.spans)
+    assert all(span.provenance.source == "item_confidence" for span in detection.spans)
     assert len(detection.requests[0].field_confidences) == 8
     assert restore(redact(detection).text, redact(detection)) == detection.text
 

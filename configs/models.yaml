@@ -45,7 +45,7 @@ models:
     model_id: cloudflare/clairic
     endpoint: 'https://openrouter.ai/api/alpha/extractions'
     offsite: true
-    probability_source: field_confidence
+    probability_source: item_confidence
     offset_units: python_code_points_observed
     end_exclusive: true
     probe_fixture: tests/fixtures/clairic/clairic-probe.json

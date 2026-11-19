@@ -76,53 +76,52 @@ def normalize_response(
         if not isinstance(answers, dict) or set(answers) != {c.name for c in policy.categories}:
             raise ValueError
         spans = []
-        confidences = []
+        field_scores = []
         for category in policy.categories:
             answer = answers[category.name]
             if answer["type"] != "list":
                 raise ValueError
-            values, offsets = answer["value"], answer["spans"]
-            if not isinstance(values, list) or not isinstance(offsets, list):
+            values, offsets, scores = answer["value"], answer["spans"], answer["confidences"]
+            if not all(isinstance(items, list) for items in (values, offsets, scores)):
                 raise ValueError
-            score = answer["confidence"]
-            if isinstance(score, bool) or not isinstance(score, int | float):
+            if not len(values) == len(offsets) == len(scores):
                 raise ValueError
-            provenance = ScoreProvenance(
-                "field_confidence",
-                "provider_list_answer_confidence",
-                float(score),
-                request_id=request_id,
-                field=category.name,
-            )
-            confidences.append((category.name, float(score)))
-            if any(not isinstance(value, str) or not value for value in values):
-                raise ValueError
-            expected_values = set(values)
-            grounded_values = set()
-            # Clairic may return unique values but all occurrence spans. Ground each
-            # supplied span without assuming positional alignment or searching for offsets.
-            for interval in offsets:
+            # Field-level confidence is optional metadata; Liquid's d1.2 does not send it.
+            if "confidence" in answer:
+                field_scores.append((category.name, _score(answer["confidence"])))
+            for value, interval, score in zip(values, offsets, scores, strict=True):
+                if not isinstance(value, str) or not value:
+                    raise ValueError
                 if not isinstance(interval, list) or len(interval) != 2:
                     raise ValueError
                 start, end = interval
-                span = Span(start, end, category.name, float(score), "exact", provenance)
-                if end > len(text) or text[start:end] not in expected_values:
+                if end > len(text) or text[start:end] != value:
                     raise ValueError
-                grounded_values.add(text[start:end])
-                spans.append(span)
-            if grounded_values != expected_values:
-                raise ValueError
+                provenance = ScoreProvenance(
+                    "item_confidence",
+                    "provider_list_item_confidence",
+                    _score(score),
+                    request_id=request_id,
+                    field=category.name,
+                )
+                spans.append(Span(start, end, category.name, _score(score), "exact", provenance))
         return ExtractionResult(
-            spans=tuple(spans), field_confidences=tuple(confidences), **metadata
+            spans=tuple(spans), field_confidences=tuple(field_scores), **metadata
         )
     except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
         raise BackendError("Invalid or incomplete Clairic extraction response") from None
 
 
+def _score(value: Any) -> float:
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise ValueError
+    return float(value)
+
+
 class ClairicBackend:
     """One OpenRouter request, zero retries. Cost is OpenRouter's reported USD."""
 
-    capabilities = BackendCapabilities("clairic", True, "field_confidence")
+    capabilities = BackendCapabilities("clairic", True, "item_confidence")
 
     def __init__(
         self,

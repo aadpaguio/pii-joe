@@ -1,6 +1,6 @@
 # Clairic list confidence remains field-level evidence
 
-Status: accepted for initial adapter development, October 20, 2026. This clarifies score provenance; it does not establish empirical calibration or replace the separate-contributions decision.
+Status: scoring decision superseded by [ADR 0006](0006-extraction-item-confidence.md) on November 19, 2026. Originally accepted for initial adapter development, October 20, 2026. This clarifies score provenance; it does not establish empirical calibration or replace the separate-contributions decision.
 
 ## Evidence
 

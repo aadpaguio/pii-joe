@@ -128,7 +128,7 @@ uv run --all-extras python examples/decision_fake.py
 
 The extraction detector has the same async and blocking interface as the decision detector. It sends one request for each input or window that fits, and it returns validated Exact spans.
 
-Each score is **field-level confidence**, and the detector labels it as such. It is not an independent probability for each item. If the input is truncated or an offset is invalid, the call fails. The detector never returns a partial result and never retries silently. Read [windowing, score semantics and limits](docs/extraction-detector.md) for details.
+Each span's score is the model's confidence for that item, labeled `item_confidence`. It is not calibrated. To use Liquid's d1.2 instead, pass `ExtractionDetector(ClairicBackend(model="liquid/d1.2", allow_offsite=True), allow_offsite=True)`. If the input is truncated or an offset is invalid, the call fails. The detector never returns a partial result and never retries silently. Read [windowing, score semantics and limits](docs/extraction-detector.md) for details.
 
 To replay the captured synthetic fixture offline:
 

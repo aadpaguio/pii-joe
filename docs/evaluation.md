@@ -16,7 +16,7 @@ Exposure intersects actual visible original source intervals from every offsite 
 
 OpenRouter monetary costs are provider-reported USD. Runs before November 19, 2026 called Clairic through Cloudflare and recorded estimates at its dated $0.10/M input-token price. Preserve these statuses, unknown usage and provider-pass counts separately. Latencies are original uncached end-to-end samples including client setup/network; p50 is median, p95 is nearest rank. A small authored pilot does not isolate cold/warm performance or establish a general benchmark. Resume uses existing accuracy and original latency samples without new calls.
 
-Decision choice probabilities and Clairic field confidence score different events. Curves are operating-score comparisons, not a joint calibration claim. No calibration fitting, post-hoc threshold selection, bootstrap intervals, exact-entity F1, or external-data generalization is included in this initial pilot.
+Decision choice probabilities and Clairic item confidence score different events. Clairic runs before November 19, 2026 used field confidence; do not mix the two. Curves are operating-score comparisons, not a joint calibration claim. No calibration fitting, post-hoc threshold selection, bootstrap intervals, exact-entity F1, or external-data generalization is included in this initial pilot.
 
 ## Reproducible bounded execution
 
