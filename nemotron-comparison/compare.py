@@ -6,6 +6,9 @@ Usage: python nemotron-comparison/compare.py data/nemotron_test_400.parquet [lim
 See nemotron-comparison/README.md.
 """
 
+#Test
+import traceback
+
 import ast
 import asyncio
 import json
@@ -26,7 +29,8 @@ from pii_joe import (
     ExtractionDetector,
     Policy,
 )
-from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend
+from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend, ClefDecisionBackend
+
 from pii_joe.evaluation.datasets import Document, GoldSpan
 from pii_joe.evaluation.metrics import character_counts, intersection_size
 from pii_joe.evaluation.run import Budget, BudgetedDecision, BudgetedExtraction
@@ -139,6 +143,19 @@ extraction = ExtractionDetector(
 
 async def run_clairic(doc):
     return await extraction.adetect(doc.text, POLICY, propagate=True)
+
+#---------------- Clef --------------------
+
+
+clef_budget = Budget(max_calls=800, stop_after_usd=0.10)
+clef = DecisionDetector(
+    BudgetedDecision(ClefDecisionBackend(allow_offsite=True), clef_budget),
+    allow_offsite=True,
+    config=DecisionConfig(concurrency=4, max_calls=400),
+)
+
+async def run_clef(doc):
+    return await clef.adetect(doc.text, POLICY, propagate=True)
 
 
 # ---------------- Presidio ----------------
@@ -296,6 +313,7 @@ async def main(sample_path, limit):
                     f"{time.perf_counter() - tick:.1f}s: {type(e).__name__}: {str(e)[:150]}",
                     flush=True,
                 )
+                traceback.print_exc()
     paired = [d.id for d in docs if all(results[m][d.id] for m in methods)]
     print(
         f"\npii-joe (Jev + Clairic) spend: ${budget.observed_usd:.5f} "

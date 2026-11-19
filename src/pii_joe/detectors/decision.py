@@ -244,8 +244,9 @@ class DecisionDetector(Detector):
                 if not isinstance(error, Exception):
                     raise
                 raise DecisionFailure(
-                    "Decision backend failed; detection incomplete (no fallback)", records()
-                ) from None
+                    f"Decision backend failed: {type(error).__name__}: {error}",
+                    records()
+                ) from error
             if config.max_cost is not None and nodes:
                 total = _cost(records())
                 if total.status == "unknown" or total.currency != config.cost_currency:
