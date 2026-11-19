@@ -9,6 +9,7 @@ from .base import (
 )
 from .clairic import ClairicBackend
 from .jev import OpenRouterDecisionBackend
+from .clef import ClefDecisionBackend
 
 __all__ = [
     "BackendCapabilities",
@@ -16,6 +17,7 @@ __all__ = [
     "DecisionBackend",
     "DecisionResult",
     "ClairicBackend",
+    "ClefDecisionBackend",
     "ExtractionBackend",
     "ExtractionResult",
     "OffsiteNotAllowed",
