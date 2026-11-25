@@ -174,8 +174,32 @@ def test_literal_protection_like_input_is_still_visible_original_text():
     assert result.spans[0].end == 13
 
 
-def test_synthetic_protection_marker_cannot_be_reported_as_an_original_entity():
-    class MarkerExtractor(FakeExtractor):
+def test_synthetic_protection_marker_echo_is_ignored_and_straddling_fails():
+    class EchoMarkerExtractor(FakeExtractor):
+        async def extract(self, text, policy):
+            result = await super().extract(text, policy)
+            if "[PII]" in text:
+                a = text.index("[PII]")
+                echo = Span(
+                    a,
+                    a + 5,
+                    "person",
+                    0.8,
+                    "exact",
+                    ScoreProvenance("synthetic", "item correctness", 0.8),
+                )
+                return replace(result, spans=(*result.spans, echo))
+            return result
+
+    detection = detect(
+        EchoMarkerExtractor(values=("Ada", "Bea")),
+        "Ada 12345 Bea",
+        window_characters=8,
+        overlap_characters=7,
+    )
+    assert [(s.start, s.end) for s in detection.spans] == [(0, 3), (10, 13)]
+
+    class StraddlingMarkerExtractor(FakeExtractor):
         async def extract(self, text, policy):
             result = await super().extract(text, policy)
             if "[PII]" in text:
@@ -185,7 +209,7 @@ def test_synthetic_protection_marker_cannot_be_reported_as_an_original_entity():
                     spans=(
                         Span(
                             a,
-                            a + 5,
+                            a + 7,
                             "person",
                             0.8,
                             "exact",
@@ -196,8 +220,24 @@ def test_synthetic_protection_marker_cannot_be_reported_as_an_original_entity():
             return result
 
     with pytest.raises(ExtractionFailure) as error:
-        detect(MarkerExtractor(), "Ada 12345 Bea", window_characters=8, overlap_characters=7)
+        detect(
+            StraddlingMarkerExtractor(), "Ada 12345 Bea", window_characters=8, overlap_characters=7
+        )
     assert error.value.requests[-1].status == "failed"
+
+
+def test_backend_capabilities_sets_default_window_characters():
+    class LargeWindowExtractor(FakeExtractor):
+        capabilities = BackendCapabilities(
+            "large-window", False, "synthetic", max_window_characters=5000
+        )
+
+    text = ("x" * 4200) + " Ada"
+    backend = LargeWindowExtractor()
+    detection = ExtractionDetector(backend).detect(text, POLICY)
+    assert detection.calls == 1
+    assert dict(detection.settings)["window_characters"] == "5000"
+    assert [(s.start, s.end) for s in detection.spans] == [(4201, 4204)]
 
 
 def test_truncation_is_failed_attempt_with_usage_and_no_partial_detection():
@@ -295,7 +335,7 @@ def test_concurrent_runs_have_independent_windows_protection_and_ledger():
     [
         {"window_characters": 0},
         {"overlap_characters": -1},
-        {"overlap_characters": 4000},
+        {"window_characters": 4000, "overlap_characters": 4000},
         {"max_calls": True},
         {"timeout_seconds": 0},
         {"max_cost": float("nan")},

@@ -170,7 +170,13 @@ Decision results trim surrounding whitespace when they are emitted. Traversal an
 
 ### Batching
 
-**Production requests stay separate.** The [pre-registered Jev batching probe](docs/jev-batching-protocol.md) completed 264 requests. Batching saved 35.1% per question, but it caused three pruning flips where repeat noise caused two. The full noise, order, cost, and question-limit results are in [backend-probes.md](docs/backend-probes.md#jev-batching-probe--pre-registered-development-experiment). We adopted no batching ADR and no change to the backend API.
+**Different regions stay in separate requests.** The [pre-registered Jev batching probe](docs/jev-batching-protocol.md) completed 264 requests. Batching two regions saved 35.1% per question, but it caused three pruning flips where repeat noise caused two. The full noise, order, cost, and question-limit results are in [backend-probes.md](docs/backend-probes.md#jev-batching-probe--pre-registered-development-experiment).
+
+**One region's two questions now share a request.** With `fan_out=True`, the default, presence and Category for the same region go in one request. The [pre-registered fan-out probe](docs/fan-out-protocol.md) passed all five gates, with 34% fewer requests and 10% lower cost. The results are in [evaluation.md](docs/evaluation.md#decision-fan-out-probe).
+
+### Nemotron-PII smoke comparison
+
+The [smoke comparison](docs/nemotron-smoke-comparison.md) ran pii-joe, Clairic, Presidio and a prompted LLM on three Nemotron-PII documents. Nemotron labels every URL as PII, so we added a general `url` Category. pii-joe then found every gold span. The free Nemotron LLM failed on ignored reasoning settings and inexact copying, and `meta/muse-ember` worked. Clairic must be scored at threshold 0, because its scores are per field.
 
 ### Why Jev misses PII
 

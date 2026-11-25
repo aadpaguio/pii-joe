@@ -135,6 +135,7 @@ class ClairicBackend:
         api_key: str | None = None,
         allow_offsite: bool = False,
         timeout_seconds: float = 30.0,
+        max_window_characters: int | None = None,
         transport: "httpx.AsyncBaseTransport | None" = None,
     ) -> None:
         if not model or not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
@@ -142,6 +143,9 @@ class ClairicBackend:
         self.model = model
         self.allow_offsite = allow_offsite
         self.timeout_seconds = timeout_seconds
+        self.capabilities = BackendCapabilities(
+            "clairic", True, "item_confidence", max_window_characters=max_window_characters
+        )
         self._api_key = api_key if api_key is not None else os.getenv("OPENROUTER_API_KEY")
         self._transport = transport
 
