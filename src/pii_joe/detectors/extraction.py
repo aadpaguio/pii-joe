@@ -13,10 +13,12 @@ from ..types import Detection, RequestRecord, Span
 from ._accounting import total_cost
 from .base import Detector
 
+DEFAULT_WINDOW_CHARACTERS = 4000
+
 
 @dataclass(frozen=True)
 class ExtractionConfig:
-    window_characters: int = 4000
+    window_characters: int | None = None
     overlap_characters: int = 512
     max_calls: int = 1000
     timeout_seconds: float = 30.0
@@ -24,14 +26,15 @@ class ExtractionConfig:
     cost_currency: str = "USD"
 
     def __post_init__(self) -> None:
-        for name in ("window_characters", "max_calls"):
-            value = getattr(self, name)
-            if type(value) is not int or value < 1:
-                raise ValueError(f"{name} must be a positive integer")
-        if (
-            type(self.overlap_characters) is not int
-            or not 0 <= self.overlap_characters < self.window_characters
+        if self.window_characters is not None and (
+            type(self.window_characters) is not int or self.window_characters < 1
         ):
+            raise ValueError("window_characters must be a positive integer or None")
+        if type(self.max_calls) is not int or self.max_calls < 1:
+            raise ValueError("max_calls must be a positive integer")
+        if type(self.overlap_characters) is not int or self.overlap_characters < 0:
+            raise ValueError("Overlap must be a nonnegative integer")
+        if self.window_characters is not None and self.overlap_characters >= self.window_characters:
             raise ValueError("Overlap must be a nonnegative integer smaller than the window")
         if not math.isfinite(self.timeout_seconds) or self.timeout_seconds <= 0:
             raise ValueError("Timeout must be positive and finite")
@@ -102,7 +105,14 @@ class ExtractionDetector(Detector):
                 "ExtractionDetector requires allow_offsite=True for this backend"
             )
         config = self.config
-        windows = _windows(len(text), config.window_characters, config.overlap_characters)
+        window_size = (
+            config.window_characters
+            if config.window_characters is not None
+            else (self.backend.capabilities.max_window_characters or DEFAULT_WINDOW_CHARACTERS)
+        )
+        if config.overlap_characters >= window_size:
+            raise ValueError("Overlap must be a nonnegative integer smaller than the window")
+        windows = _windows(len(text), window_size, config.overlap_characters)
         spans: list[Span] = []
         protected: tuple[Interval, ...] = ()
         ledger: list[RequestRecord] = []
@@ -149,6 +159,8 @@ class ExtractionDetector(Detector):
                 for span in result.spans:
                     if span.precision != "exact" or span.category not in categories:
                         raise BackendError("Invalid normalized extraction span")
+                    if mapped.is_protected_span(span.start, span.end):
+                        continue
                     a, b = mapped.original_interval(span.start, span.end)
                     normalized.append(
                         replace(
@@ -199,7 +211,10 @@ class ExtractionDetector(Detector):
             offsite=offsite,
             backend=self.backend.capabilities.name,
             requests=tuple(ledger),
-            settings=tuple((key, str(value)) for key, value in asdict(config).items())
+            settings=tuple(
+                (key, str(window_size if key == "window_characters" else value))
+                for key, value in asdict(config).items()
+            )
             + (
                 ("propagate", str(propagate)),
                 ("planned_windows", str(len(windows))),

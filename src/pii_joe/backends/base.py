@@ -32,6 +32,13 @@ class BackendCapabilities:
     name: str
     offsite: bool
     probability_source: str
+    max_window_characters: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.max_window_characters is not None and (
+            type(self.max_window_characters) is not int or self.max_window_characters < 1
+        ):
+            raise ValueError("max_window_characters must be a positive integer or None")
 
 
 @dataclass(frozen=True)

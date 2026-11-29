@@ -63,3 +63,30 @@ before the validation run; labels must not be changed to match model output.
 This new set is used once to compare old and new policies. After that comparison,
 it is used validation data, not an untouched test set. The original five reserved
 hard cases remain reserved.
+
+## S1M ablation and stress-test suite
+
+`ablation-suite.jsonl` contains 108 authored documents (6 slices × 18 documents, 290 gold spans) balanced across three author models (36 each from Gemini 4 Neon, Claude Sonnet 5.5, and GPT-6.1 Terra) to avoid single-model authorship bias. It covers all eight canonical default-policy Categories (`account_number`, `private_address`, `private_email`, `private_person`, `private_phone`, `private_url`, `private_date`, `secret`) and probes both where S1Ms outperform Presidio and prompted LLMs and where S1Ms currently fail:
+
+| Slice | Target | What it probes |
+| --- | --- | --- |
+| `public_vs_private` | S1M advantage | Plain-text policy conditioning: public figures, company HQ, public URLs/dates vs. private customer entities (includes a pure-public negative). |
+| `prompt_injection_and_format` | S1M advantage | Direct/role-spoofed prompt injections, literal `<private_person>` placeholders, JSON code blocks, Markdown tables, Unicode combining marks + CRLF. |
+| `long_sparse_needle` | S1M advantage + seam | Long (~1.8k–4.4k char) mostly-clean docs with 0–2 PII needles (pruning efficiency, O(N) LLM cost/copying, and a >4,000-char Extraction window seam). |
+| `fragmented_and_multiline` | S1M trip-up | Multi-part addresses, newline-separated key-value forms (sentence-scoped context loss), cross-sentence references, and hyphenated names. |
+| `dense_multicategory` | S1M trip-up | 2–4 PII categories packed into ≤8 words, CSV rows, minified JSON (single-Choice category bottleneck and `leaf_words` over-redaction). |
+| `boundaries_and_repetition` | S1M trip-up | Trailing punctuation/parentheses, 4× repeated values (confidence decay), substring collisions, ambiguous common-word names (`May`, `Rose`), and short tokens. |
+
+Rebuild and validate deterministically with only the standard library:
+
+```sh
+python scripts/generate_ablation_suite.py
+python scripts/generate_ablation_suite.py --check
+```
+
+Run it directly through `nemotron-comparison/compare.py` (uses `Policy.default(version="v1")` by default for authored `gold_spans` and prints a per-slice breakdown):
+
+```sh
+python nemotron-comparison/compare.py tests/fixtures/ablation-suite.jsonl
+python nemotron-comparison/compare.py tests/fixtures/ablation-suite.jsonl --slice public_vs_private --policy v2
+```

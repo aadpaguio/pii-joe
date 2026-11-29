@@ -40,6 +40,13 @@ class SubmittedText:
                 return start + offset, end + offset
         raise ValueError("Region is protected or outside the submitted source map")
 
+    def is_protected_span(self, start: int, end: int) -> bool:
+        """True when a submitted span lies entirely inside one synthetic protection marker."""
+        return any(
+            segment.protected and segment.submitted[0] <= start < end <= segment.submitted[1]
+            for segment in self.segments
+        )
+
     def original_interval(self, start: int, end: int) -> Interval:
         """Map an entirely visible submitted span back to original offsets."""
         for segment in self.segments:
