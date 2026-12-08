@@ -8,7 +8,7 @@ This packet contains all **308 evaluated documents** across our three evaluation
 | --- | --- | ---: | --- | --- |
 | [`nemotron/`](nemotron/summary.md) | Nemotron-PII (base benchmark) | 100 | `nemotron` | General recall and over-redaction across realistic multi-category PII documents. |
 | [`lexsi-no-pii/`](lexsi-no-pii/summary.md) | Lexsi no-PII (clean negatives) | 100 | `v2` | False-positive rate and over-redaction on documents with zero PII. |
-| [`ablation-108/`](ablation-108/summary.md) | Multi-model ablation suite (6 slices) | 108 | `v2` | Targeted stress tests written by 3 models (Gemini, Sonnet, Terra) across 6 slices. |
+| [`challenge-set-108/`](challenge-set-108/summary.md) | Multi-model challenge set (6 slices) | 108 | `v2` | Targeted stress tests written by 3 models (Gemini, Sonnet, Terra) across 6 slices. |
 
 ## Files at the top level
 
@@ -66,9 +66,9 @@ False-positive rate and over-redaction on documents with zero PII. See [`lexsi-n
 | `presidio` | 100/100 | 0 | n/a | 0.0826 | 0.01s | $0.00000 | 0.00x |
 | `llm` | 100/100 | 0 | n/a | 0.0000 | 1.24s | $0.01277 | 1.00x |
 
-## Multi-model ablation suite (6 slices) (108 docs, policy `v2`)
+## Multi-model challenge set (6 slices) (108 docs, policy `v2`)
 
-Targeted stress tests written by 3 models (Gemini, Sonnet, Terra) across 6 slices. See [`ablation-108/summary.md`](ablation-108/summary.md) for full details.
+Targeted stress tests written by 3 models (Gemini, Sonnet, Terra) across 6 slices. See [`challenge-set-108/summary.md`](challenge-set-108/summary.md) for full details.
 
 | Tool | Finished | Failures | Char recall | Over-redaction | Avg latency | Total cost | Exposure |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

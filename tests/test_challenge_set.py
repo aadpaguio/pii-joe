@@ -1,4 +1,4 @@
-"""Offline tests for the authored S1M ablation & stress-test suite."""
+"""Offline tests for the authored S1M challenge set."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITE_PATH = ROOT / "tests" / "fixtures" / "ablation-suite.jsonl"
-GENERATOR_PATH = ROOT / "scripts" / "generate_ablation_suite.py"
+SUITE_PATH = ROOT / "tests" / "fixtures" / "challenge-set.jsonl"
+GENERATOR_PATH = ROOT / "scripts" / "generate_challenge_set.py"
 COMPARE_PATH = ROOT / "nemotron-comparison" / "compare.py"
 
 
@@ -22,8 +22,8 @@ def _load_module(name: str, path: Path):
     return module
 
 
-def test_ablation_suite_matches_generator_and_invariants() -> None:
-    gen = _load_module("generate_ablation_suite", GENERATOR_PATH)
+def test_challenge_set_matches_generator_and_invariants() -> None:
+    gen = _load_module("generate_challenge_set", GENERATOR_PATH)
     rows = [json.loads(line) for line in SUITE_PATH.read_text(encoding="utf-8").splitlines()]
     expected = gen.build()
     gen.validate(rows, expected)
@@ -32,7 +32,7 @@ def test_ablation_suite_matches_generator_and_invariants() -> None:
     assert sum(len(row["text"]) > 4000 for row in rows) >= 3
 
 
-def test_compare_loads_ablation_suite_and_self_checks(monkeypatch) -> None:
+def test_compare_loads_challenge_set_and_self_checks(monkeypatch) -> None:
     # Ensure compare.py can be imported without real provider credentials.
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key-offline")
     compare = _load_module("nemotron_compare", COMPARE_PATH)
@@ -58,18 +58,18 @@ def test_compare_loads_ablation_suite_and_self_checks(monkeypatch) -> None:
 def test_export_eval_packet_creates_all_files(tmp_path) -> None:
     exporter = _load_module("export_eval_packet", ROOT / "scripts" / "export_eval_packet.py")
     payload = {
-        "sample_path": "tests/fixtures/ablation-suite.jsonl",
+        "sample_path": "tests/fixtures/challenge-set.jsonl",
         "policy_mode": "v2",
         "threshold": 0.5,
         "thresholds": {},
         "threshold_grid": [0.0, 0.5, 1.0],
         "doc_count": 1,
-        "paired_ids": ["ablation-001"],
+        "paired_ids": ["challenge-001"],
         "slices": ["public_vs_private"],
         "budgets": {"choice:jev": {"observed_usd": 0.001, "attempts": 5, "stopped": None}},
         "records": {
             "choice:jev": {
-                "ablation-001": {
+                "challenge-001": {
                     "ok": True,
                     "slice": "public_vs_private",
                     "author_model": "gemini-4-neon",

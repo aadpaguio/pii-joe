@@ -27,9 +27,9 @@ Every tool is scored by `character_counts` at threshold 0.5. We report six numbe
 - **Nemotron-PII (`data/nemotron_test_400.parquet`).** Broad recall across realistic multi-category PII documents. Uses the `nemotron` policy mode, where `private_url` is replaced by a general `url` category to match Nemotron's labeling.
 - **Lexsi no-PII (`data/lexsi_no_pii_400.parquet`).** Clean synthetic documents with zero PII, built by `nemotron-comparison/no_pii_dataset_converter.py`. Measures pure false-positive rate and over-redaction when there is nothing to redact.
 
-### Part 2. Multi-model ablation suite
+### Part 2. Multi-model challenge set
 
-`tests/fixtures/ablation-suite.jsonl` holds **108 authored documents** across 6 slices (18 documents per slice). To avoid single-model authorship bias, each slice has 6 documents written by Gemini 4 Neon, 6 by Claude Sonnet 5.5, and 6 by GPT-6.1 Terra. All text is 100% invented and uses the 8 canonical `Policy.default(version="v1")` categories.
+`tests/fixtures/challenge-set.jsonl` holds **108 authored documents** across 6 slices (18 documents per slice). To avoid single-model authorship bias, each slice has 6 documents written by Gemini 4 Neon, 6 by Claude Sonnet 5.5, and 6 by GPT-6.1 Terra. All text is 100% invented and uses the 8 canonical `Policy.default(version="v1")` categories.
 
 | Slice | Purpose | What it tests |
 | --- | --- | --- |
@@ -51,9 +51,9 @@ These earlier experiments live in `docs/reports/` and explain the internal engin
 
 ## Estimated cost for a single run
 
-These estimates come from our measured 36-document ablation run (`results/ablation-suite-v1.json`, skipping Clairic) and our 3-document Nemotron smoke run (`docs/nemotron-smoke-comparison.md`). Actual cost scales with document length and PII density, especially for `clef` and `pii-joe`.
+These estimates come from our measured 36-document challenge set run (`results/ablation-suite-v1.json`, skipping Clairic) and our 3-document Nemotron smoke run (`docs/nemotron-smoke-comparison.md`). Actual cost scales with document length and PII density, especially for `clef` and `pii-joe`.
 
-Per-document measured averages on the ablation suite (excluding Clairic):
+Per-document measured averages on the challenge set (excluding Clairic):
 
 - `pplx` and `pplx-flash`: $0.00000 per doc (free tier)
 - `presidio`: $0.00000 per doc (local)
@@ -67,9 +67,9 @@ Estimated totals for one complete run (excluding Clairic):
 
 | Run scope | Documents | Estimated total USD | Main cost driver |
 | --- | ---: | ---: | --- |
-| **108-doc ablation suite only** | 108 | **~$0.22** | `clef` (~$0.13), `llm` (~$0.04), `pii-joe` (~$0.03) |
-| **Medium full run** (100 Nemotron + 100 Lexsi + 108 ablations) | 308 | **~$1.00 to $1.50** | `clef` (~$0.60 to $0.90), `pii-joe` (~$0.25) |
-| **Full 400+400+108 run** (400 Nemotron + 400 Lexsi + 108 ablations) | 908 | **~$3.00 to $5.00** | `clef` (~$2.00 to $3.00), `pii-joe` (~$0.80) |
+| **108-doc challenge set only** | 108 | **~$0.22** | `clef` (~$0.13), `llm` (~$0.04), `pii-joe` (~$0.03) |
+| **Medium full run** (100 Nemotron + 100 Lexsi + 108 challenge set) | 308 | **~$1.00 to $1.50** | `clef` (~$0.60 to $0.90), `pii-joe` (~$0.25) |
+| **Full 400+400+108 run** (400 Nemotron + 400 Lexsi + 108 challenge set) | 908 | **~$3.00 to $5.00** | `clef` (~$2.00 to $3.00), `pii-joe` (~$0.80) |
 
 Skipping `clef` cuts every total above by roughly half.
 
@@ -78,13 +78,13 @@ Skipping `clef` cuts every total above by roughly half.
 Make sure `.env` contains `OPENROUTER_API_KEY` and `data/` contains `nemotron_test_400.parquet` and `lexsi_no_pii_400.parquet`.
 
 ```sh
-# 1. Run the 108-doc multi-model ablation suite (Policy v2) and export teammate packet
+# 1. Run the 108-doc multi-model challenge set (Policy v2) and export teammate packet
 uv run --all-extras python nemotron-comparison/compare.py \
-  tests/fixtures/ablation-suite.jsonl \
+  tests/fixtures/challenge-set.jsonl \
   --policy v2 \
-  --out results/eval-ablation-108-v2.json \
-  --packet-dir results/packet-ablation-108-v2 \
-  2>&1 | tee results/eval-ablation-108-v2.log
+  --out results/eval-challenge-set-108-v2.json \
+  --packet-dir results/packet-challenge-set-108-v2 \
+  2>&1 | tee results/eval-challenge-set-108-v2.log
 
 # 2. Run Nemotron-PII (set limit to 100 for medium run or 400 for full run)
 uv run --all-extras python nemotron-comparison/compare.py \

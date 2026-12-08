@@ -64,9 +64,9 @@ This new set is used once to compare old and new policies. After that comparison
 it is used validation data, not an untouched test set. The original five reserved
 hard cases remain reserved.
 
-## S1M ablation and stress-test suite
+## S1M challenge set
 
-`ablation-suite.jsonl` contains 108 authored documents (6 slices × 18 documents, 290 gold spans) balanced across three author models (36 each from Gemini 4 Neon, Claude Sonnet 5.5, and GPT-6.1 Terra) to avoid single-model authorship bias. It covers all eight canonical default-policy Categories (`account_number`, `private_address`, `private_email`, `private_person`, `private_phone`, `private_url`, `private_date`, `secret`) and probes both where S1Ms outperform Presidio and prompted LLMs and where S1Ms currently fail:
+`challenge-set.jsonl` contains 108 authored documents (6 slices × 18 documents, 290 gold spans) balanced across three author models (36 each from Gemini 4 Neon, Claude Sonnet 5.5, and GPT-6.1 Terra) to avoid single-model authorship bias. It covers all eight canonical default-policy Categories (`account_number`, `private_address`, `private_email`, `private_person`, `private_phone`, `private_url`, `private_date`, `secret`) and probes both where S1Ms outperform Presidio and prompted LLMs and where S1Ms currently fail:
 
 | Slice | Target | What it probes |
 | --- | --- | --- |
@@ -80,13 +80,13 @@ hard cases remain reserved.
 Rebuild and validate deterministically with only the standard library:
 
 ```sh
-python scripts/generate_ablation_suite.py
-python scripts/generate_ablation_suite.py --check
+python scripts/generate_challenge_set.py
+python scripts/generate_challenge_set.py --check
 ```
 
 Run it directly through `nemotron-comparison/compare.py` (uses `Policy.default(version="v1")` by default for authored `gold_spans` and prints a per-slice breakdown):
 
 ```sh
-python nemotron-comparison/compare.py tests/fixtures/ablation-suite.jsonl
-python nemotron-comparison/compare.py tests/fixtures/ablation-suite.jsonl --slice public_vs_private --policy v2
+python nemotron-comparison/compare.py tests/fixtures/challenge-set.jsonl
+python nemotron-comparison/compare.py tests/fixtures/challenge-set.jsonl --slice public_vs_private --policy v2
 ```

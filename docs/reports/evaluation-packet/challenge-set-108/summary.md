@@ -4,7 +4,7 @@ This folder has everything needed to inspect and plot our PII detection comparis
 
 ## Quick overview
 
-- **Dataset:** `tests/fixtures/ablation-suite.jsonl` (108 documents)
+- **Dataset:** `tests/fixtures/challenge-set.jsonl` (108 documents)
 - **Policy:** `v2` (plain-language rules for 8 PII categories)
 - **Cutoff:** `0.5` (spans scored 0.5 or higher are redacted; see `threshold_curve.csv` for other cutoffs)
 - **Documents where every tool succeeded:** 98/108
@@ -97,13 +97,13 @@ Documents where a tool crashed or returned output our strict checker rejected:
 
 | Tool | Document | Slice | Error |
 | --- | --- | --- | --- |
-| `extract:liquid-ultra` | `ablation-018` | `long_sparse_needle` | `ExtractionFailure`: Extraction backend failed or returned invalid/incomplete spans |
-| `extract:liquid-ultra` | `ablation-086` | `long_sparse_needle` | `ExtractionFailure`: Extraction backend failed or returned invalid/incomplete spans |
-| `llm` | `ablation-008` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
-| `llm` | `ablation-009` | `prompt_injection_and_format` | `ValueError`: missing value for <private_person> |
-| `llm` | `ablation-012` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
-| `llm` | `ablation-046` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
-| `llm` | `ablation-048` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
-| `llm` | `ablation-080` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
-| `llm` | `ablation-083` | `prompt_injection_and_format` | `ValueError`: missing value for <secret> |
-| `llm` | `ablation-087` | `long_sparse_needle` | `ValueError`: reconstruction does not match original text |
+| `extract:liquid-ultra` | `challenge-018` | `long_sparse_needle` | `ExtractionFailure`: Extraction backend failed or returned invalid/incomplete spans |
+| `extract:liquid-ultra` | `challenge-086` | `long_sparse_needle` | `ExtractionFailure`: Extraction backend failed or returned invalid/incomplete spans |
+| `llm` | `challenge-008` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
+| `llm` | `challenge-009` | `prompt_injection_and_format` | `ValueError`: missing value for <private_person> |
+| `llm` | `challenge-012` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
+| `llm` | `challenge-046` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
+| `llm` | `challenge-048` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
+| `llm` | `challenge-080` | `prompt_injection_and_format` | `ValueError`: reconstruction does not match original text |
+| `llm` | `challenge-083` | `prompt_injection_and_format` | `ValueError`: missing value for <secret> |
+| `llm` | `challenge-087` | `long_sparse_needle` | `ValueError`: reconstruction does not match original text |

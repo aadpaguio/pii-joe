@@ -140,7 +140,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nemotron", required=True, help="Path to Nemotron-PII JSON output")
     parser.add_argument("--lexsi", required=True, help="Path to Lexsi no-PII JSON output")
-    parser.add_argument("--ablation", required=True, help="Path to 108-doc ablation JSON output")
+    parser.add_argument(
+        "--challenge-set", required=True, help="Path to 108-doc challenge set JSON output"
+    )
     parser.add_argument("--out-dir", required=True, help="Target unified packet directory")
     args = parser.parse_args()
 
@@ -158,10 +160,10 @@ def main() -> None:
             Path(args.lexsi),
         ),
         (
-            "ablation-108",
-            "Multi-model ablation suite (6 slices)",
+            "challenge-set-108",
+            "Multi-model challenge set (6 slices)",
             "Targeted stress tests written by 3 models (Gemini, Sonnet, Terra) across 6 slices.",
-            Path(args.ablation),
+            Path(args.challenge_set),
         ),
     ]
     build_unified_packet(datasets, Path(args.out_dir))

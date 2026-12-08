@@ -4,7 +4,7 @@ All tools are scored by pii_joe.evaluation.metrics.character_counts on the same
 Documents, the same Category mapping, and the same policy.
 Usage: python nemotron-comparison/compare.py data/nemotron_test_400.parquet [limit=3]
        python nemotron-comparison/compare.py data/lexsi_no_pii_400.parquet [limit=3]
-       python nemotron-comparison/compare.py tests/fixtures/ablation-suite.jsonl [limit=36]
+       python nemotron-comparison/compare.py tests/fixtures/challenge-set.jsonl [limit=36]
            [--policy v1|v2|nemotron] [--slice <name>]
 See nemotron-comparison/README.md.
 """
@@ -133,8 +133,8 @@ def to_document(row):
             text,
             tuple(GoldSpan(a, b, c) for a, b, c in gold),
             (),
-            source=str(row.get("source", "authored-ablation-v1")),
-            split=str(row.get("split", "ablation")),
+            source=str(row.get("source", "authored-challenge-v1")),
+            split=str(row.get("split", "challenge")),
         )
     raw = ast.literal_eval(row["spans"]) if isinstance(row["spans"], str) else row["spans"]
     gold, excluded = [], []
@@ -624,7 +624,7 @@ def _self_check():
     assert intersection_size(d.excluded, [(0, 2)]) == 0
     a = to_document(
         {
-            "id": "ablation-test",
+            "id": "challenge-test",
             "text": "Visit https://id.example.test/u/al",
             "gold_spans": [
                 {

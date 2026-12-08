@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate and validate the authored S1M ablation & stress-test suite.
+"""Generate and validate the authored S1M challenge set.
 
 Uses only the Python standard library. Offsets are computed directly from
 explicit ``(category, value)`` segments (never regex or substring search) and
@@ -15,8 +15,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "tests" / "fixtures" / "ablation-suite.jsonl"
-CONTRIBUTIONS_DIR = ROOT / "scripts" / "ablation_data"
+TARGET = ROOT / "tests" / "fixtures" / "challenge-set.jsonl"
+CONTRIBUTIONS_DIR = ROOT / "scripts" / "challenge_set_data"
 CONTRIBUTION_FILES = ("sonnet.json", "terra.json")
 
 CATEGORIES = frozenset(
@@ -101,14 +101,14 @@ def make_doc(
         else:
             text += part
     return {
-        "id": f"ablation-{index:03d}",
+        "id": f"challenge-{index:03d}",
         "slice": slice_name,
         "hypothesis": hypothesis,
         "author_model": author_model,
         "text": text,
         "gold_spans": spans,
-        "source": "authored-ablation-v1",
-        "split": "ablation",
+        "source": "authored-challenge-v1",
+        "split": "challenge",
         "language": "en",
         "tags": tags,
     }
@@ -642,7 +642,7 @@ def build() -> list[dict[str, Any]]:
 
 def validate(rows: list[dict[str, Any]], expected: list[dict[str, Any]]) -> None:
     if rows != expected:
-        raise ValueError("ablation-suite.jsonl differs from generator output; regenerate it")
+        raise ValueError("challenge-set.jsonl differs from generator output; regenerate it")
     seen_ids: set[str] = set()
     seen_texts: set[str] = set()
     slice_counts = dict.fromkeys(SLICES, 0)
@@ -701,7 +701,7 @@ def validate(rows: list[dict[str, Any]], expected: list[dict[str, Any]]) -> None
         raise ValueError(f"Missing categories in suite: {missing}")
 
     print(
-        f"Validated {len(rows)} ablation documents across {len(SLICES)} slices and "
+        f"Validated {len(rows)} challenge set documents across {len(SLICES)} slices and "
         f"{len(author_counts)} author models ({total_spans} gold spans, all "
         f"{len(CATEGORIES)} default categories covered)."
     )
@@ -712,7 +712,7 @@ def main() -> None:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Validate tests/fixtures/ablation-suite.jsonl without rewriting it.",
+        help="Validate tests/fixtures/challenge-set.jsonl without rewriting it.",
     )
     args = parser.parse_args()
 
