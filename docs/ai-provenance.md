@@ -1,7 +1,7 @@
 # Appendix: AI Provenance
 
 > **Purpose & Scope**
-> For transparency, this appendix documents how we used AI coding assistants via T3 Code during the development of `pii-joe` (Oct 20 – Dec 2, 2026), what pre-existing design specifications guided the initial build, and where we directed architecture, evaluation, and design choices.
+> For transparency, this appendix documents how we used AI coding assistants via T3 Code during the development of `pii-joe` (Oct 20 – Nov 25, 2026), what pre-existing design specifications guided the initial build, and where we directed architecture, evaluation, and design choices.
 >
 > **Note on quotes:** The blockquotes below are **snippets** of our verbatim prompts and responses from T3 Code threads, excerpted for readability due to the length of the full transcripts.
 
@@ -14,14 +14,12 @@ Across the `47` commits on `main` (`41` by Arnald Paguio—`38` direct commits a
 | Dates | Workstream | Models Used (T3 Code) | Explicit Evidence |
 | :--- | :--- | :--- | :--- |
 | Oct 20–22 | Core library bootstrap, Jev/Clairic adapters, bisection, bounded harness, batching/chunk/policy studies, TLS hardening | GPT-6.1 Sol (`codex`) | Commit `c31f0b4`–Commit `1e1a571` (`21` local checkpoint refs in `refs/t3/checkpoints/`) |
-| Oct 23 | Interactive HTML code guide (`docs/PII-Joe Code Guide.html`) | Claude Opus 5.5 | `Co-Authored-By:` trailer on Commit `7fce29a`, HTML meta tag (`7` checkpoint refs) |
 | Oct 31 | Decision model lineup ADR & plain-English `README.md` rewrite | Claude Opus 5.5 (+ Haiku 5.5 subagent) | `Co-Authored-By:` trailer on Commit `2be7803` |
 | Nov 13 | Decision fan-out probe & adoption (`PR #1`), Nemotron-PII comparison script | Claude Opus 5.5 (+ Haiku 5.5 subagent) | `Co-Authored-By:` trailers on Commit `e115c83`, Commit `92400f3`, Commit `07d1687` |
 | Nov 19 | OpenRouter Extractions migration (`PR #2`), per-item confidence (ADR 0006), `JulianBranch` budget/failure isolation & no-PII eval (`PR #3`) | Claude Opus 5.5 (+ Haiku 5.5 subagents) | `Co-Authored-By:` trailers on Commit `9aa0628`–Commit `9d5a8e2` (8 commits) |
 | Nov 25 | 108-doc multi-model synthetic challenge set, extraction fixes, unified 308-doc evaluation packet | Gemini 4 Neon (orchestration & 36 docs), Claude Sonnet 5.5 (36 docs), GPT-6.1 Terra (36 docs) | Commit `7730ea2`, Commit `3b246f7`; `docs/evaluation-plan.md` and per-doc `author_model` fields in `metrics.json` |
-| Dec 2 | Paper drafting assistance & terminology review | Gemini 4 Neon | T3 Code thread (*Research on PII Redaction and System One Models*; no code commits) |
 
-- **Git commit trailers:** `13` of `47` commits on `main` carry `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Earlier Codex commits and Nov 25 Gemini commits did not emit `Co-Authored-By` trailers and are documented above via T3 Code thread records and local checkpoint refs.
+- **Git commit trailers:** `12` commits across the Claude Opus 5.5 workstreams above carry `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Earlier Codex commits and Nov 25 Gemini commits did not emit `Co-Authored-By` trailers and are documented above via T3 Code thread records and local checkpoint refs.
 - **Synthetic dataset provenance:** All `108` authored challenge set documents explicitly record `author_model` (`gemini-4-neon`, `claude-sonnet-5-5`, `gpt-6.1-terra`) in `docs/reports/evaluation-packet/challenge-set-108/metrics.json` and `docs/evaluation-plan.md`.
 
 ---
@@ -186,7 +184,7 @@ We kicked off the repository and implementation against that plan in the opening
 
 ---
 
-### E. Security Hygiene & Paper Framing
+### E. Security Hygiene
 
 - **Oct 22 — Proactively auditing the emSign CA security incident** *(Thread: Create GitHub Repository)*
   > "https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576/6 — read this, assess what I need to do to protect this repo."
