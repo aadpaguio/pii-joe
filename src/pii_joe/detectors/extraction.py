@@ -82,17 +82,18 @@ class ExtractionDetector(Detector):
 
     def __init__(
         self,
-        backend: ExtractionBackend | str = "clairic",
+        backend: ExtractionBackend | str = "liquid/d1.2",
         *,
         allow_offsite: bool = False,
         config: ExtractionConfig | None = None,
     ) -> None:
         if isinstance(backend, str):
-            if backend != "clairic":
-                raise ValueError("Unknown extraction backend")
             from ..backends.clairic import ClairicBackend
 
-            backend = ClairicBackend(allow_offsite=allow_offsite)
+            model = "cloudflare/clairic" if backend == "clairic" else backend
+            if "/" not in model:
+                raise ValueError("Unknown extraction backend")
+            backend = ClairicBackend(model=model, allow_offsite=allow_offsite)
         self.backend = backend
         self.allow_offsite = allow_offsite
         self.config = config or ExtractionConfig()

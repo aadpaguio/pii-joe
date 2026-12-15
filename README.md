@@ -1,197 +1,204 @@
 # PII-Joe
 
-PII-Joe is a Python library that finds personal information (PII) in text and replaces it with placeholders on your machine. You can restore the original text from the placeholders later.
+PII-Joe is a lightweight Python library for detecting and redacting personally identifiable information (PII) using **System One models (S1Ms)**. It is designed as a plug-and-play layer for text pipelines (chats, RAG, analytics, and logging).
 
-The library finds PII in two ways. Both ways use the same redaction API.
+PII-Joe supports both classes of S1Ms available through OpenRouter—**extraction models (recommended)** and **choice models**—behind a single async-first API, with local pseudonymization, masking, and restoration. **For most workloads, use an extraction model (`ExtractionDetector`)**: in our benchmarks they match LLM-level recall with ~7x lower latency, near-zero over-redaction, and a fraction of the cost of choice-model bisection.
 
-- **Choice bisection** asks a choice model, such as Jev on OpenRouter, whether a region contains PII. It divides the region until it locates the spans.
-- **Single-pass extraction** asks an extraction model, Cloudflare Clairic, to return the PII values and their offsets in one request.
+---
 
-The library is async first. The core has no runtime dependencies. Core imports and offline tests need no credentials and make no network calls.
+## Installation
 
-## Status
-
-These parts work now:
-
-- Shared types, policies, redaction, and restore
-- Propagation of Exact spans to identical occurrences
-- The async Detector base contract
-- `ChoiceDetector` with a live-probed OpenRouter choice backend
-- `ExtractionDetector` with Clairic and sequential windows
-- A paired synthetic pilot on 30 documents
-- An interactive Jupyter demo
-
-Both detectors use source-mapped protection. Both keep a request ledger that contains no text.
-
-These parts are not done: baselines, calibration, integration, and the local web app.
-
-For the plan and the evidence behind it, read the [implementation plan](docs/implementation-plan.md), [default policy evidence](docs/default-policy.md), [backend gates](docs/backend-probes.md), and [access register](docs/data-and-model-access.md).
-
-## Install and check
-
-You need Python 3.12 or newer. Development uses Python 3.12.10.
-
-1. Install [uv](https://docs.astral.sh/uv/) **0.13.4 or newer**.
-2. Run these commands from the repository root:
+Requires Python 3.12+.
 
 ```sh
-uv sync --locked --all-extras
-uv run --all-extras pytest
-uv run --all-extras python scripts/validate_synthetic_probes.py
-uv run --all-extras ruff check .
-uv run --all-extras ruff format --check .
-uv run --all-extras mypy
-uv run --all-extras python examples/local_redaction.py
-uv build
+git clone https://github.com/aadpaguio/pii-joe.git
+cd pii-joe
+pip install -e .
 ```
 
-CI runs the same offline checks. `uv.lock` pins the development dependencies.
+Or with [`uv`](https://docs.astral.sh/uv/):
 
-The October 2026 certificate update changed TLS setup. Read the [TLS incident assessment](docs/tls-security.md) before you create a new environment. It gives the local upgrade steps and explains the old-pip trap.
+```sh
+uv sync
+```
 
-## Redact and restore text
+Set your OpenRouter API key before running live detection (PII-Joe never loads `.env` automatically and requires `allow_offsite=True` before sending text over the network):
+
+```sh
+export OPENROUTER_API_KEY="your-key-here"
+```
+
+---
+
+## Quick Start
+
+PII-Joe splits the workflow into **detection** (calling an S1M to locate candidate spans and probabilities) and **redaction** (replacing spans locally with placeholders or `[REDACTED]`).
 
 ```python
-from pii_joe import Detection, ScoreProvenance, Span, redact, restore
+from pii_joe import ExtractionDetector, Policy, redact, restore
 
-text = "Contact Ada."
-detection = Detection(text, (
-    Span(8, 11, "private_person", 0.9, "exact",
-         ScoreProvenance("synthetic", "item correctness", 0.9)),
-))
+text = (
+    "Hi, this is James Bond. Call 617-007-0142 or email "
+    "jb@mail.com; card ending in 0007 was charged twice."
+)
+
+# 1. Detect PII with an extraction S1M (recommended)
+detector = ExtractionDetector(backend="liquid/d1.2", allow_offsite=True)
+detection = detector.detect(text, Policy.default())
+# In async code, use: detection = await detector.adetect(text, Policy.default())
+
+# 2. Redact locally with reversible placeholders
 redaction = redact(detection, threshold=0.5)
-assert redaction.text == "Contact <PRIVATE_PERSON_1>."
+print(redaction.text)
+# Hi, this is <PRIVATE_PERSON_1>. Call <PRIVATE_PHONE_1> or email
+# <PRIVATE_EMAIL_1>; card ending in <ACCOUNT_NUMBER_1> was charged twice.
+
+# 3. Restore original values locally from the in-memory lookup table
 assert restore(redaction.text, redaction) == text
+
+# Re-threshold or switch to irreversible masking with zero new model calls
+strict = redact(detection, threshold=0.9)
+masked = redact(detection, threshold=0.5, mode="mask")
 ```
 
-This example supplies the spans by hand. It does not detect PII.
-
-- You can call `redact()` again on the same Detection with a different threshold. This makes no model calls.
-- `propagate(detection)` copies Exact spans to identical, case-sensitive occurrences at word boundaries. It checks boundaries at letter, digit, and underscore edges. Spans that were already detected stay.
-- Overlapping intervals merge. Adjacent intervals stay separate.
-- The label with the highest probability wins. Ties go to the Category name, then to the original offsets. The same rule applies to every occurrence.
-- Identical values in the merged result share one placeholder.
-
-### Keep redaction data private
-
-Detections and Redactions keep the original text in memory, so keep them inside the caller's scope. Their normal representations hide the text and the restoration values. If you serialize them, you are responsible for that data.
-
-Mask mode writes `[REDACTED]` and keeps no restoration lookup. `restore()` does one replacement pass. It leaves changed or unknown placeholders as they are.
-
-Do not commit raw PII or restoration tables. Git ignores local `data/`, `results/`, environment files, and logs.
-
-## Score regions with a choice model
-
-Install `pii-joe[openrouter]`. The library reads `OPENROUTER_API_KEY` from the environment. It never loads `.env` automatically. You must enable offsite execution explicitly:
+Switching to a choice model only changes the detector line:
 
 ```python
-from pii_joe import Policy
-from pii_joe.backends import OpenRouterChoiceBackend
+from pii_joe import ChoiceDetector
 
-backend = OpenRouterChoiceBackend(allow_offsite=True)
-# Inside an async function:
-# result = await backend.choose(text, 0, len(text), Policy.default(), question="both")
+detector = ChoiceDetector(backend="jev-1.13", allow_offsite=True)
 ```
 
-The default model is `typesafe/jev-1.13`. Pass `model=` to use a different OpenRouter choice model. The [choice model lineup](docs/adr/0005-decision-model-lineup.md) lists the models we compare.
+---
 
-`choose()` scores one region in its context. It does not locate spans. Each call makes one request with zero retries and rejects incomplete responses. It keeps the returned model ID, the raw probability vector, the usage, and the measured USD cost when the provider reports it. You can ask the presence question and the Category question separately. The scores are not empirically calibrated.
+## API Overview
 
-### Repeat the authored probe
+The core API consists of four operations:
 
-1. Put `OPENROUTER_API_KEY` in a `.env` file. Git ignores this file.
-2. Run the probe:
+- **`detector.detect(text, policy)` / `await detector.adetect(text, policy)`** — Runs the configured S1M under `policy` and returns a `Detection` containing candidate `Span`s, categories, confidence scores, latency, cost, and a text-free request ledger.
+- **`redact(detection, threshold=0.5, mode="placeholder")`** — Replaces every span at or above `threshold` with consistent placeholders (e.g., `<PRIVATE_PERSON_1>`) or `[REDACTED]` in `"mask"` mode. Returns a `Redaction` holding the masked text and restoration lookup.
+- **`restore(text, redaction)`** — Swaps placeholders back to their original values locally in a single pass.
+- **`propagate(detection)`** — Scans the document locally for identical, case-sensitive, whole-word matches of any exact span (enabled by default via `propagate=True`).
 
-```sh
-uv run --all-extras python scripts/probe_openrouter.py --allow-offsite
+Because detection and redaction are separate, you can adjust thresholds, switch between pseudonymization and masking, or build confidence heat maps locally without making additional API calls.
+
+Detections and Redactions hold original text in memory only; their default `repr()` hides raw PII and restoration tables.
+
+---
+
+## Detector Backends
+
+Both detectors implement the same `Detector` interface and return the same `Detection` type. Errors propagate explicitly (`ExtractionFailure` or `ChoiceFailure`) with the attempted request ledger—an incomplete run never degrades into a clean negative.
+
+### Extraction Models (`ExtractionDetector`) — Recommended
+
+**Extraction models are the recommended choice for PII redaction in PII-Joe.** Extraction S1Ms return exact PII values, character offsets, and per-item confidence scores in a single pass over OpenRouter's extraction endpoint (`/api/alpha/extractions`). Because they locate spans directly without recursive bisection, they deliver higher recall, lower over-redaction, ~7x lower latency, and significantly lower cost than choice models.
+
+Supported OpenRouter extraction models via `ExtractionDetector(backend=..., allow_offsite=True)`:
+- `liquid/d1.2` (default) and `liquid/d1-ultra` (Liquid AI)
+- `perplexity/pplx-decider-v1.3` and `perplexity/pplx-decider-flash-v1.3` (Perplexity)
+
+Long documents are split into overlapping windows (4,000 characters with 512-character overlap by default), configurable via `ExtractionConfig(window_characters=..., overlap_characters=..., max_calls=..., max_cost=...)`.
+
+### Choice Models (`ChoiceDetector`)
+
+Choice S1Ms (TypeSafe's `typesafe/jev-1.13`, Cloudflare's `cloudflare/clef`, Liquid AI's `liquid/d1.1`, Perplexity's `perplexity/pplx-decider-flash-v1.2`, OpenAI's `openai/gpt-6-luna-decisions`) return probability distributions over fixed choices rather than character offsets.
+
+`ChoiceDetector` locates PII using **recursive bisection**:
+1. **Check and prune:** Ask whether each sentence contains any PII under the policy. Regions scoring below `pruning_threshold` (default `0.05`) are dropped.
+2. **Split:** Flagged regions longer than `leaf_words` (default `3`) are split in half at word boundaries and re-evaluated in the next wave.
+3. **Classify:** Regions of at most `leaf_words` (or a single unbroken token like an email or URL) are classified into the best matching category (or `none`).
+
+Tune bisection behavior, concurrency, and budgets with `ChoiceConfig(pruning_threshold=0.05, leaf_words=3, dense_max_words=8, dense_threshold=0.9, concurrency=4, fan_out=True, max_calls=1000, max_cost=None)`.
+
+---
+
+## Defining Policies
+
+A `Policy` is an ordered collection of `Category` definitions written in plain English. Because S1Ms read category descriptions as instructions, you can define custom policies for any domain without retraining a model:
+
+```python
+from pii_joe import Category, Policy
+
+medical_policy = Policy((
+    Category("patient_name", "A patient's full or partial name. Exclude doctors or public figures."),
+    Category("diagnosis", "A specific medical condition or diagnosis tied to a patient."),
+    Category("mrn", "A medical record number or patient ID (e.g., 'MRN-48291')."),
+))
+
+detection = detector.detect(text, medical_policy)
 ```
 
-Only this script loads `.env`. It sends three small synthetic texts and saves the response bodies, without HTTP headers, in `results/`. Before each request, it stops if the observed cost reached $0.01 or is missing. This is a check after each response, not a spending cap from the provider. CI never makes live calls. The [probe evidence](docs/backend-probes.md) gives the measured results and the remaining gates.
+`Policy.default()` ships with the eight categories from OpenAI's Privacy Filter: `account_number`, `private_address`, `private_email`, `private_person`, `private_phone`, `private_url`, `private_date`, and `secret`. An expanded policy wording is also available via `Policy.default(version="v2")`.
 
-## Locate spans with choice bisection
+---
 
-`ChoiceDetector(backend="jev-1.13", allow_offsite=True)` locates Enclosing spans with the OpenRouter backend. In async code, call `await detector.adetect(text, Policy.default())`. In other code, call `detector.detect(...)`.
+## Built-in Optimizations
 
-`ChoiceConfig` sets concurrency, pruning and stopping rules, request and character guards, the timeout, and an optional stop on observed cost. Errors propagate. An incomplete run never becomes a clean negative. Read [algorithm, accounting and limits](docs/choice-detector.md) for details.
+- **Exact span propagation:** Copies exact extraction matches to every identical, case-sensitive, whole-word occurrence locally (so `Ann` never matches `Annual`).
+- **Source-mapped masking across waves and windows:** Previously found PII is replaced with `[PII]` in subsequent bisection waves or extraction windows to avoid sending the same sensitive text offsite repeatedly; fully masked windows are skipped.
+- **Presence + category fan-out (`fan_out=True`):** In `ChoiceDetector`, regions of eight words or fewer ask both presence and category in a single request, cutting requests by 34% and cost by 10% in our probe.
+- **Dense early stopping & concurrency:** If both halves of an ≤8-word region score above `0.9`, bisection stops early and classifies the parent once. Requests run concurrently (default `4`) while preserving deterministic output order.
+- **Zero-call re-thresholding:** Changing thresholds or redaction modes runs entirely locally on the cached `Detection`.
 
-To run a complete offline example with a scripted backend:
+---
+
+## Evaluation Summary
+
+We evaluated 8 models across three datasets: a 100-sample subset of NVIDIA **Nemotron-PII**, a 100-sample PII-free baseline (**`lexsi-no-pii`**), and a custom 108-sample **Challenge-Set** covering six edge-case categories (public vs. private entities, prompt injections & structured formats, long sparse documents, multiline fragments, dense multi-category records, and word-boundary repetition).
+
+### Nemotron-PII (100 samples)
+
+| Family | Model | Failures | Character Recall | Over-redaction | Latency | Total Cost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Choice | `jev` (`typesafe/jev-1.13`) | 0 | 0.950 | 0.0610 | 3.12s | $0.12808 |
+| Choice | `clef` (`cloudflare/clef`) | 0 | 0.943 | 0.0725 | 6.85s | $0.45802 |
+| Extraction | `liquid` (`liquid/d1.2`) | 0 | 0.980 | 0.0126 | 0.39s | $0.00470 |
+| Extraction | `liquid-ultra` (`liquid/d1-ultra`) | 13 | 0.980 | 0.0273 | 0.45s | $0.00857 |
+| Extraction | `pplx` (`perplexity/pplx-decider-v1.3`) | 0 | 0.948 | 0.0016 | 0.40s | $0.00000 |
+| Extraction | `pplx-flash` (`perplexity/pplx-decider-flash-v1.3`) | 0 | 0.967 | 0.0018 | 0.40s | $0.00000 |
+| Baseline | `presidio` | 0 | 0.847 | 0.0114 | 0.03s | $0.00000 |
+| Baseline | `llm` (`meta/muse-ember`) | 3 | 0.990 | 0.0016 | 2.91s | $0.05934 |
+
+**Key findings:**
+- **Extraction S1Ms are the best overall fit for PII redaction:** they match LLM-level recall while running ~7x faster and costing a fraction of LLM or bisection-based choice pipelines.
+- **Zero false positives on PII-free text:** On `lexsi-no-pii`, `liquid`, `pplx`, `pplx-flash`, and `llm` achieved `0.00%` over-redaction (`liquid-ultra` `0.13%`), compared to `0.59%` for Jev, `1.57%` for Clef, and `8.26%` for Presidio.
+- **Robust on edge cases:** On the 108-sample Challenge-Set, extraction models matched or beat the LLM across all six slices, whereas the LLM had 7 failures on `prompt_injection_and_format` due to text-reconstruction mismatches.
+
+Full evaluation tables and methodology are in [docs/reports/evaluation-packet/summary.md](docs/reports/evaluation-packet/summary.md) and [docs/evaluation.md](docs/evaluation.md).
+
+---
+
+## Examples & Interactive Demo
+
+Run the offline examples (no API key or network calls required):
 
 ```sh
-uv run --all-extras python examples/choice_fake.py
+python examples/local_redaction.py
+python examples/choice_fake.py
+python examples/extraction_replay.py
 ```
 
-## Extract spans with Clairic
-
-1. Install `pii-joe[clairic]`.
-2. Set `OPENROUTER_API_KEY` in your application's environment. Clairic runs through OpenRouter's extraction endpoint, with the same key as Jev.
-3. Create `ExtractionDetector(backend="clairic", allow_offsite=True)`.
-
-The extraction detector has the same async and blocking interface as the choice detector. It sends one request for each input or window that fits, and it returns validated Exact spans.
-
-Each span's score is the model's confidence for that item, labeled `item_confidence`. It is not calibrated. To use Liquid's d1.2 instead, pass `ExtractionDetector(ClairicBackend(model="liquid/d1.2", allow_offsite=True), allow_offsite=True)`. If the input is truncated or an offset is invalid, the call fails. The detector never returns a partial result and never retries silently. Read [windowing, score semantics and limits](docs/extraction-detector.md) for details.
-
-To replay the captured synthetic fixture offline:
+Launch the interactive Jupyter demo (replays a captured response offline with a live threshold slider):
 
 ```sh
-uv run --all-extras python examples/extraction_replay.py
-```
-
-## Run the paired pilot
-
-The pilot compares both methods on the 30 development probes. It excludes the five reserved hard cases. The [evaluation guide](docs/evaluation.md) describes the six-Category fixture mapping, character metrics, source-mapped exposure, run manifests, resumable cells, and global budgets.
-
-Live runs are opt-in. Commit all changes before you start one:
-
-```sh
-uv run --all-extras python scripts/run_synthetic_pilot.py --allow-offsite
-uv run --all-extras python scripts/report_synthetic_pilot.py
-```
-
-Offline tests never make live inference calls.
-
-The [latest pilot report](docs/reports/synthetic-pilot-v3.md) includes all 30 pairs. It reports the first run, which stopped early, and the diagnostic separately. Scores are not calibrated across methods. The results are authored development evidence.
-
-## Try the Jupyter demo
-
-```sh
-uv sync --locked --all-extras
 uv run --all-extras jupyter lab notebooks/pii_joe_demo.ipynb
 ```
 
-[The notebook](notebooks/pii_joe_demo.ipynb) follows one authored email through **detect → redact → restore** in six short code cells. Run All replays a captured synthetic response offline. A slider reuses the stored Detection and makes zero new model calls. The real-provider setup appears only as reference code, and the notebook links to the detailed pilot report.
+---
 
-`notebooks/demo_support.py` holds the replay code. The notebook is saved with verified offline outputs. CI runs it with HTTP blocked and checks that threshold changes make no backend calls.
+## Development
 
-## What the experiments showed
+```sh
+uv sync --all-extras
+uv run --all-extras pytest
+uv run --all-extras ruff check .
+uv run --all-extras mypy
+```
 
-### Span fixes
-
-Choice results trim surrounding whitespace when they are emitted. Traversal and request regions do not change. Exact propagation checks word boundaries, so `Ann` does not spread into `Annual`. The [v3 pilot](docs/reports/synthetic-pilot-v3.md) rescored the stored v2 outputs with zero calls to isolate these fixes. The v2 artifacts are unchanged.
-
-### Batching
-
-**Different regions stay in separate requests.** The [pre-registered Jev batching probe](docs/jev-batching-protocol.md) completed 264 requests. Batching two regions saved 35.1% per question, but it caused three pruning flips where repeat noise caused two. The full noise, order, cost, and question-limit results are in [backend-probes.md](docs/backend-probes.md#jev-batching-probe--pre-registered-development-experiment).
-
-**One region's two questions now share a request.** With `fan_out=True`, the default, presence and Category for the same region go in one request. The [pre-registered fan-out probe](docs/fan-out-protocol.md) passed all five gates, with 34% fewer requests and 10% lower cost. The results are in [evaluation.md](docs/evaluation.md#decision-fan-out-probe).
-
-### Nemotron-PII smoke comparison
-
-The [smoke comparison](docs/nemotron-smoke-comparison.md) ran pii-joe, Clairic, Presidio and a prompted LLM on three Nemotron-PII documents. Nemotron labels every URL as PII, so we added a general `url` Category. pii-joe then found every gold span. The free Nemotron LLM failed on ignored reasoning settings and inexact copying, and `meta/muse-ember` worked. Clairic must be scored at threshold 0, because its scores are per field.
-
-### Why Jev misses PII
-
-The [saved-result analysis](docs/reports/jev-misses.md) explains the v2 misses. The category step rejected 43 PII characters, and eight more scored below the redaction cutoff. Early stopping lost none.
-
-### Smaller chunks
-
-The [chunk-size study](docs/reports/jev-chunks-v1.md) compares one-, two-, and three-word chunks on all 30 development documents. Smaller chunks hid less innocent text. They also missed more PII and needed more requests. The report gives the counts, request evidence, cost, and a paper-ready chart.
-
-## Write category descriptions as model instructions
-
-**Default policy v2** is available through `Policy.default(version="v2")`. `Policy.default()` still uses v1. V2 improved Jev on the new-document test but reduced Clairic redaction at the same cutoff, so it has not replaced the shared default.
-
-Each model reads the descriptions differently. Jev reads each description in its search question and in its category question. Clairic reads it as a field instruction.
-
-A good description says what the category includes, which partial values count, and when context is needed. It gives a short invented example and a clear exclusion. For example, a customer's city and ZIP code can be part of their private address. A city in travel notes is not automatically private.
-
-Write these rules from your labeling guide. Never copy evaluation values into the instructions. Never keep changing the wording until known failures disappear. Check the annotation rules of each dataset before you choose a policy. When you change the descriptions, run both methods again and record the complete policy fingerprint. Read [policy scope](docs/default-policy.md) and the [v2 comparison](docs/reports/policy-v2.md) for details.
+For architecture notes and deeper documentation, see:
+- [GLOSSARY.md](GLOSSARY.md) — shared terminology
+- [docs/extraction-detector.md](docs/extraction-detector.md) — extraction windowing, score semantics, and limits
+- [docs/choice-detector.md](docs/choice-detector.md) — bisection algorithm, accounting, and defaults
+- [docs/default-policy.md](docs/default-policy.md) — default policy v1 and v2 scope
+- [docs/evaluation.md](docs/evaluation.md) — metrics, exposure accounting, and pilot setup
