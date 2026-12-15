@@ -4,7 +4,7 @@ Record this protocol, the `fan_out` implementation, and `scripts/run_fan_out_pro
 
 ## What is tested
 
-`DecisionConfig(fan_out=True)` asks presence and Category in one `both` request for every region of at most `max(leaf_words, dense_max_words)` words, or an indivisible region. Classification reuses that answer instead of a separate Category request. All other settings stay at their defaults, with `concurrency=2` and a per-document cap of 64 requests, as in the synthetic pilot.
+`ChoiceConfig(fan_out=True)` asks presence and Category in one `both` request for every region of at most `max(leaf_words, dense_max_words)` words, or an indivisible region. Classification reuses that answer instead of a separate Category request. All other settings stay at their defaults, with `concurrency=2` and a per-document cap of 64 requests, as in the synthetic pilot.
 
 ## Conditions and order
 

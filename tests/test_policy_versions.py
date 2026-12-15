@@ -43,11 +43,11 @@ def test_v1_matches_recorded_pilot_policy_and_v2_keeps_names():
 
 def test_v2_descriptions_reach_both_questions_and_extraction():
     policy = Policy.default(version="v2")
-    decision = jev_request("test", "text", 0, 4, policy, "both")
+    choice = jev_request("test", "text", 0, 4, policy, "both")
     extraction = clairic_request("text", policy)
     for category in policy.categories:
-        assert category.description in decision["questions"]["contains_pii"]["instructions"]
-        assert category.description == decision["questions"]["category"]["criteria"][category.name]
+        assert category.description in choice["questions"]["contains_pii"]["instructions"]
+        assert category.description == choice["questions"]["category"]["criteria"][category.name]
         assert category.description in extraction["fields"][category.name]["instructions"]
 
 

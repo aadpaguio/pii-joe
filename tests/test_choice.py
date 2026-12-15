@@ -4,16 +4,16 @@ import pytest
 
 from pii_joe import (
     Category,
+    ChoiceConfig,
+    ChoiceDetector,
+    ChoiceFailure,
     Cost,
-    DecisionConfig,
-    DecisionDetector,
-    DecisionFailure,
     Policy,
     redact,
     restore,
 )
-from pii_joe.backends import BackendCapabilities, DecisionResult, OffsiteNotAllowed
-from pii_joe.detectors.decision import sentence_intervals
+from pii_joe.backends import BackendCapabilities, ChoiceResult, OffsiteNotAllowed
+from pii_joe.detectors.choice import sentence_intervals
 from pii_joe.offsets import protect_context
 
 POLICY = Policy((Category("person", "A private person's name"),))
@@ -31,7 +31,7 @@ class FakeBackend:
         self.cancelled = 0
         self.cost = Cost(0.001, "USD", "measured")
 
-    async def decide(self, context, start, end, policy, *, question):
+    async def choose(self, context, start, end, policy, *, question):
         index = len(self.calls)
         self.calls.append((context, start, end, question))
         self.active += 1
@@ -40,14 +40,14 @@ class FakeBackend:
             await asyncio.sleep(self.delay)
             p_yes = self.presence(context[start:end]) if question != "category" else None
             if question == "presence":
-                return DecisionResult(
+                return ChoiceResult(
                     "fake-v1",
                     p_yes=p_yes,
                     request_id=f"request-{index}",
                     cost=self.cost,
                 )
             choice = self.choice(context[start:end]) if callable(self.choice) else self.choice
-            return DecisionResult(
+            return ChoiceResult(
                 "fake-v1",
                 p_yes=p_yes,
                 choice=choice,
@@ -67,7 +67,7 @@ class FakeBackend:
 
 def detect(backend, text, **config):
     config.setdefault("fan_out", False)  # most tests pin the separate-request sequence
-    return DecisionDetector(backend, config=DecisionConfig(**config)).detect(text, POLICY)
+    return ChoiceDetector(backend, config=ChoiceConfig(**config)).detect(text, POLICY)
 
 
 @pytest.mark.parametrize(
@@ -176,8 +176,8 @@ def test_protection_changes_later_context_offsets_without_propagating_enclosing(
     redact(result, threshold=0.99)
     redact(result, mode="mask")
     assert len(backend.calls) == calls
-    disabled = DecisionDetector(
-        FakeBackend(), config=DecisionConfig(dense_max_words=1, fan_out=False)
+    disabled = ChoiceDetector(
+        FakeBackend(), config=ChoiceConfig(dense_max_words=1, fan_out=False)
     ).detect(
         text,
         POLICY,
@@ -198,8 +198,8 @@ def test_source_map_with_unicode_overlapping_protection_and_literal_markers():
 
 def test_request_ledger_cost_offsite_and_bounded_concurrency():
     backend = FakeBackend(delay=0.001, offsite=True)
-    detector = DecisionDetector(
-        backend, allow_offsite=True, config=DecisionConfig(concurrency=2, fan_out=False)
+    detector = ChoiceDetector(
+        backend, allow_offsite=True, config=ChoiceConfig(concurrency=2, fan_out=False)
     )
     text = "Ada. Bea. Cia. Dia."
     result = detector.detect(text, POLICY)
@@ -217,18 +217,18 @@ def test_request_ledger_cost_offsite_and_bounded_concurrency():
 def test_offsite_preflight_and_sentence_guard_make_no_calls():
     backend = FakeBackend(offsite=True)
     with pytest.raises(OffsiteNotAllowed):
-        DecisionDetector(backend).detect("Ada", POLICY)
+        ChoiceDetector(backend).detect("Ada", POLICY)
     assert not backend.calls
-    with pytest.raises(DecisionFailure, match="no calls"):
-        DecisionDetector(
-            backend, allow_offsite=True, config=DecisionConfig(max_sentence_characters=2)
+    with pytest.raises(ChoiceFailure, match="no calls"):
+        ChoiceDetector(
+            backend, allow_offsite=True, config=ChoiceConfig(max_sentence_characters=2)
         ).detect("Ada", POLICY)
     assert not backend.calls
 
 
 def test_call_budget_keeps_prior_attempts_and_returns_no_partial_success():
     backend = FakeBackend()
-    with pytest.raises(DecisionFailure, match="budget") as error:
+    with pytest.raises(ChoiceFailure, match="budget") as error:
         detect(backend, "Ada", max_calls=1)
     assert len(backend.calls) == 1
     assert len(error.value.requests) == 1
@@ -238,24 +238,24 @@ def test_call_budget_keeps_prior_attempts_and_returns_no_partial_success():
 def test_unknown_or_reached_cost_stop_is_explicit():
     backend = FakeBackend()
     backend.cost = Cost()
-    with pytest.raises(DecisionFailure, match="unknown"):
+    with pytest.raises(ChoiceFailure, match="unknown"):
         detect(backend, "Ada", max_cost=1)
     backend.cost = Cost(0.1, "USD", "measured")
-    with pytest.raises(DecisionFailure, match="cost stop"):
+    with pytest.raises(ChoiceFailure, match="cost stop"):
         detect(backend, "Ada", max_cost=0.05)
 
 
 def test_failure_cancels_siblings_and_retains_attempted_exposure():
     class Failing(FakeBackend):
-        async def decide(self, context, start, end, policy, *, question):
+        async def choose(self, context, start, end, policy, *, question):
             if context.startswith("Ada"):
                 await asyncio.sleep(0.001)
                 raise RuntimeError("private raw provider body")
-            return await super().decide(context, start, end, policy, question=question)
+            return await super().choose(context, start, end, policy, question=question)
 
     backend = Failing(offsite=True, delay=10)
-    detector = DecisionDetector(backend, allow_offsite=True)
-    with pytest.raises(DecisionFailure) as error:
+    detector = ChoiceDetector(backend, allow_offsite=True)
+    with pytest.raises(ChoiceFailure) as error:
         detector.detect("Ada. Bea.", POLICY)
     assert len(error.value.requests) == 2
     assert {r.status for r in error.value.requests} == {"failed", "cancelled"}
@@ -267,14 +267,14 @@ def test_failure_cancels_siblings_and_retains_attempted_exposure():
 
 def test_timeout_and_external_cancellation():
     backend = FakeBackend(delay=10)
-    with pytest.raises(DecisionFailure) as error:
+    with pytest.raises(ChoiceFailure) as error:
         detect(backend, "Ada", timeout_seconds=0.001)
     assert error.value.requests[0].status == "failed"
     assert backend.active == 0
 
     async def cancel():
         backend = FakeBackend(delay=10)
-        task = asyncio.create_task(DecisionDetector(backend).adetect("Ada. Bea.", POLICY))
+        task = asyncio.create_task(ChoiceDetector(backend).adetect("Ada. Bea.", POLICY))
         while not backend.calls:
             await asyncio.sleep(0)
         task.cancel()
@@ -287,7 +287,7 @@ def test_timeout_and_external_cancellation():
 
 def test_concurrent_detections_share_no_run_state():
     async def run():
-        detector = DecisionDetector(FakeBackend(delay=0.001), config=DecisionConfig(fan_out=False))
+        detector = ChoiceDetector(FakeBackend(delay=0.001), config=ChoiceConfig(fan_out=False))
         first, second = await asyncio.gather(
             detector.adetect("Ada", POLICY),
             detector.adetect("Beatrice", POLICY),
@@ -314,18 +314,18 @@ def test_concurrent_detections_share_no_run_state():
 )
 def test_configuration_validation(kwargs):
     with pytest.raises(ValueError):
-        DecisionConfig(**kwargs)
+        ChoiceConfig(**kwargs)
 
 
 def test_pretransport_backend_rejection_is_not_offsite_exposure():
     from pii_joe.backends import BackendError
 
     class Rejected(FakeBackend):
-        async def decide(self, context, start, end, policy, *, question):
+        async def choose(self, context, start, end, policy, *, question):
             raise BackendError("Missing local credential", request_started=False)
 
-    with pytest.raises(DecisionFailure) as error:
-        DecisionDetector(Rejected(offsite=True), allow_offsite=True).detect("Ada", POLICY)
+    with pytest.raises(ChoiceFailure) as error:
+        ChoiceDetector(Rejected(offsite=True), allow_offsite=True).detect("Ada", POLICY)
     record = error.value.requests[0]
     assert record.status == "not_sent"
     assert record.offsite_original_characters == 0
@@ -342,18 +342,18 @@ def test_local_inference_has_zero_offsite_exposure_and_unknown_cost_preserved():
 
 def test_malformed_fake_backend_fails_instead_of_clean_negative():
     class MissingProbability(FakeBackend):
-        async def decide(self, context, start, end, policy, *, question):
-            return DecisionResult("fake-v1")
+        async def choose(self, context, start, end, policy, *, question):
+            return ChoiceResult("fake-v1")
 
-    with pytest.raises(DecisionFailure):
+    with pytest.raises(ChoiceFailure):
         detect(MissingProbability(), "Ada")
 
 
 def test_scheduler_results_do_not_depend_on_request_completion_order():
     class Reordered(FakeBackend):
-        async def decide(self, context, start, end, policy, *, question):
+        async def choose(self, context, start, end, policy, *, question):
             await asyncio.sleep(0.002 if start == 0 else 0)
-            return await super().decide(context, start, end, policy, question=question)
+            return await super().choose(context, start, end, policy, question=question)
 
     text = "Ada has aa bb cc dd ee ff gg hh ii jj"
     normal = detect(FakeBackend(), text, dense_max_words=1)
@@ -398,7 +398,7 @@ def test_trimmed_discoveries_protect_pii_but_keep_whitespace_in_later_context():
 
 
 def test_whitespace_only_emission_region_is_empty():
-    from pii_joe.detectors.decision import _trim
+    from pii_joe.detectors.choice import _trim
 
     assert _trim(" \t\n", (0, 3)) is None
 

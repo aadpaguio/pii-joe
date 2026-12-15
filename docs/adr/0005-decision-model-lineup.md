@@ -4,7 +4,7 @@ Status: accepted for comparison runs, October 31, 2026. This picks which models 
 
 ## Decision
 
-Compare these OpenRouter decision models. Each uses the existing `OpenRouterDecisionBackend` unchanged; only `model=` differs.
+Compare these OpenRouter choice models. Each uses the existing `OpenRouterChoiceBackend` unchanged; only `model=` differs.
 
 | Role | Model | Slug | Why |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ The goal is variety across providers (TypeSafe, Liquid, Perplexity, OpenAI) at l
 
 ## Evidence
 
-One authored synthetic request per model, October 31, 2026, sent through `OpenRouterDecisionBackend.decide(question="both")` with `Policy.default()`. Context: `Thanks for the notes. Reach Dana Whitfield at dana.whitfield@example.org before Friday.` Region: the email address. Every model returned HTTP 200, a `noul` presence answer, and a complete `choice` probability map, and all selected `private_email`.
+One authored synthetic request per model, October 31, 2026, sent through `OpenRouterChoiceBackend.choose(question="both")` with `Policy.default()`. Context: `Thanks for the notes. Reach Dana Whitfield at dana.whitfield@example.org before Friday.` Region: the email address. Every model returned HTTP 200, a `noul` presence answer, and a complete `choice` probability map, and all selected `private_email`.
 
 | Slug | Returned model | P(any PII) | Top probability | USD `usage.cost` | Wall time (s) |
 | --- | --- | --- | --- | --- | --- |

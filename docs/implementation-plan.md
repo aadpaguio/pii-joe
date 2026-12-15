@@ -94,7 +94,7 @@ Create local data/results directories excluded from version control. Publish scr
 Preserve the agreed entry points:
 
 ```python
-det = DecisionDetector(backend="jev-1.13", allow_offsite=True)
+det = ChoiceDetector(backend="jev-1.13", allow_offsite=True)
 # Alternative: ExtractionDetector(backend="clairic", allow_offsite=True)
 detection = await det.adetect(text, Policy.default())
 red = redact(detection, threshold=0.5, mode="placeholder")
@@ -124,7 +124,7 @@ Hosted backends must raise before any request unless `allow_offsite=True`. Base 
 5. Mask mode emits a fixed irreversible marker and retains no restoration lookup. Threshold changes operate entirely on the Detection, with zero backend calls.
 6. Propagate only Exact spans by identical, case-sensitive literal occurrences at word boundaries in the original string. Preserve Category, probability, and provenance; deduplicate identical `(start, end, category)` results deterministically. Do not propagate Enclosing spans or infer new spellings. Evaluate with propagation consistently enabled and include a disabled ablation.
 
-## DecisionDetector: bisection
+## ChoiceDetector: bisection
 
 Implement a deterministic scheduler independently of the HTTP adapter so stopping behavior can be tested without a model.
 
@@ -244,13 +244,13 @@ Completed the first queue item's shared-core scope: Python 3.12 src-layout packa
 
 Verification: 19 offline tests, synthetic fixture validation (35 documents / 47 gold spans), Ruff lint/format, strict source type checking, local example, wheel/sdist build, and clean wheel installation. No live inference, dataset downloads, backend response fixtures, or calibration claims. The access register and model manifest explicitly retain unknowns.
 
-Follow-up milestone: verified OpenRouter/JeV with three authored combined-question requests (USD 0.000083286 total), captured synthetic response fixtures, and added a normalized async decision backend with explicit offsite consent and no retries. [Probe evidence](backend-probes.md) freezes the leaf-score convention. Subsequently, three Clairic requests succeeded (1,698 input tokens, estimated USD 0.00016980); empty/single/multiple lists and Unicode offsets were captured. [ADR 0004](adr/0004-clairic-list-field-confidence.md) records field-confidence provenance and limitations. Direct TypeSafe remains unprobed; long-window/truncation and multi-pass billing behavior remain unknown. Next: implement both concrete Detectors against deterministic fakes and these fixtures. The package now exposes `DecisionDetector` with the planned string-backend and async/blocking entry points. `ExtractionDetector` is now also implemented with the planned shared API.
+Follow-up milestone: verified OpenRouter/JeV with three authored combined-question requests (USD 0.000083286 total), captured synthetic response fixtures, and added a normalized async decision backend with explicit offsite consent and no retries. [Probe evidence](backend-probes.md) freezes the leaf-score convention. Subsequently, three Clairic requests succeeded (1,698 input tokens, estimated USD 0.00016980); empty/single/multiple lists and Unicode offsets were captured. [ADR 0004](adr/0004-clairic-list-field-confidence.md) records field-confidence provenance and limitations. Direct TypeSafe remains unprobed; long-window/truncation and multi-pass billing behavior remain unknown. Next: implement both concrete Detectors against deterministic fakes and these fixtures. The package now exposes `ChoiceDetector` with the planned string-backend and async/blocking entry points. `ExtractionDetector` is now also implemented with the planned shared API.
 
 ## Decision bisection milestone — October 20
 
 Implemented deterministic sentence roots and breadth-first bisection with strict pruning/dense-stop thresholds, three-word leaves, reused child presence results, bounded concurrency, and per-call timeouts. Enclosing discoveries protect subsequent sentence contexts through original/submitted source maps. A text-free request ledger retains separate branch/choice evidence, visible source intervals, model IDs, usage and cost, including conservative attempted exposure on failed calls. Request budgets, a preflight sentence character guard, and optional post-wave cost stops fail explicitly. External cancellation drains child tasks and propagates; no partial successful Detection is returned.
 
-Verification: 76 offline tests pass, covering threshold equality, dense stop/result reuse, Unicode offsets, protection, completion-order determinism, request limits, failure/cancellation cleanup, offsite consent, and concurrent run isolation. Ruff and strict source type checks pass; a scripted end-to-end example runs offline. No additional live inference calls were made for this milestone. Detailed defaults and limitations are in [decision-detector.md](decision-detector.md).
+Verification: 76 offline tests pass, covering threshold equality, dense stop/result reuse, Unicode offsets, protection, completion-order determinism, request limits, failure/cancellation cleanup, offsite consent, and concurrent run isolation. Ruff and strict source type checks pass; a scripted end-to-end example runs offline. No additional live inference calls were made for this milestone. Detailed defaults and limitations are in [choice-detector.md](choice-detector.md).
 
 Next: Clairic extraction adapter/Detector with validated field-confidence provenance, source maps and windowing, then the authored paired pilot. Live bisection accuracy and paired metrics have not yet been measured.
 

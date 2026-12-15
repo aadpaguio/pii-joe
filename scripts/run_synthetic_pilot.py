@@ -14,12 +14,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from pii_joe import Cost, DecisionConfig, DecisionDetector, ExtractionConfig, ExtractionDetector
-from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend
+from pii_joe import ChoiceConfig, ChoiceDetector, Cost, ExtractionConfig, ExtractionDetector
+from pii_joe.backends import ClairicBackend, OpenRouterChoiceBackend
 from pii_joe.evaluation import load_synthetic
 from pii_joe.evaluation.run import (
     Budget,
-    BudgetedDecision,
+    BudgetedChoice,
     BudgetedExtraction,
     evaluate_document,
     summarize,
@@ -53,7 +53,7 @@ async def run(args):
     mapping = ROOT / "configs/synthetic-mapping.json"
     documents, policy = load_synthetic(data, mapping)
     documents = documents[: args.limit]
-    decision_config = DecisionConfig(concurrency=2, max_calls=64)
+    choice_config = ChoiceConfig(concurrency=2, max_calls=64)
     extraction_config = ExtractionConfig(max_calls=16)
     identity = {
         "schema_version": 1,
@@ -66,14 +66,14 @@ async def run(args):
         "dependency_lock_sha256": file_hash(ROOT / "uv.lock"),
         "policy": [asdict(category) for category in policy.categories],
         "policy_sha256": digest([asdict(category) for category in policy.categories]),
-        "decision_prompt_source_sha256": file_hash(ROOT / "src/pii_joe/backends/jev.py"),
+        "choice_prompt_source_sha256": file_hash(ROOT / "src/pii_joe/backends/jev.py"),
         "extraction_prompt_source_sha256": file_hash(ROOT / "src/pii_joe/backends/clairic.py"),
-        "decision_config": asdict(decision_config),
+        "choice_config": asdict(choice_config),
         "extraction_config": asdict(extraction_config),
-        "decision_model": "typesafe/jev-1.13",
+        "choice_model": "typesafe/jev-1.13",
         "extraction_model": "cloudflare/clairic",
         "endpoints": {
-            "decision": "https://openrouter.ai/api/alpha/decisions",
+            "choice": "https://openrouter.ai/api/alpha/decisions",
             "extraction": "https://openrouter.ai/api/alpha/extractions",
         },
         "thresholds": [i / 10 for i in range(11)],
@@ -85,7 +85,7 @@ async def run(args):
         "httpx": version("httpx"),
         "platform": platform.platform(),
         "machine": platform.machine(),
-        "run_order": "document order, decision then extraction; documents sequential",
+        "run_order": "document order, choice then extraction; documents sequential",
         "seed": None,
         "retries": 0,
         "cost_semantics": "OpenRouter reported USD for Jev and Clairic; "
@@ -115,10 +115,10 @@ async def run(args):
         write_json(manifest_path, manifest)
     budget = Budget(args.max_calls, args.stop_after_usd)
     detectors = {
-        "decision": DecisionDetector(
-            BudgetedDecision(OpenRouterDecisionBackend(allow_offsite=True), budget),
+        "choice": ChoiceDetector(
+            BudgetedChoice(OpenRouterChoiceBackend(allow_offsite=True), budget),
             allow_offsite=True,
-            config=decision_config,
+            config=choice_config,
         ),
         "extraction": ExtractionDetector(
             BudgetedExtraction(ClairicBackend(allow_offsite=True), budget),

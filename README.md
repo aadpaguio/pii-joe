@@ -4,7 +4,7 @@ PII-Joe is a Python library that finds personal information (PII) in text and re
 
 The library finds PII in two ways. Both ways use the same redaction API.
 
-- **Decision bisection** asks a decision model, such as Jev on OpenRouter, whether a region contains PII. It divides the region until it locates the spans.
+- **Choice bisection** asks a choice model, such as Jev on OpenRouter, whether a region contains PII. It divides the region until it locates the spans.
 - **Single-pass extraction** asks an extraction model, Cloudflare Clairic, to return the PII values and their offsets in one request.
 
 The library is async first. The core has no runtime dependencies. Core imports and offline tests need no credentials and make no network calls.
@@ -16,7 +16,7 @@ These parts work now:
 - Shared types, policies, redaction, and restore
 - Propagation of Exact spans to identical occurrences
 - The async Detector base contract
-- `DecisionDetector` with a live-probed OpenRouter decision backend
+- `ChoiceDetector` with a live-probed OpenRouter choice backend
 - `ExtractionDetector` with Clairic and sequential windows
 - A paired synthetic pilot on 30 documents
 - An interactive Jupyter demo
@@ -80,22 +80,22 @@ Mask mode writes `[REDACTED]` and keeps no restoration lookup. `restore()` does 
 
 Do not commit raw PII or restoration tables. Git ignores local `data/`, `results/`, environment files, and logs.
 
-## Score regions with a decision model
+## Score regions with a choice model
 
 Install `pii-joe[openrouter]`. The library reads `OPENROUTER_API_KEY` from the environment. It never loads `.env` automatically. You must enable offsite execution explicitly:
 
 ```python
 from pii_joe import Policy
-from pii_joe.backends import OpenRouterDecisionBackend
+from pii_joe.backends import OpenRouterChoiceBackend
 
-backend = OpenRouterDecisionBackend(allow_offsite=True)
+backend = OpenRouterChoiceBackend(allow_offsite=True)
 # Inside an async function:
-# result = await backend.decide(text, 0, len(text), Policy.default(), question="both")
+# result = await backend.choose(text, 0, len(text), Policy.default(), question="both")
 ```
 
-The default model is `typesafe/jev-1.13`. Pass `model=` to use a different OpenRouter decision model. The [decision model lineup](docs/adr/0005-decision-model-lineup.md) lists the models we compare.
+The default model is `typesafe/jev-1.13`. Pass `model=` to use a different OpenRouter choice model. The [choice model lineup](docs/adr/0005-decision-model-lineup.md) lists the models we compare.
 
-`decide()` scores one region in its context. It does not locate spans. Each call makes one request with zero retries and rejects incomplete responses. It keeps the returned model ID, the raw probability vector, the usage, and the measured USD cost when the provider reports it. You can ask the presence question and the Category question separately. The scores are not empirically calibrated.
+`choose()` scores one region in its context. It does not locate spans. Each call makes one request with zero retries and rejects incomplete responses. It keeps the returned model ID, the raw probability vector, the usage, and the measured USD cost when the provider reports it. You can ask the presence question and the Category question separately. The scores are not empirically calibrated.
 
 ### Repeat the authored probe
 
@@ -108,16 +108,16 @@ uv run --all-extras python scripts/probe_openrouter.py --allow-offsite
 
 Only this script loads `.env`. It sends three small synthetic texts and saves the response bodies, without HTTP headers, in `results/`. Before each request, it stops if the observed cost reached $0.01 or is missing. This is a check after each response, not a spending cap from the provider. CI never makes live calls. The [probe evidence](docs/backend-probes.md) gives the measured results and the remaining gates.
 
-## Locate spans with decision bisection
+## Locate spans with choice bisection
 
-`DecisionDetector(backend="jev-1.13", allow_offsite=True)` locates Enclosing spans with the OpenRouter backend. In async code, call `await detector.adetect(text, Policy.default())`. In other code, call `detector.detect(...)`.
+`ChoiceDetector(backend="jev-1.13", allow_offsite=True)` locates Enclosing spans with the OpenRouter backend. In async code, call `await detector.adetect(text, Policy.default())`. In other code, call `detector.detect(...)`.
 
-`DecisionConfig` sets concurrency, pruning and stopping rules, request and character guards, the timeout, and an optional stop on observed cost. Errors propagate. An incomplete run never becomes a clean negative. Read [algorithm, accounting and limits](docs/decision-detector.md) for details.
+`ChoiceConfig` sets concurrency, pruning and stopping rules, request and character guards, the timeout, and an optional stop on observed cost. Errors propagate. An incomplete run never becomes a clean negative. Read [algorithm, accounting and limits](docs/choice-detector.md) for details.
 
 To run a complete offline example with a scripted backend:
 
 ```sh
-uv run --all-extras python examples/decision_fake.py
+uv run --all-extras python examples/choice_fake.py
 ```
 
 ## Extract spans with Clairic
@@ -126,7 +126,7 @@ uv run --all-extras python examples/decision_fake.py
 2. Set `OPENROUTER_API_KEY` in your application's environment. Clairic runs through OpenRouter's extraction endpoint, with the same key as Jev.
 3. Create `ExtractionDetector(backend="clairic", allow_offsite=True)`.
 
-The extraction detector has the same async and blocking interface as the decision detector. It sends one request for each input or window that fits, and it returns validated Exact spans.
+The extraction detector has the same async and blocking interface as the choice detector. It sends one request for each input or window that fits, and it returns validated Exact spans.
 
 Each span's score is the model's confidence for that item, labeled `item_confidence`. It is not calibrated. To use Liquid's d1.2 instead, pass `ExtractionDetector(ClairicBackend(model="liquid/d1.2", allow_offsite=True), allow_offsite=True)`. If the input is truncated or an offset is invalid, the call fails. The detector never returns a partial result and never retries silently. Read [windowing, score semantics and limits](docs/extraction-detector.md) for details.
 
@@ -166,7 +166,7 @@ uv run --all-extras jupyter lab notebooks/pii_joe_demo.ipynb
 
 ### Span fixes
 
-Decision results trim surrounding whitespace when they are emitted. Traversal and request regions do not change. Exact propagation checks word boundaries, so `Ann` does not spread into `Annual`. The [v3 pilot](docs/reports/synthetic-pilot-v3.md) rescored the stored v2 outputs with zero calls to isolate these fixes. The v2 artifacts are unchanged.
+Choice results trim surrounding whitespace when they are emitted. Traversal and request regions do not change. Exact propagation checks word boundaries, so `Ann` does not spread into `Annual`. The [v3 pilot](docs/reports/synthetic-pilot-v3.md) rescored the stored v2 outputs with zero calls to isolate these fixes. The v2 artifacts are unchanged.
 
 ### Batching
 

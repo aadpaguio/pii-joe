@@ -42,7 +42,7 @@ Overlap can recover values crossing a seam, but cannot guarantee recovery of arb
 
 ## Usage, exposure, and failures
 
-The shared text-free `Detection.requests` ledger records each extraction window's visible original source intervals, protected-context character count, status, model identity, generation ID, input/output tokens, field confidences, normalized spans, reported cost, and provider passes. Sum `offsite_original_characters` over requests for repeated source transmissions. Provider passes are internal work and do not multiply client transmissions. Character counts exclude schema/instructions and JSON/network encoding; see the [decision ledger explanation](decision-detector.md).
+The shared text-free `Detection.requests` ledger records each extraction window's visible original source intervals, protected-context character count, status, model identity, generation ID, input/output tokens, field confidences, normalized spans, reported cost, and provider passes. Sum `offsite_original_characters` over requests for repeated source transmissions. Provider passes are internal work and do not multiply client transmissions. Character counts exclude schema/instructions and JSON/network encoding; see the [choice ledger explanation](choice-detector.md).
 
 Cost is OpenRouter's reported `usage.cost` in USD, marked **measured**. Missing cost remains unknown. On November 19, 2026 a short authored text used 11,800 input tokens and 6 provider passes and cost $0.00118, the same tokens as a direct Cloudflare call. The October 20 fixtures used about 566 tokens and 1 pass. Original research evidence is in [backend-probes.md](backend-probes.md).
 

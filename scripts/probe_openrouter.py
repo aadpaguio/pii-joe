@@ -15,7 +15,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from pii_joe import Policy
-from pii_joe.backends import OpenRouterDecisionBackend
+from pii_joe.backends import OpenRouterChoiceBackend
 from pii_joe.backends.jev import ENDPOINT, build_request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,14 +58,14 @@ async def run(args):
             async def aclose(self):
                 await self.inner.aclose()
 
-        backend = OpenRouterDecisionBackend(
+        backend = OpenRouterChoiceBackend(
             model=args.model,
             allow_offsite=True,
             transport=RecordingTransport(),
         )
         payload = build_request(args.model, text, 0, len(text), policy, "both")
         started = time.perf_counter()
-        result = await backend.decide(text, 0, len(text), policy)
+        result = await backend.choose(text, 0, len(text), policy)
         if result.cost.amount is None:
             raise SystemExit("Missing usage.cost; stopping before any further requests")
         total_cost += result.cost.amount

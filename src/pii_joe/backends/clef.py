@@ -1,4 +1,4 @@
-"""Cloudflare Workers AI transport for the Clef decision models (System One API).
+"""Cloudflare Workers AI transport for the Clef choice models (System One API).
 
 Same questions and response validation as the Jev backend; only the endpoint,
 credentials and cost accounting differ. Save as src/pii_joe/backends/clef.py.
@@ -14,7 +14,7 @@ from ..types import Cost
 from .base import (
     BackendCapabilities,
     BackendError,
-    DecisionResult,
+    ChoiceResult,
     OffsiteNotAllowed,
     Question,
 )
@@ -29,8 +29,8 @@ ENDPOINT = "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{m
 DEFAULT_USD_PER_MILLION_INPUT = 0.24
 
 
-class ClefDecisionBackend:
-    """One HTTP request per decide(), zero retries; explicit hosted execution consent.
+class ClefChoiceBackend:
+    """One HTTP request per choose(), zero retries; explicit hosted execution consent.
 
     Reads CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AUTH_TOKEN (or CLOUDFLARE_API_KEY) from the
     environment, like the Clairic backend. Cost is an ESTIMATE from input tokens.
@@ -65,9 +65,9 @@ class ClefDecisionBackend:
         )
         self._transport = transport
 
-    async def decide(
+    async def choose(
         self, context: str, start: int, end: int, policy: Policy, *, question: Question = "both"
-    ) -> DecisionResult:
+    ) -> ChoiceResult:
         if not self.allow_offsite:
             raise OffsiteNotAllowed("Cloudflare requires allow_offsite=True before sending text")
         if not self._account_id or not self._api_token:
@@ -119,7 +119,7 @@ class ClefDecisionBackend:
         cost = Cost()
         if isinstance(tokens, int) and not isinstance(tokens, bool) and tokens >= 0:
             cost = Cost(tokens * self.usd_per_million_input / 1_000_000, "USD", "estimated")
-        return DecisionResult(
+        return ChoiceResult(
             model=result.model,
             p_yes=result.p_yes,
             choice=result.choice,

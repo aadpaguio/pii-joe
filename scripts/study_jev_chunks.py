@@ -14,10 +14,10 @@ from analyze_jev_misses import explain
 from dotenv import load_dotenv
 from run_synthetic_pilot import digest, file_hash, write_json
 
-from pii_joe import Cost, DecisionConfig, DecisionDetector
-from pii_joe.backends import OpenRouterDecisionBackend
+from pii_joe import ChoiceConfig, ChoiceDetector, Cost
+from pii_joe.backends import OpenRouterChoiceBackend
 from pii_joe.evaluation import load_synthetic
-from pii_joe.evaluation.run import Budget, BudgetedDecision, evaluate_document
+from pii_joe.evaluation.run import Budget, BudgetedChoice, evaluate_document
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,9 +29,7 @@ async def run(args):
     docs, policy = load_synthetic(
         ROOT / "tests/fixtures/synthetic-probes.jsonl", ROOT / "configs/synthetic-mapping.json"
     )
-    configs = {
-        str(n): DecisionConfig(leaf_words=n, concurrency=2, max_calls=128) for n in (1, 2, 3)
-    }
+    configs = {str(n): ChoiceConfig(leaf_words=n, concurrency=2, max_calls=128) for n in (1, 2, 3)}
     order = []
     rng = random.Random(593)
     for doc in docs:
@@ -87,8 +85,8 @@ async def run(args):
             if row["status"] != "success":
                 budget.stopped = "Cached failure; review before another run"
     detectors = {
-        n: DecisionDetector(
-            BudgetedDecision(OpenRouterDecisionBackend(allow_offsite=True), budget),
+        n: ChoiceDetector(
+            BudgetedChoice(OpenRouterChoiceBackend(allow_offsite=True), budget),
             allow_offsite=True,
             config=c,
         )

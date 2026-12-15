@@ -10,11 +10,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from pii_joe import DecisionConfig, DecisionDetector, DecisionFailure
-from pii_joe.backends import OpenRouterDecisionBackend
+from pii_joe import ChoiceConfig, ChoiceDetector, ChoiceFailure
+from pii_joe.backends import OpenRouterChoiceBackend
 from pii_joe.evaluation import load_synthetic
 from pii_joe.evaluation.metrics import character_counts, intersection_size, size
-from pii_joe.evaluation.run import Budget, BudgetedDecision
+from pii_joe.evaluation.run import Budget, BudgetedChoice
 from pii_joe.offsets import union_intervals
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,15 +44,15 @@ async def run(args):
         order = list(CONDITIONS)
         rng.shuffle(order)
         for condition in order:
-            detector = DecisionDetector(
-                BudgetedDecision(OpenRouterDecisionBackend(allow_offsite=True), budget),
+            detector = ChoiceDetector(
+                BudgetedChoice(OpenRouterChoiceBackend(allow_offsite=True), budget),
                 allow_offsite=True,
-                config=DecisionConfig(concurrency=2, max_calls=64, fan_out=CONDITIONS[condition]),
+                config=ChoiceConfig(concurrency=2, max_calls=64, fan_out=CONDITIONS[condition]),
             )
             cell = {"document_id": document.id, "condition": condition}
             try:
                 detection = await detector.adetect(document.text, policy, propagate=True)
-            except DecisionFailure as error:
+            except ChoiceFailure as error:
                 cell.update(status="failed", error=str(error), calls=len(error.requests))
             else:
                 counts = character_counts(document, detection, THRESHOLD)

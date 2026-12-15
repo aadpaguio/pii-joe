@@ -1,4 +1,4 @@
-"""OpenRouter Decisions transport for Jev. Direct TypeSafe is a separate gate."""
+"""OpenRouter choice-model transport for Jev. Direct TypeSafe is a separate gate."""
 
 import json
 import math
@@ -11,7 +11,7 @@ from ..types import Cost
 from .base import (
     BackendCapabilities,
     BackendError,
-    DecisionResult,
+    ChoiceResult,
     OffsiteNotAllowed,
     Question,
 )
@@ -28,10 +28,10 @@ def build_request(
     if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(context):
         raise ValueError("Region must be a nonempty interval in the supplied context")
     if question not in ("presence", "category", "both"):
-        raise ValueError("Unknown decision question")
+        raise ValueError("Unknown choice question")
     criteria = {category.name: category.description for category in policy.categories}
     if "none" in criteria:
-        raise ValueError("Decision backends reserve Category name 'none'")
+        raise ValueError("Choice backends reserve Category name 'none'")
     # JSON escaping makes marker-like source text data rather than structural delimiters.
     state = json.dumps(
         {"before": context[:start], "region": context[start:end], "after": context[end:]},
@@ -61,7 +61,7 @@ def build_request(
 
 def normalize_response(
     body: Any, policy: Policy, question: Question, latency: float
-) -> DecisionResult:
+) -> ChoiceResult:
     """Reject incomplete/malformed envelopes rather than returning a clean negative."""
     try:
         if not isinstance(body, dict) or body.get("error") or body.get("truncated", False):
@@ -95,7 +95,7 @@ def normalize_response(
         request_id = body.get("id")
         if request_id is not None and not isinstance(request_id, str):
             raise ValueError
-        return DecisionResult(
+        return ChoiceResult(
             model=model,
             p_yes=p_yes,
             choice=choice,
@@ -107,7 +107,7 @@ def normalize_response(
             latency_seconds=latency,
         )
     except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
-        raise BackendError("Invalid or incomplete OpenRouter decision response") from None
+        raise BackendError("Invalid or incomplete OpenRouter choice response") from None
 
 
 def _number(value: Any) -> float:
@@ -116,8 +116,8 @@ def _number(value: Any) -> float:
     return float(value)
 
 
-class OpenRouterDecisionBackend:
-    """One HTTP request per decide(), zero retries; explicit hosted execution consent.
+class OpenRouterChoiceBackend:
+    """One HTTP request per choose(), zero retries; explicit hosted execution consent.
 
     Install pii-joe[openrouter]. The endpoint is fixed, so a remotely hosted model
     cannot accidentally be declared local by a model-name heuristic.
@@ -142,9 +142,9 @@ class OpenRouterDecisionBackend:
         self._api_key = api_key if api_key is not None else os.environ.get("OPENROUTER_API_KEY")
         self._transport = transport
 
-    async def decide(
+    async def choose(
         self, context: str, start: int, end: int, policy: Policy, *, question: Question = "both"
-    ) -> DecisionResult:
+    ) -> ChoiceResult:
         if not self.allow_offsite:
             raise OffsiteNotAllowed("OpenRouter requires allow_offsite=True before sending text")
         if not self._api_key:

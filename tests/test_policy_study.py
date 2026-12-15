@@ -57,10 +57,10 @@ def test_category_inputs_restore_protected_text_without_gold_in_prompt(monkeypat
 
 def test_category_result_is_json_serializable_despite_frozen_probability_map(monkeypatch):
     from pii_joe import Cost
-    from pii_joe.backends import DecisionResult
+    from pii_joe.backends import ChoiceResult
 
     study = load_script("study_policy_v2", monkeypatch)
-    result = DecisionResult(
+    result = ChoiceResult(
         model="test",
         choice="none",
         probabilities={"none": 1.0},

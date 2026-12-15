@@ -1,12 +1,12 @@
 from .base import Detector
-from .decision import DecisionConfig, DecisionDetector, DecisionFailure
+from .choice import ChoiceConfig, ChoiceDetector, ChoiceFailure
 from .extraction import ExtractionConfig, ExtractionDetector, ExtractionFailure
 
 __all__ = [
     "Detector",
-    "DecisionConfig",
-    "DecisionDetector",
-    "DecisionFailure",
+    "ChoiceConfig",
+    "ChoiceDetector",
+    "ChoiceFailure",
     "ExtractionConfig",
     "ExtractionDetector",
     "ExtractionFailure",

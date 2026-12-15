@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from pii_joe import Category, Policy
-from pii_joe.backends import BackendError, OffsiteNotAllowed, OpenRouterDecisionBackend
+from pii_joe.backends import BackendError, OffsiteNotAllowed, OpenRouterChoiceBackend
 from pii_joe.backends.jev import ENDPOINT, build_request, normalize_response
 
 POLICY = Policy((Category("email", "A personal email address"),))
@@ -35,13 +35,13 @@ def test_offsite_guard_before_transport_and_missing_key(monkeypatch):
 
     async def run():
         transport = httpx.MockTransport(handler)
-        backend = OpenRouterDecisionBackend(api_key="fake", transport=transport)
+        backend = OpenRouterChoiceBackend(api_key="fake", transport=transport)
         with pytest.raises(OffsiteNotAllowed):
-            await backend.decide("text", 0, 4, POLICY)
+            await backend.choose("text", 0, 4, POLICY)
         monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-        backend = OpenRouterDecisionBackend(allow_offsite=True, transport=transport)
+        backend = OpenRouterChoiceBackend(allow_offsite=True, transport=transport)
         with pytest.raises(BackendError, match="not configured"):
-            await backend.decide("text", 0, 4, POLICY)
+            await backend.choose("text", 0, 4, POLICY)
 
     asyncio.run(run())
     assert not calls
@@ -63,12 +63,12 @@ def test_exact_payload_transport_and_normalization():
         calls.append(request)
         return httpx.Response(200, json=VALID)
 
-    backend = OpenRouterDecisionBackend(
+    backend = OpenRouterChoiceBackend(
         api_key="fake",
         allow_offsite=True,
         transport=httpx.MockTransport(handler),
     )
-    result = asyncio.run(backend.decide('🙂 a"<region> suffix', 2, 12, POLICY))
+    result = asyncio.run(backend.choose('🙂 a"<region> suffix', 2, 12, POLICY))
     assert len(calls) == 1
     assert result.p_yes == 0.9
     assert result.probabilities["email"] == 0.8  # Not confidence, and not p_yes * score.
@@ -120,13 +120,13 @@ def test_http_failures_are_sanitized_and_not_retried(status):
         calls.append(request)
         return httpx.Response(status, json={"error": "source text secret"})
 
-    backend = OpenRouterDecisionBackend(
+    backend = OpenRouterChoiceBackend(
         api_key="fake",
         allow_offsite=True,
         transport=httpx.MockTransport(handler),
     )
     with pytest.raises(BackendError, match=f"HTTP {status}") as error:
-        asyncio.run(backend.decide("text", 0, 4, POLICY))
+        asyncio.run(backend.choose("text", 0, 4, POLICY))
     assert "secret" not in str(error.value)
     assert len(calls) == 1
 
@@ -139,13 +139,13 @@ def test_timeout_and_cancellation_propagate():
         raise asyncio.CancelledError
 
     for handler, expected in [(timeout, BackendError), (cancelled, asyncio.CancelledError)]:
-        backend = OpenRouterDecisionBackend(
+        backend = OpenRouterChoiceBackend(
             api_key="fake",
             allow_offsite=True,
             transport=httpx.MockTransport(handler),
         )
         with pytest.raises(expected):
-            asyncio.run(backend.decide("text", 0, 4, POLICY))
+            asyncio.run(backend.choose("text", 0, 4, POLICY))
 
 
 def test_live_captured_synthetic_fixtures_offline():

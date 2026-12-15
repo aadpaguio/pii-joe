@@ -8,8 +8,8 @@ from dataclasses import asdict, dataclass, replace
 
 from ..backends.base import (
     BackendError,
-    DecisionBackend,
-    DecisionResult,
+    ChoiceBackend,
+    ChoiceResult,
     OffsiteNotAllowed,
     Question,
 )
@@ -22,7 +22,7 @@ from .base import Detector
 
 
 @dataclass(frozen=True)
-class DecisionConfig:
+class ChoiceConfig:
     pruning_threshold: float = 0.05
     leaf_words: int = 3
     dense_max_words: int = 8
@@ -57,7 +57,7 @@ class DecisionConfig:
                 raise ValueError("Cost stop requires positive finite amount and currency")
 
 
-class DecisionFailure(BackendError):
+class ChoiceFailure(BackendError):
     """Incomplete detection; retains attempted exposure/evidence without original text."""
 
     def __init__(self, message: str, requests: tuple[RequestRecord, ...] = ()) -> None:
@@ -118,8 +118,8 @@ class _Node:
     dense_parent: Interval | None = None
 
 
-class DecisionDetector(Detector):
-    """Locate Enclosing spans using a one-request/no-retry decision backend.
+class ChoiceDetector(Detector):
+    """Locate Enclosing spans using a one-request/no-retry choice backend.
 
     All mutable run state is local to adetect(). Concurrency is bounded per run.
     A preflight character guard is explicit; it is not a measured token limit.
@@ -127,31 +127,31 @@ class DecisionDetector(Detector):
 
     def __init__(
         self,
-        backend: DecisionBackend | str = "jev-1.13",
+        backend: ChoiceBackend | str = "jev-1.13",
         *,
         allow_offsite: bool = False,
-        config: DecisionConfig | None = None,
+        config: ChoiceConfig | None = None,
     ) -> None:
         if isinstance(backend, str):
-            from ..backends.jev import OpenRouterDecisionBackend
+            from ..backends.jev import OpenRouterChoiceBackend
 
             model = backend if "/" in backend else f"typesafe/{backend}"
-            backend = OpenRouterDecisionBackend(model=model, allow_offsite=allow_offsite)
+            backend = OpenRouterChoiceBackend(model=model, allow_offsite=allow_offsite)
         self.backend = backend
         self.allow_offsite = allow_offsite
-        self.config = config or DecisionConfig()
+        self.config = config or ChoiceConfig()
 
     async def adetect(self, text: str, policy: Policy, *, propagate: bool = True) -> Detection:
         started = time.perf_counter()
         config = self.config
         offsite = self.backend.capabilities.offsite
         if offsite and not self.allow_offsite:
-            raise OffsiteNotAllowed("DecisionDetector requires allow_offsite=True for this backend")
+            raise OffsiteNotAllowed("ChoiceDetector requires allow_offsite=True for this backend")
         if any(category.name == "none" for category in policy.categories):
-            raise ValueError("DecisionDetector reserves Category name 'none'")
+            raise ValueError("ChoiceDetector reserves Category name 'none'")
         roots = sentence_intervals(text)
         if any(end - start > config.max_sentence_characters for start, end in roots):
-            raise DecisionFailure("Sentence exceeds configured character guard; no calls made")
+            raise ChoiceFailure("Sentence exceeds configured character guard; no calls made")
         frontier = [_Node(root, root) for root in roots]
         spans: list[Span] = []
         ledger: dict[int, RequestRecord] = {}
@@ -161,10 +161,10 @@ class DecisionDetector(Detector):
         def records() -> tuple[RequestRecord, ...]:
             return tuple(ledger[key] for key in sorted(ledger))
 
-        async def wave(nodes: list[_Node], questions: list[Question]) -> list[DecisionResult]:
+        async def wave(nodes: list[_Node], questions: list[Question]) -> list[ChoiceResult]:
             nonlocal next_ordinal
             if len(ledger) + len(nodes) > config.max_calls:
-                raise DecisionFailure(
+                raise ChoiceFailure(
                     "Request budget would be exceeded; detection incomplete", records()
                 )
             # Snapshot before launching any task; completions cannot change same-wave payloads.
@@ -177,7 +177,7 @@ class DecisionDetector(Detector):
                 next_ordinal += 1
                 prepared.append((node, mapped, a, b, ordinal, question))
 
-            async def invoke(index: int) -> DecisionResult:
+            async def invoke(index: int) -> ChoiceResult:
                 node, mapped, a, b, ordinal, question = prepared[index]
                 async with semaphore:
                     tick = time.perf_counter()
@@ -192,7 +192,7 @@ class DecisionDetector(Detector):
                     )
                     try:
                         async with asyncio.timeout(config.timeout_seconds):
-                            result = await self.backend.decide(
+                            result = await self.backend.choose(
                                 mapped.text,
                                 a,
                                 b,
@@ -246,22 +246,22 @@ class DecisionDetector(Detector):
                     raise
                 if not isinstance(error, Exception):
                     raise
-                # Only our own BackendError messages are text-free; other errors may echo raw bodies.
+                # Only BackendError messages are text-free; other errors may echo raw bodies.
                 reason = str(error) if isinstance(error, BackendError) else type(error).__name__
-                raise DecisionFailure(f"Decision backend failed: {reason}", records()) from None
+                raise ChoiceFailure(f"Choice backend failed: {reason}", records()) from None
             if config.max_cost is not None and nodes:
                 total = _cost(records())
                 if total.status == "unknown" or total.currency != config.cost_currency:
-                    raise DecisionFailure(
+                    raise ChoiceFailure(
                         "Cost stop cannot use unknown/mixed-currency usage", records()
                     )
                 if total.amount is not None and total.amount >= config.max_cost:
-                    raise DecisionFailure(
+                    raise ChoiceFailure(
                         "Observed cost stop reached; detection incomplete", records()
                     )
             return results
 
-        answered: dict[tuple[Interval, Interval], DecisionResult] = {}
+        answered: dict[tuple[Interval, Interval], ChoiceResult] = {}
         speculative = max(config.leaf_words, config.dense_max_words)
         while frontier:
             asked: list[Question] = [

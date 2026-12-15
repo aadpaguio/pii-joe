@@ -105,7 +105,7 @@ def test_micro_aggregation_uses_same_paired_documents_and_retains_failures():
         Document("b", "negative", ()),
     )
     rows = []
-    for method in ("decision", "extraction"):
+    for method in ("choice", "extraction"):
         rows.append(
             {
                 "document_id": "a",
@@ -123,12 +123,12 @@ def test_micro_aggregation_uses_same_paired_documents_and_retains_failures():
                 },
             }
         )
-    rows.append({"document_id": "b", "method": "decision", "status": "failed", "requests": []})
+    rows.append({"document_id": "b", "method": "choice", "status": "failed", "requests": []})
     summary = summarize(documents, rows)
     assert summary["paired_successful_documents"] == 1
-    assert summary["methods"]["decision"]["failures"] == 1
+    assert summary["methods"]["choice"]["failures"] == 1
     assert summary["methods"]["extraction"]["missing"] == 1
-    assert summary["methods"]["decision"]["paired_curve"]["0.50"]["character_recall"] == 0.5
+    assert summary["methods"]["choice"]["paired_curve"]["0.50"]["character_recall"] == 0.5
 
 
 def test_pilot_resume_reuses_cells_without_backend_calls_and_rejects_changed_config(
@@ -142,7 +142,7 @@ def test_pilot_resume_reuses_cells_without_backend_calls_and_rejects_changed_con
     import subprocess
 
     from pii_joe import Cost
-    from pii_joe.backends import BackendCapabilities, DecisionResult, ExtractionResult
+    from pii_joe.backends import BackendCapabilities, ChoiceResult, ExtractionResult
 
     spec = importlib.util.spec_from_file_location(
         "synthetic_pilot", ROOT / "scripts/run_synthetic_pilot.py"
@@ -179,13 +179,13 @@ def test_pilot_resume_reuses_cells_without_backend_calls_and_rejects_changed_con
         subprocess.run(cmd, cwd=task_root, check=True, capture_output=True)
     calls = []
 
-    class Decision:
+    class Choice:
         capabilities = BackendCapabilities("fake", False, "synthetic")
 
-        async def decide(self, context, start, end, policy, *, question):
-            calls.append("decision")
+        async def choose(self, context, start, end, policy, *, question):
+            calls.append("choice")
             names = [category.name for category in policy.categories] + ["none"]
-            return DecisionResult(
+            return ChoiceResult(
                 "fake",
                 p_yes=0.01,
                 choice="none",
@@ -201,7 +201,7 @@ def test_pilot_resume_reuses_cells_without_backend_calls_and_rejects_changed_con
             return ExtractionResult("fake", cost=Cost(0, "USD", "estimated"))
 
     monkeypatch.setattr(module, "ROOT", task_root)
-    monkeypatch.setattr(module, "OpenRouterDecisionBackend", lambda **kwargs: Decision())
+    monkeypatch.setattr(module, "OpenRouterChoiceBackend", lambda **kwargs: Choice())
     monkeypatch.setattr(module, "ClairicBackend", lambda **kwargs: Extraction())
     args = argparse.Namespace(
         output=str(task_root / "results/pilot"), limit=2, max_calls=10, stop_after_usd=0.01

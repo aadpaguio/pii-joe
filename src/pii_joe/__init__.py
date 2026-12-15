@@ -1,9 +1,9 @@
 """Supported public API for the initial shared-core milestone."""
 
 from .detectors import (
-    DecisionConfig,
-    DecisionDetector,
-    DecisionFailure,
+    ChoiceConfig,
+    ChoiceDetector,
+    ChoiceFailure,
     Detector,
     ExtractionConfig,
     ExtractionDetector,
@@ -19,9 +19,9 @@ __all__ = [
     "Cost",
     "Detection",
     "Detector",
-    "DecisionConfig",
-    "DecisionDetector",
-    "DecisionFailure",
+    "ChoiceConfig",
+    "ChoiceDetector",
+    "ChoiceFailure",
     "ExtractionConfig",
     "ExtractionDetector",
     "ExtractionFailure",

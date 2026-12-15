@@ -14,17 +14,17 @@ from probe_jev_batching import submitted_case
 from run_synthetic_pilot import digest, file_hash, write_json
 
 from pii_joe import (
+    ChoiceConfig,
+    ChoiceDetector,
     Cost,
-    DecisionConfig,
-    DecisionDetector,
     ExtractionConfig,
     ExtractionDetector,
     Policy,
 )
-from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend
+from pii_joe.backends import ClairicBackend, OpenRouterChoiceBackend
 from pii_joe.backends.jev import build_request, normalize_response
 from pii_joe.evaluation import load_synthetic
-from pii_joe.evaluation.run import Budget, BudgetedDecision, BudgetedExtraction, evaluate_document
+from pii_joe.evaluation.run import Budget, BudgetedChoice, BudgetedExtraction, evaluate_document
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,7 +74,7 @@ def category_cases(documents):
 
 
 def category_row(result, case):
-    # DecisionResult freezes probabilities with MappingProxyType; asdict cannot copy it.
+    # ChoiceResult freezes probabilities with MappingProxyType; asdict cannot copy it.
     return {
         "status": "success",
         "gold_categories": case["gold_categories"],
@@ -134,7 +134,7 @@ async def run(args):
     if [asdict(c) for c in old_policy.categories] != recorded["identity"]["policy"]:
         raise ValueError("Old policy does not match source pilot")
     cases = category_cases(old_docs)
-    config_d = DecisionConfig(concurrency=2, max_calls=128)
+    config_d = ChoiceConfig(concurrency=2, max_calls=128)
     config_e = ExtractionConfig(max_calls=16)
     rng = random.Random(593)
     order = []
@@ -269,8 +269,8 @@ async def run(args):
             break
         transport = recording_transport(out / "raw", unit)
         if method == "decision":
-            backend = BudgetedDecision(
-                OpenRouterDecisionBackend(allow_offsite=True, transport=transport), budget
+            backend = BudgetedChoice(
+                OpenRouterChoiceBackend(allow_offsite=True, transport=transport), budget
             )
         else:
             backend = BudgetedExtraction(
@@ -281,13 +281,13 @@ async def run(args):
             context, regions = submitted_case(
                 {**case, "regions": [case["region"]]}, docs_by_id[case["document_id"]]
             )
-            result = await backend.decide(
+            result = await backend.choose(
                 context, *regions[0], policy[version], question="category"
             )
             row = category_row(result, case)
         else:
             detector = (
-                DecisionDetector(backend, allow_offsite=True, config=config_d)
+                ChoiceDetector(backend, allow_offsite=True, config=config_d)
                 if method == "decision"
                 else ExtractionDetector(backend, allow_offsite=True, config=config_e)
             )

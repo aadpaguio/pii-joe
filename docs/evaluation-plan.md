@@ -6,7 +6,7 @@ This guide explains what we evaluate, why each dataset is included, how to run t
 
 We compare four families on the same documents and the same character-level scorer. All S1Ms run through OpenRouter using `pii-joe`.
 
-- **S1M choice (decision bisection).** `choice:jev` (`typesafe/jev-1.13`) and `choice:clef` (`cloudflare/clef`), both running through `OpenRouterDecisionBackend` and `DecisionDetector`. Each asks yes/no and category questions while narrowing flagged sentences down to 3-word chunks.
+- **S1M choice (choice bisection).** `choice:jev` (`typesafe/jev-1.13`) and `choice:clef` (`cloudflare/clef`), both running through `OpenRouterChoiceBackend` and `ChoiceDetector`. Each asks yes/no and category questions while narrowing flagged sentences down to 3-word chunks.
 - **S1M extraction (single-pass).** `extract:liquid` (`liquid/d1.2`), `extract:liquid-ultra` (`liquid/d1.2-ultra`), `extract:pplx` (`perplexity/pplx-decider-v1.3:free`), and `extract:pplx-flash` (`perplexity/pplx-decider-flash-v1.3:free`), all running through `ExtractionDetector`. Each reads the document in one pass and returns exact character positions. `cloudflare/clairic` is omitted from the main run because of repeated null-span failures and high cost. See [clairic-notes.md](clairic-notes.md).
 - **LLM baseline.** `llm` (`meta/muse-ember` on OpenRouter), asked to return the document with category placeholders.
 - **Presidio baseline.** `presidio` (Microsoft Presidio with spaCy `en_core_web_lg`), running locally at zero API cost.

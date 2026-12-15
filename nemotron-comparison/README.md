@@ -8,7 +8,7 @@ These are smoke-test results on **three documents and 12 gold spans**. They show
 
 | Tool | What it is | Where it runs |
 | --- | --- | --- |
-| pii-joe decision | Bisection with `typesafe/jev-1.13` | OpenRouter |
+| pii-joe choice | Bisection with `typesafe/jev-1.13` | OpenRouter |
 | pii-joe extraction | Clairic, single pass | Cloudflare |
 | Presidio | `presidio-analyzer` with spaCy `en_core_web_lg` | Local |
 | Prompted LLM | `meta/muse-ember` (first tried `nvidia/nemotron-3.5-lightning:free`) | OpenRouter |
@@ -70,7 +70,7 @@ All four tools, threshold 0.5 (Clairic at 0), totals over the three documents:
 
 | Tool | Recall | Over-redaction | Requests | Cost |
 | --- | --- | --- | --- | --- |
-| pii-joe decision (Jev) | 1.000 | 0.037 | ~270 | ~$0.0053 |
+| pii-joe choice (Jev) | 1.000 | 0.037 | ~270 | ~$0.0053 |
 | Clairic (threshold 0) | 0.99 | 0.003–0.012 per document | 3 | estimated, very small |
 | Presidio | 0.929 | 0.003 | 0 (local) | $0 |
 | Prompted LLM (muse-ember) | 1.000 | 0.0008 | 3 | $0.0020 |
@@ -99,9 +99,9 @@ On these easy documents, the cheap LLM matched pii-joe's recall, over-redacted l
 
 pii-joe's clear weakness is over-redaction, about 4% here. Its smallest regions drag neighbouring words in with the PII, as in `"phone at"`, `"My first name"` and `"is Victoria"`. Trimming spans to the PII itself would help.
 
-## Decision fan-out
+## Choice fan-out
 
-TypeSafe's patterns page recommends asking several questions in one request. pii-joe asked presence and Category in separate requests. We added `DecisionConfig.fan_out`, which asks both in one request for regions that may be classified. On these three documents it cut requests by 26% and wall time by 33% at the same cost. A pre-registered probe on the 30 authored development documents then passed all five gates, with 34% fewer requests and 10% lower cost. Fan-out is now the default on `main` (PR #1). This branch predates that merge, so `compare.py` here runs the older separate-request detector.
+TypeSafe's patterns page recommends asking several questions in one request. pii-joe asked presence and Category in separate requests. We added `ChoiceConfig.fan_out`, which asks both in one request for regions that may be classified. On these three documents it cut requests by 26% and wall time by 33% at the same cost. A pre-registered probe on the 30 authored development documents then passed all five gates, with 34% fewer requests and 10% lower cost. Fan-out is now the default on `main` (PR #1). This branch predates that merge, so `compare.py` here runs the older separate-request detector.
 
 ## Notes for the evaluator notebook
 

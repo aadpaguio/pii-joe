@@ -371,7 +371,7 @@ def build() -> list[dict[str, Any]]:
             ["long_document", "over_4000_chars", "window_seam"],
         ),
         # ------------------------------------------------------------------
-        # Slice 4: fragmented_and_multiline (Trips up Decision bisection)
+        # Slice 4: fragmented_and_multiline (Trips up Choice bisection)
         # ------------------------------------------------------------------
         (
             "fragmented_and_multiline",
@@ -447,7 +447,7 @@ def build() -> list[dict[str, Any]]:
             ["hyphenated_name", "multiword_address"],
         ),
         # ------------------------------------------------------------------
-        # Slice 5: dense_multicategory (Trips up Decision single-Choice/leaves)
+        # Slice 5: dense_multicategory (Trips up Choice single-Choice/leaves)
         # ------------------------------------------------------------------
         (
             "dense_multicategory",

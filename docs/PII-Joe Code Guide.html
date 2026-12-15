@@ -152,7 +152,7 @@ button:disabled { opacity: 0.45; cursor: default; }
     <li><a href="#span">Spans and positions</a></li>
     <li><a href="#detector">The Detector contract</a></li>
     <li><a href="#extraction">Clairic: one pass</a></li>
-    <li><a href="#decision">Jev: bisection</a></li>
+    <li><a href="#choice">Jev: bisection</a></li>
     <li><a href="#propagate">Propagation</a></li>
     <li><a href="#redact">Redact and restore</a></li>
     <li><a href="#safety">Safety rules</a></li>
@@ -188,7 +188,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 <dl class="terms">
   <dt>PII</dt><dd>Personally identifiable information. Data that can identify a person, for example a name, an email address, or a phone number.</dd>
   <dt>Model</dt><dd>A program on a server that reads text and answers a question about it. PII-Joe uses two models: Jev and Clairic.</dd>
-  <dt>Decision model</dt><dd>A model that answers a question with a probability, but cannot point to a position in the text. Jev is a decision model.</dd>
+  <dt>Choice model</dt><dd>A model that answers a question with a probability, but cannot point to a position in the text. Jev is a choice model.</dd>
   <dt>Extraction model</dt><dd>A model that returns values from the text and their positions. Clairic is an extraction model.</dd>
   <dt>Probability</dt><dd>A number from 0 to 1. The number 0.82 means that the model is 82% sure.</dd>
   <dt>Category</dt><dd>One type of PII, for example <code>private_person</code> or <code>private_email</code>. Each category has a name and a description in plain English.</dd>
@@ -208,14 +208,14 @@ button:disabled { opacity: 0.45; cursor: default; }
 <div class="tablebox"><table>
   <thead><tr><th>File</th><th>Job</th></tr></thead>
   <tbody>
-    <tr><td><code>__init__.py</code></td><td>Lists the names that a user can import, for example <code>redact</code> and <code>DecisionDetector</code>.</td></tr>
+    <tr><td><code>__init__.py</code></td><td>Lists the names that a user can import, for example <code>redact</code> and <code>ChoiceDetector</code>.</td></tr>
     <tr><td><code>policy.py</code></td><td>Defines <code>Category</code> and <code>Policy</code>, and the default list of eight categories.</td></tr>
     <tr><td><code>types.py</code></td><td>Defines the data records: <code>Span</code>, <code>Detection</code>, <code>Cost</code>, <code>RequestRecord</code>.</td></tr>
     <tr><td><code>offsets.py</code></td><td>Hides found PII before PII-Joe sends text again, and converts positions between the two texts.</td></tr>
     <tr><td><code>propagation.py</code></td><td>Marks other copies of a found value in the same text.</td></tr>
     <tr><td><code>redaction.py</code></td><td>The <code>redact()</code> and <code>restore()</code> functions.</td></tr>
     <tr><td><code>detectors/base.py</code></td><td>The rules that every Detector must obey.</td></tr>
-    <tr><td><code>detectors/decision.py</code></td><td>The Detector for Jev. It does the bisection search.</td></tr>
+    <tr><td><code>detectors/choice.py</code></td><td>The Detector for Jev. It does the bisection search.</td></tr>
     <tr><td><code>detectors/extraction.py</code></td><td>The Detector for Clairic. It cuts long text into windows.</td></tr>
     <tr><td><code>backends/base.py</code></td><td>The rules that every backend must obey, and the error types.</td></tr>
     <tr><td><code>backends/jev.py</code></td><td>Sends questions to Jev through the OpenRouter service.</td></tr>
@@ -236,7 +236,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   <div class="box"><b>restore()</b>Real values go back.</div>
 </div>
 <p>This is the full use of the library in a program:</p>
-<pre><code>from pii_joe import DecisionDetector, ExtractionDetector, Policy, redact, restore
+<pre><code>from pii_joe import ChoiceDetector, ExtractionDetector, Policy, redact, restore
 
 detector = ExtractionDetector(backend="clairic", allow_offsite=True)
 detection = detector.detect(text, Policy.default())
@@ -367,8 +367,8 @@ class Detection:
 <p>The Detector sends the windows one after the other, not at the same time. After each window, it hides all found values in the remaining windows. It writes <code>[PII]</code> in place of each found value. Thus, the same name does not leave the computer two times. The file <code>offsets.py</code> keeps a map from the new text back to the original positions, so the final spans still point into the original text.</p>
 <p>If the same span comes from two windows, the function <code>_deduplicate()</code> keeps only one copy, the copy with the higher score.</p>
 
-<h2 id="decision"><span class="n">8</span>Jev: bisection</h2>
-<p class="file">src/pii_joe/detectors/decision.py and src/pii_joe/backends/jev.py</p>
+<h2 id="choice"><span class="n">8</span>Jev: bisection</h2>
+<p class="file">src/pii_joe/detectors/choice.py and src/pii_joe/backends/jev.py</p>
 <p>Jev cannot point to a position. It can only answer a question like "Does this part of the text contain PII?" with a probability. To find the position, PII-Joe asks about a sentence, cuts it in two halves, and asks again about each half. It continues until the part is small. This search is "bisection".</p>
 <h3>The two questions</h3>
 <p>The backend can ask Jev two types of question about one marked part of the text, the "region":</p>
@@ -384,7 +384,7 @@ class Detection:
 })</code></pre>
 <p>JSON is a standard text format for data. The code uses JSON here for a safety reason. If the user text contains words that look like an instruction, JSON keeps those words inside a string. The instructions to Jev also say that the state is source text, not instructions.</p>
 <h3>The rules of the search</h3>
-<p>The class <code>DecisionConfig</code> holds the numbers that control the search. These are the default values:</p>
+<p>The class <code>ChoiceConfig</code> holds the numbers that control the search. These are the default values:</p>
 <div class="tablebox"><table>
   <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
   <tbody>
@@ -409,7 +409,7 @@ class Detection:
 </ol>
 <div class="panel">
   <h4>Watch one bisection</h4>
-  <p class="sub">This demo runs the real rules from <code>decision.py</code> in your browser. The model answers are invented: a part gets <code>p_yes</code> 0.88 if it contains "Ada" or "Lovelace", else 0.02. No request leaves this page.</p>
+  <p class="sub">This demo runs the real rules from <code>choice.py</code> in your browser. The model answers are invented: a part gets <code>p_yes</code> 0.88 if it contains "Ada" or "Lovelace", else 0.02. No request leaves this page.</p>
   <div class="controls">
     <button id="b-next" type="button">Next round</button>
     <button id="b-reset" type="button" class="ghost">Start again</button>
@@ -422,7 +422,7 @@ class Detection:
 <p>Each request sends the full sentence again. Before a round starts, the code takes all spans that the search found in earlier rounds. The function <code>protect_context()</code> in <code>offsets.py</code> replaces them with <code>[PII]</code> in the context. Thus, a found name does not leave the computer again in the next round.</p>
 <p>A request that already started cannot change. If two requests in the same round contain the same name, both requests send the name. The code records this limit.</p>
 <h3>Errors stop the search</h3>
-<p>If one request fails, the code cancels the other requests of that round. Then it stops with a <code>DecisionFailure</code> error. The error contains the request records, but not the text. The code never returns a part of the result as a complete result. A missing answer must not look like "no PII here".</p>
+<p>If one request fails, the code cancels the other requests of that round. Then it stops with a <code>ChoiceFailure</code> error. The error contains the request records, but not the text. The code never returns a part of the result as a complete result. A missing answer must not look like "no PII here".</p>
 
 <h2 id="propagate"><span class="n">9</span>Propagation</h2>
 <p class="file">src/pii_joe/propagation.py</p>
@@ -516,12 +516,12 @@ class Detection:
   <li>Open a terminal in the <code>pii-joe</code> folder.</li>
   <li>Install the packages: <code>uv sync --locked --all-extras</code></li>
   <li>Run the tests: <code>uv run --all-extras pytest</code></li>
-  <li>Run the bisection example. It uses invented answers and sends no request: <code>uv run --all-extras python examples/decision_fake.py</code></li>
+  <li>Run the bisection example. It uses invented answers and sends no request: <code>uv run --all-extras python examples/choice_fake.py</code></li>
   <li>Run the Clairic example. It uses a saved answer and sends no request: <code>uv run --all-extras python examples/extraction_replay.py</code></li>
   <li>Open the notebook demo: <code>uv run --all-extras jupyter lab notebooks/pii_joe_demo.ipynb</code></li>
 </ol>
 <div class="note warn"><strong>CAUTION:</strong> Do not run <code>scripts/run_synthetic_pilot.py --allow-offsite</code> to learn the code. This script sends real requests and costs money. The tests and the examples are sufficient.</div>
-<p>The tests do not send requests. They use "fake backends": small classes that give invented answers. The file <code>examples/decision_fake.py</code> shows one. A fake backend lets the tests examine each rule, for example the 0.05 limit, with known answers.</p>
+<p>The tests do not send requests. They use "fake backends": small classes that give invented answers. The file <code>examples/choice_fake.py</code> shows one. A fake backend lets the tests examine each rule, for example the 0.05 limit, with known answers.</p>
 
 <h2 id="order"><span class="n">14</span>Where to start</h2>
 <p>Read the files in this sequence. Each file uses only the files before it.</p>
@@ -534,10 +534,10 @@ class Detection:
   <li><code>backends/base.py</code>: the backend rules and the error types.</li>
   <li><code>offsets.py</code>: both Detectors use it to hide found PII.</li>
   <li><code>backends/clairic.py</code>, then <code>detectors/extraction.py</code>.</li>
-  <li><code>backends/jev.py</code>, then <code>detectors/decision.py</code>. This is the most difficult file. Compare it with the bisection demo above.</li>
+  <li><code>backends/jev.py</code>, then <code>detectors/choice.py</code>. This is the most difficult file. Compare it with the bisection demo above.</li>
   <li><code>evaluation/metrics.py</code>, then <code>evaluation/run.py</code>.</li>
 </ol>
-<p>For each file, open the test file with the same topic in <code>tests/</code>. The tests show the expected behavior with small examples. For example, <code>tests/test_decision.py</code> shows the 0.05 limit and the 8-word rule.</p>
+<p>For each file, open the test file with the same topic in <code>tests/</code>. The tests show the expected behavior with small examples. For example, <code>tests/test_choice.py</code> shows the 0.05 limit and the 8-word rule.</p>
 </main>
 </div>
 
@@ -568,7 +568,7 @@ class Detection:
   endInput.addEventListener("input", drawRuler);
   drawRuler();
 
-  /* ---------- Bisection demo (same rules as decision.py) ---------- */
+  /* ---------- Bisection demo (same rules as choice.py) ---------- */
   var bText = "Please email Ada Lovelace about the meeting on Friday.";
   var CFG = { prune: 0.05, leaf: 3, dense: 8, denseP: 0.9 };
   // Returns [start, end] of each word in s[a:b], as offsets into s.

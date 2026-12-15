@@ -9,13 +9,13 @@ from typing import Any
 
 from ..backends import (
     BackendError,
-    DecisionBackend,
-    DecisionResult,
+    ChoiceBackend,
+    ChoiceResult,
     ExtractionBackend,
     ExtractionResult,
 )
 from ..backends.base import Question
-from ..detectors import DecisionFailure, Detector, ExtractionFailure
+from ..detectors import ChoiceFailure, Detector, ExtractionFailure
 from ..policy import Policy
 from ..types import Cost
 from .datasets import Document
@@ -64,17 +64,17 @@ class Budget:
         )
 
 
-class BudgetedDecision:
-    def __init__(self, backend: DecisionBackend, budget: Budget) -> None:
+class BudgetedChoice:
+    def __init__(self, backend: ChoiceBackend, budget: Budget) -> None:
         self.backend, self.budget = backend, budget
         self.capabilities = backend.capabilities
 
-    async def decide(
+    async def choose(
         self, context: str, start: int, end: int, policy: Policy, *, question: Question
-    ) -> DecisionResult:
+    ) -> ChoiceResult:
         self.budget.reserve()
         try:
-            result = await self.backend.decide(context, start, end, policy, question=question)
+            result = await self.backend.choose(context, start, end, policy, question=question)
         except BaseException as error:
             self.budget.failure(error)
             raise
@@ -104,7 +104,7 @@ async def evaluate_document(
     tick = time.perf_counter()
     try:
         detection = await detector.adetect(document.text, policy, propagate=True)
-    except (DecisionFailure, ExtractionFailure) as error:
+    except (ChoiceFailure, ExtractionFailure) as error:
         return {
             "status": "failed",
             "error": str(error),
@@ -128,7 +128,7 @@ async def evaluate_document(
 
 
 def summarize(documents: Sequence[Document], rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
-    methods = ("decision", "extraction")
+    methods = ("choice", "extraction")
     success = {
         method: {
             row["document_id"]
@@ -137,7 +137,7 @@ def summarize(documents: Sequence[Document], rows: Sequence[dict[str, Any]]) -> 
         }
         for method in methods
     }
-    paired = success["decision"] & success["extraction"]
+    paired = success["choice"] & success["extraction"]
     paired_documents = [doc for doc in documents if doc.id in paired]
     summary: dict[str, Any] = {
         "requested_documents": len(documents),

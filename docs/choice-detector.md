@@ -1,23 +1,23 @@
-# DecisionDetector behavior and limits
+# ChoiceDetector behavior and limits
 
 Implemented October 20, 2026. Algorithm verification uses deterministic scripted backends and offline transport fixtures. No live bisection accuracy or latency claim is made yet.
 
 ## API
 
 ```python
-from pii_joe import DecisionConfig, DecisionDetector, Policy, redact
+from pii_joe import ChoiceConfig, ChoiceDetector, Policy, redact
 
 # The application must load its environment; the library does not load .env.
-detector = DecisionDetector(
+detector = ChoiceDetector(
     backend="jev-1.13", allow_offsite=True,
-    config=DecisionConfig(concurrency=4, max_calls=100),
+    config=ChoiceConfig(concurrency=4, max_calls=100),
 )
 # In an async function:
 # detection = await detector.adetect(text, Policy.default())
 # redaction = redact(detection, threshold=0.5)
 ```
 
-A normalized `DecisionBackend` object can replace the string backend. Hosted execution needs consent at both the Detector and backend; a string backend passes the consent to its OpenRouter adapter automatically. `detect()` is the blocking wrapper; inside a running event loop use `await adetect()`. The offline [scripted example](../examples/decision_fake.py) makes no inference calls.
+A normalized `ChoiceBackend` object can replace the string backend. Hosted execution needs consent at both the Detector and backend; a string backend passes the consent to its OpenRouter adapter automatically. `detect()` is the blocking wrapper; inside a running event loop use `await adetect()`. The offline [scripted example](../examples/choice_fake.py) makes no inference calls.
 
 ## Scheduling and stopping
 
@@ -25,7 +25,7 @@ Whitespace-delimited nonempty runs define words. Sentence roots end after termin
 
 Each breadth-first wave asks presence for its current regions. Presence below 0.05 prunes; equality survives. Regions of at most three words are classified. By default (`fan_out=True`), any region of at most eight words, or an indivisible one, asks presence and Category in one `both` request, so classification reuses that answer. With `fan_out=False`, each classified region gets a separate Category-choice request. Otherwise split at the whitespace boundary closest to the character midpoint, breaking ties toward the earlier boundary. For parents of at most eight words, if **both** child presence probabilities are strictly above 0.9, classify the parent once. Otherwise reuse those child results for pruning, leaf classification, or further splitting. No child presence result is queried twice.
 
-A `none` winner emits nothing. A winning Category emits one Enclosing span using its choice-vector probability, not provider confidence or a product with parent presence. The request ledger separately retains branch probabilities, Category vectors, returned model identities, and request IDs. `none` is reserved for decision policies. Enclosing results never propagate as Exact values, so the shared propagation option currently leaves this Detector's spans unchanged.
+A `none` winner emits nothing. A winning Category emits one Enclosing span using its choice-vector probability, not provider confidence or a product with parent presence. The request ledger separately retains branch probabilities, Category vectors, returned model identities, and request IDs. `none` is reserved for choice policies. Enclosing results never propagate as Exact values, so the shared propagation option currently leaves this Detector's spans unchanged.
 
 All requests in a wave use a fixed protection snapshot. Choice discoveries are incorporated before the next wave's payloads are built. Concurrency permits can delay a queued request but do not change that snapshot; same-wave calls cannot benefit from later completions. Results and ledger order are deterministic even when completion order differs. The concurrency limit applies per detection run; two concurrent runs each have their own semaphore and state.
 
@@ -35,7 +35,7 @@ Previously discovered Enclosing intervals become `[PII]` in subsequent sentence 
 
 `Detection.requests` is a text-free ledger with original region/context intervals, visible source intervals, submitted context character count, scores, usage, cost, status, and offsite flag. Each normalized backend invocation must make one request with zero hidden retries. For an offsite request, `offsite_original_characters` counts the visible original source characters; sum it across requests to include repeats. This excludes synthetic placeholders, schema/instructions, and JSON escaping overhead. Original source interval references permit later intersection with gold spans; they are not new text copies. `submitted_characters` counts protected context string characters before JSON encoding. It is not a network-byte or token count.
 
-Errors raise `DecisionFailure` with `.requests`; partial results are never returned as a successful Detection. Failed or cancelled invocations that may have reached a hosted provider remain in the ledger. Explicit backend pre-transport failures carry status `not_sent` and zero offsite exposure. Unstarted queued tasks create no ledger entry. External cancellation propagates as `asyncio.CancelledError` after child requests are cancelled and drained; it does not return a partial Detection or ledger. Unknown monetary usage stays unknown rather than becoming zero. No original text or backend error bodies are included in failure messages.
+Errors raise `ChoiceFailure` with `.requests`; partial results are never returned as a successful Detection. Failed or cancelled invocations that may have reached a hosted provider remain in the ledger. Explicit backend pre-transport failures carry status `not_sent` and zero offsite exposure. Unstarted queued tasks create no ledger entry. External cancellation propagates as `asyncio.CancelledError` after child requests are cancelled and drained; it does not return a partial Detection or ledger. Unknown monetary usage stays unknown rather than becoming zero. No original text or backend error bodies are included in failure messages.
 
 ## Recorded defaults and budgets
 

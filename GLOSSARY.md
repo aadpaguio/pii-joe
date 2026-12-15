@@ -6,11 +6,11 @@ PII-Joe is a library developers embed in their own applications to find and reda
 
 **S1M (System One model)**:
 A model that answers typed questions about a text in a single fast pass, with probabilities, instead of generating free text.
-_Avoid_: decision model (when you mean S1Ms in general)
+_Avoid_: choice model (when you mean S1Ms in general)
 
-**Decision model**:
+**Choice model**:
 An S1M that returns probabilities over a fixed set of choices (yes/no, multiple choice, score) and cannot point at positions in the text. Jev and models that serve Jev's API (d1, Kev, bosun, CLM-8B).
-_Avoid_: classifier, Jev clone (in writing)
+_Avoid_: decision model, classifier, Jev clone (in writing)
 
 **Extraction model**:
 An S1M that returns values copied from the text together with their character positions. Clairic is the first; more are expected.
@@ -33,7 +33,7 @@ The component that finds PII for one model type: it takes a text and a Policy an
 _Avoid_: model (when you mean the whole finding procedure), strategy
 
 **Bisection**:
-How a Detector built on a decision model locates PII: ask whether a chunk contains PII, split the flagged chunks in half, and repeat until each piece is a few words.
+How a Detector built on a choice model locates PII: ask whether a chunk contains PII, split the flagged chunks in half, and repeat until each piece is a few words.
 _Avoid_: binary search, group testing (except when citing Dorfman)
 
 **Single pass**:

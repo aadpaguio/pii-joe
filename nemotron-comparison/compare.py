@@ -1,4 +1,4 @@
-"""Small PII comparison: decision models, extraction models, Presidio and a prompted LLM.
+"""Small PII comparison: choice models, extraction models, Presidio and a prompted LLM.
 
 All tools are scored by pii_joe.evaluation.metrics.character_counts on the same
 Documents, the same Category mapping, and the same policy.
@@ -24,16 +24,16 @@ from dotenv import load_dotenv
 
 from pii_joe import (
     Category,
-    DecisionConfig,
-    DecisionDetector,
+    ChoiceConfig,
+    ChoiceDetector,
     ExtractionConfig,
     ExtractionDetector,
     Policy,
 )
-from pii_joe.backends import ClairicBackend, OpenRouterDecisionBackend
+from pii_joe.backends import ClairicBackend, OpenRouterChoiceBackend
 from pii_joe.evaluation.datasets import Document, GoldSpan
 from pii_joe.evaluation.metrics import character_counts, exposure, intersection_size, size
-from pii_joe.evaluation.run import Budget, BudgetedDecision, BudgetedExtraction
+from pii_joe.evaluation.run import Budget, BudgetedChoice, BudgetedExtraction
 from pii_joe.offsets import union_intervals
 from pii_joe.types import Cost, Detection, RequestRecord, ScoreProvenance, Span
 
@@ -160,21 +160,21 @@ def span(a, b, category, p, source):
     return Span(a, b, category, p, "exact", ScoreProvenance(source, "baseline", p))
 
 
-# ---------------- pii-joe decision ----------------
+# ---------------- pii-joe choice ----------------
 # One budget per tool, so one tool's failure cannot stop the others. main() sizes the caps.
 # A 3-document run used ~90 Jev calls and ~57 Clef calls (~$0.007) per document.
 PER_DOC_CALLS, PER_DOC_USD = 400, 0.05
 budget = Budget(max_calls=800, stop_after_usd=0.10)
 clairic_budget = Budget(max_calls=800, stop_after_usd=0.10)
-decision = DecisionDetector(
-    BudgetedDecision(OpenRouterDecisionBackend(allow_offsite=True), budget),
+choice = ChoiceDetector(
+    BudgetedChoice(OpenRouterChoiceBackend(allow_offsite=True), budget),
     allow_offsite=True,
-    config=DecisionConfig(concurrency=4, max_calls=400),
+    config=ChoiceConfig(concurrency=4, max_calls=400),
 )
 
 
 async def run_piijoe(doc):
-    return await decision.adetect(doc.text, POLICY, propagate=True)
+    return await choice.adetect(doc.text, POLICY, propagate=True)
 
 
 extraction = ExtractionDetector(
@@ -192,12 +192,12 @@ async def run_clairic(doc):
 
 
 clef_budget = Budget(max_calls=800, stop_after_usd=0.10)
-clef = DecisionDetector(
-    BudgetedDecision(
-        OpenRouterDecisionBackend(model="cloudflare/clef", allow_offsite=True), clef_budget
+clef = ChoiceDetector(
+    BudgetedChoice(
+        OpenRouterChoiceBackend(model="cloudflare/clef", allow_offsite=True), clef_budget
     ),
     allow_offsite=True,
-    config=DecisionConfig(concurrency=4, max_calls=400),
+    config=ChoiceConfig(concurrency=4, max_calls=400),
 )
 
 
@@ -662,8 +662,7 @@ def _parse_args(argv=None):
         dest="packet_dir",
         default=None,
         help=(
-            "Export teammate packet "
-            "(summary.md, summary.csv, raw_per_doc.csv, threshold_curve.csv)"
+            "Export teammate packet (summary.md, summary.csv, raw_per_doc.csv, threshold_curve.csv)"
         ),
     )
     parser.add_argument(

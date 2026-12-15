@@ -9,7 +9,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from pii_joe import Detection, ScoreProvenance, Span, propagate
-from pii_joe.detectors.decision import _trim
+from pii_joe.detectors.choice import _trim
 from pii_joe.evaluation import character_counts, load_synthetic
 from pii_joe.evaluation.metrics import ratio
 

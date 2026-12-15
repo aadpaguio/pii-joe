@@ -15,7 +15,7 @@ models:
     probe_fixture: tests/fixtures/openrouter/jev-1.13-probe.json
   # Lineup chosen in docs/adr/0005-decision-model-lineup.md; same endpoint and backend as Jev.
   # Each saw one authored synthetic request on 2026-10-31; no fixtures saved.
-  decision_lineup:
+  choice_lineup:
     checked_on: '2026-10-31'
     status: live_probed_single_request
     endpoint: 'https://openrouter.ai/api/alpha/decisions'

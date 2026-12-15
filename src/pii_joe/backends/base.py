@@ -1,4 +1,4 @@
-"""Normalized decision backend contract, independent of provider transport."""
+"""Normalized choice backend contract, independent of provider transport."""
 
 import math
 from collections.abc import Mapping
@@ -42,7 +42,7 @@ class BackendCapabilities:
 
 
 @dataclass(frozen=True)
-class DecisionResult:
+class ChoiceResult:
     model: str
     p_yes: float | None = None
     choice: str | None = None
@@ -77,13 +77,13 @@ class DecisionResult:
             raise ValueError("Latency must be finite and nonnegative")
 
 
-class DecisionBackend(Protocol):
+class ChoiceBackend(Protocol):
     @property
     def capabilities(self) -> BackendCapabilities: ...
 
-    async def decide(
+    async def choose(
         self, context: str, start: int, end: int, policy: Policy, *, question: Question
-    ) -> DecisionResult:
+    ) -> ChoiceResult:
         """One request, no hidden retries. Offsets address the supplied context.
 
         Pre-transport failures use BackendError(request_started=False). Other failures

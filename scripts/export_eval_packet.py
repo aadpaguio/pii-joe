@@ -314,7 +314,7 @@ def export_packet(payload: dict[str, Any], out_dir: Path) -> None:
         "",
         "## What each tool is",
         "",
-        "- `choice:jev` and `choice:clef`: S1M decision models running bisection in `pii-joe` "
+        "- `choice:jev` and `choice:clef`: S1M choice models running bisection in `pii-joe` "
         "(narrowing sentences down to 3-word chunks).",
         "- `extract:liquid`, `extract:liquid-ultra`, `extract:pplx`, `extract:pplx-flash`: "
         "S1M extraction models that find exact PII positions in a single pass.",

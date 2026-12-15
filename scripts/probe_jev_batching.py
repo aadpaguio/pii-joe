@@ -16,7 +16,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from pii_joe.backends.jev import ENDPOINT, build_request
-from pii_joe.detectors.decision import _split, sentence_intervals
+from pii_joe.detectors.choice import _split, sentence_intervals
 from pii_joe.evaluation import load_synthetic
 from pii_joe.offsets import protect_context
 

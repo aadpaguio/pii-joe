@@ -1,25 +1,25 @@
 from .base import (
     BackendCapabilities,
     BackendError,
-    DecisionBackend,
-    DecisionResult,
+    ChoiceBackend,
+    ChoiceResult,
     ExtractionBackend,
     ExtractionResult,
     OffsiteNotAllowed,
 )
 from .clairic import ClairicBackend
-from .jev import OpenRouterDecisionBackend
-from .clef import ClefDecisionBackend
+from .clef import ClefChoiceBackend
+from .jev import OpenRouterChoiceBackend
 
 __all__ = [
     "BackendCapabilities",
     "BackendError",
-    "DecisionBackend",
-    "DecisionResult",
+    "ChoiceBackend",
+    "ChoiceResult",
     "ClairicBackend",
-    "ClefDecisionBackend",
+    "ClefChoiceBackend",
     "ExtractionBackend",
     "ExtractionResult",
     "OffsiteNotAllowed",
-    "OpenRouterDecisionBackend",
+    "OpenRouterChoiceBackend",
 ]
