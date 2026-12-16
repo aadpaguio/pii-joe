@@ -9,7 +9,7 @@
 
 ## 1. Summary of AI Assistance & In-Repo Markers
 
-Across the `47` commits on `main` (`41` by Arnald Paguio—`38` direct commits and `3` PR merges—and `6` by Julian Blackthorn covering dataset conversion, the Presidio/LLM evaluator notebook, and initial Clef integration), we used AI models to assist with implementation, refactoring, debugging, test authoring, documentation drafting, and synthetic challenge set fixture generation. We directed all architectural choices, experimental hypotheses, budget and safety constraints, pull request merges, and final verification against live API probes and test suites.
+Across the `47` commits on `main` (`41` by Arnald Paguio—`38` direct commits and `3` PR merges—and `6` by Julian covering dataset conversion, the Presidio/LLM evaluator notebook, and initial Clef integration), we used AI models to assist with implementation, refactoring, debugging, test authoring, documentation drafting, and synthetic challenge set fixture generation. We directed all architectural choices, experimental hypotheses, budget and safety constraints, pull request merges, and final verification against live API probes and test suites.
 
 | Dates | Workstream | Models Used (T3 Code) | Explicit Evidence |
 | :--- | :--- | :--- | :--- |
