@@ -1,8 +1,8 @@
-
 import json
 import urllib.request
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 BASE_URL = (
     "https://huggingface.co/datasets/"
@@ -35,7 +35,8 @@ print(f"\nTotal downloaded records: {len(records)}")
 
 # Filter for synthetic examples with no annotated entities
 negative_records = [
-    row for row in records
+    row
+    for row in records
     if row.get("synthetic") is True
     and isinstance(row.get("entities"), list)
     and len(row["entities"]) == 0
@@ -54,19 +55,16 @@ print(f"Unique negative examples: {len(df)}")
 # Ensure at least 400 examples exist
 if len(df) < 400:
     raise ValueError(
-        f"Only {len(df)} unique negative examples found. "
-        "Cannot create a 400-row dataset."
+        f"Only {len(df)} unique negative examples found. Cannot create a 400-row dataset."
     )
 
 # Randomly select 400
 df = df.sample(n=400, random_state=42).reset_index(drop=True)
 
 # Match the basic format of your existing evaluation dataset
-output_df = pd.DataFrame({
-    "id": df["id"],
-    "text": df["text"],
-    "spans": [[] for _ in range(len(df))]
-})
+output_df = pd.DataFrame(
+    {"id": df["id"], "text": df["text"], "spans": [[] for _ in range(len(df))]}
+)
 
 # Save Parquet
 output_dir = Path("data")
@@ -82,10 +80,7 @@ check_df = pd.read_parquet(output_file)
 print("\nDataset successfully created!")
 print(f"File: {output_file}")
 print(f"Rows: {len(check_df)}")
-print(
-    "Rows with annotated PII:",
-    check_df["spans"].apply(len).gt(0).sum()
-)
+print("Rows with annotated PII:", check_df["spans"].apply(len).gt(0).sum())
 
 print("\nSample records:")
 print(check_df[["id", "text"]].head())

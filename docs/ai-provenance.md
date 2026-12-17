@@ -41,7 +41,7 @@ Importantly, the model did **not** invent our system architecture from scratch. 
 We kicked off the repository and implementation against that plan in the opening prompt:
 
 - **Oct 20 — Bootstrapping the repo from our pre-written design** *(Thread: Create GitHub Repository)*
-  > "create a new github repo. lets start the [implementation-plan.md](docs/implementation-plan.md) u can spin up small subagents. be mindful of usage."
+  > "create a new github repo. lets start the [implementation-plan.md](implementation-plan.md) u can spin up small subagents. be mindful of usage."
 
 **Initial milestone progression in that thread (Oct 20–22):**
 - **Commit `c31f0b4`** — Bootstrapped the private GitHub repo (`aadpaguio/pii-joe`), core library types/redaction/propagation, CI, and 30+5 synthetic probe fixtures (31 files, 1,613 insertions) directly following `docs/implementation-plan.md`.

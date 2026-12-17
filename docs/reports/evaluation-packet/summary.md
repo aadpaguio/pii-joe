@@ -34,7 +34,7 @@ This packet contains all **308 evaluated documents** across our three evaluation
 - `llm`: `meta/muse-ember`, a prompted general-purpose LLM asked to rewrite the document with placeholders.
 - `presidio`: Microsoft Presidio (spaCy `en_core_web_lg`), running locally for free.
 
-Note: `cloudflare/clairic` was dropped from the main run after 5/36 failures on repeated values and higher cost. See [clairic-notes.md](../clairic-notes.md).
+Note: `cloudflare/clairic` was dropped from the main run after 5/36 failures on repeated values and higher cost. See [clairic-notes.md](../../clairic-notes.md).
 
 ## Nemotron-PII (base benchmark) (100 docs, policy `nemotron`)
 

@@ -1,4 +1,3 @@
-
 import ast
 from pathlib import Path
 
@@ -19,6 +18,7 @@ print(ds)
 # 2. Parse PII annotations
 # -----------------------------
 
+
 def get_spans(row):
     s = row["spans"]
     return ast.literal_eval(s) if isinstance(s, str) else s
@@ -32,17 +32,12 @@ print("\nValidating annotations...")
 
 for row in ds["test"].select(range(min(1000, len(ds["test"])))):
     for sp in get_spans(row):
-
         start = sp["start"]
         end = sp["end"]
 
-        assert 0 <= start < end <= len(row["text"]), (
-            f"Invalid offsets in document {row['uid']}"
-        )
+        assert 0 <= start < end <= len(row["text"]), f"Invalid offsets in document {row['uid']}"
 
-        assert str(sp["text"]).lower() == (
-            row["text"][start:end].lower()
-        ), row["uid"]
+        assert str(sp["text"]).lower() == (row["text"][start:end].lower()), row["uid"]
 
 print("Annotation validation passed!")
 
@@ -74,14 +69,11 @@ print(f"\nSaved dataset to: {output_file}")
 # 6. Summary
 # -----------------------------
 
-total_spans = sum(
-    len(get_spans(row))
-    for row in test
-)
+total_spans = sum(len(get_spans(row)) for row in test)
 
 print("\n========== SUMMARY ==========")
-print(f"Dataset: Nemotron-PII")
-print(f"Split: test")
+print("Dataset: Nemotron-PII")
+print("Split: test")
 print(f"Documents: {len(test)}")
 print(f"Total PII spans: {total_spans}")
 print(f"Output: {output_file}")

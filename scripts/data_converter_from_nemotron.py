@@ -23,8 +23,14 @@ def convert(parquet_path: str, out_path: str, split: str) -> tuple[set[str], int
                     continue
                 labels.add(s["label"])
                 gold.append({"start": a, "end": b, "value": r.text[a:b], "category": s["label"]})
-            row = {"id": r.uid, "text": r.text, "split": split,
-                   "source": SOURCE, "language": "en", "gold_spans": gold}
+            row = {
+                "id": r.uid,
+                "text": r.text,
+                "split": split,
+                "source": SOURCE,
+                "language": "en",
+                "gold_spans": gold,
+            }
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return labels, skipped
 
