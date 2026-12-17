@@ -2,7 +2,7 @@
 
 PII-Joe is a lightweight Python library for detecting and redacting personally identifiable information (PII) using **System One models (S1Ms)**. It is designed as a plug-and-play layer for text pipelines (chats, RAG, analytics, and logging).
 
-PII-Joe supports both classes of S1Ms available through OpenRouter: (1) **extraction models (recommended)** and (2) **choice models**—behind a single async-first API, with local pseudonymization, masking, and restoration. **For most workloads, use an extraction model (`ExtractionDetector`)**: in our benchmarks they match LLM-level recall with ~7x lower latency, near-zero over-redaction, and a fraction of the cost of LLMs.
+PII-Joe supports both classes of S1Ms available through OpenRouter: (1) **extraction models (recommended)** and (2) **choice models**. PII-Joe is an async-first API that features local pseudonymization, masking, and restoration. **For most workloads, use an extraction model (`ExtractionDetector`)**: in our benchmarks they match LLM-level recall with ~7x lower latency, near-zero over-redaction, and a fraction of the cost of LLMs.
 
 ---
 
